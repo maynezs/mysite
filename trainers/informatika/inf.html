@@ -1,244 +1,231 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Информатика — Универсальный помощник</title>
-  <link rel="stylesheet" href="styles.css">
-  <!-- MAX Bridge (опционально, для мини-приложения) -->
-  <script src="https://unpkg.com/@max-team/max-web-app@latest/index.js"></script>
-  <!-- jsPDF для генерации PDF -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Информатика — Универсальный помощник</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app">
-    <!-- Шапка -->
-    <header class="app-header">
-      <button id="btn-home" class="icon-btn" title="На главную">🏠</button>
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<div id="app">
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btn-home" class="icon-btn" title="На главную" aria-label="На главную">🏠</button>
       <h1 class="app-title">Информатика</h1>
-      <div class="header-controls">
-        <button id="btn-theme" class="icon-btn" title="Сменить тему">🌙</button>
-        <button id="btn-calc" class="icon-btn" title="Калькулятор">🧮</button>
-        <button id="btn-board" class="icon-btn" title="Доска">✏️</button>
+    </div>
+    <div class="header-controls">
+      <button id="btn-sound" class="icon-btn" title="Звук" aria-label="Переключить звук">🔊</button>
+      <button id="btn-theme" class="icon-btn" title="Тема" aria-label="Переключить тему">🌙</button>
+      <button id="btn-calc" class="icon-btn" title="Калькулятор" aria-label="Калькулятор">🧮</button>
+      <button id="btn-board" class="icon-btn" title="Доска" aria-label="Интерактивная доска">✏️</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Выбор класса -->
+    <section id="screen-class" class="screen active">
+      <h2 class="screen-title">Выберите класс</h2>
+      <p class="screen-subtitle">Тренажёр по информатике: теория, практика, проверочные и контрольные работы</p>
+      <div id="class-grid" class="class-grid"></div>
+    </section>
+
+    <!-- Выбор темы -->
+    <section id="screen-themes" class="screen">
+      <h2 class="screen-title" id="themes-title">Выберите тему</h2>
+      <div class="themes-search-wrap">
+        <input id="themes-search" class="themes-search" type="search" placeholder="🔍 Поиск темы…" autocomplete="off">
       </div>
-    </header>
+      <div id="themes-list" class="themes-list"></div>
+    </section>
 
-    <!-- Основной контент -->
-    <main id="main-content">
-      <!-- Экран выбора класса -->
-      <section id="screen-class" class="screen active">
-        <h2 class="screen-title">Выберите класс</h2>
-        <div class="class-grid">
-          <button class="class-card" data-class="5">5 класс</button>
-          <button class="class-card" data-class="6">6 класс</button>
-          <button class="class-card" data-class="7">7 класс</button>
+    <!-- Задания -->
+    <section id="screen-tasks" class="screen">
+      <div class="tasks-header">
+        <h2 class="screen-title tasks-title" id="tasks-title"></h2>
+        <div class="tasks-actions">
+          <button id="btn-theory" class="btn btn-accent">📖 Теория</button>
+          <button id="btn-new-tasks" class="btn btn-secondary">🔄 Новые задания</button>
+          <button id="btn-test" class="btn btn-primary">📝 Проверочная</button>
+          <button id="btn-control" class="btn btn-primary">📋 Контрольная</button>
+          <button id="btn-download-test-pdf" class="btn btn-secondary">📄 Проверочная PDF</button>
+          <button id="btn-download-control-pdf" class="btn btn-secondary">📄 Контрольная PDF</button>
         </div>
-      </section>
-
-      <!-- Экран выбора темы -->
-      <section id="screen-themes" class="screen">
-        <h2 class="screen-title">Выберите тему</h2>
-        <div id="themes-list" class="themes-list"></div>
-      </section>
-
-      <!-- Экран заданий -->
-      <section id="screen-tasks" class="screen">
-        <div class="tasks-header">
-          <h2 id="tasks-title" class="screen-title"></h2>
-          <div class="tasks-actions">
-            <button id="btn-theory" class="btn btn-secondary">📖 Теория</button>
-            <button id="btn-new-tasks" class="btn btn-primary">🔄 Новые задания</button>
-            <button id="btn-test" class="btn btn-primary">📝 Проверочная</button>
-            <button id="btn-control" class="btn btn-accent">📋 Контрольная</button>
-          </div>
-          <div class="tasks-actions" style="margin-top:8px;">
-            <button id="btn-download-test-pdf" class="btn btn-secondary">📄 Скачать проверочную PDF</button>
-            <button id="btn-download-control-pdf" class="btn btn-secondary">📄 Скачать контрольную PDF</button>
-          </div>
+      </div>
+      <div class="tasks-progress">
+        <div class="progress-info">
+          <span class="progress-label">📊 Прогресс:</span>
+          <span id="progress-completed" class="progress-stat">0 / 10</span>
+          <span class="progress-divider">|</span>
+          <span id="progress-correct" class="progress-stat correct-stat">✅ 0</span>
+          <span id="progress-incorrect" class="progress-stat incorrect-stat">❌ 0</span>
         </div>
-                <!-- Прогресс выполнения -->
-        <div class="tasks-progress" id="tasks-progress">
-          <div class="progress-info">
-            <span class="progress-label">📊 Прогресс:</span>
-            <span id="progress-completed" class="progress-stat">0 / 10</span>
-            <span class="progress-divider">|</span>
-            <span id="progress-correct" class="progress-stat correct-stat">✅ 0</span>
-            <span class="progress-divider">|</span>
-            <span id="progress-incorrect" class="progress-stat incorrect-stat">❌ 0</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
-        </div>
-        <div id="tasks-container" class="tasks-container"></div>
-      </section>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div id="tasks-container" class="tasks-container"></div>
+    </section>
 
-
-            <!-- Экран контрольной работы -->
-      <section id="screen-control" class="screen">
-        <div class="control-header">
-          <h2 id="control-title" class="screen-title">Контрольная работа</h2>
-          <div class="control-info">
-            <div class="control-timer">⏱ <span id="control-timer">00:00</span></div>
-            <div class="control-progress">Задание <span id="control-current">1</span> из <span id="control-total">20</span></div>
-          </div>
+    <!-- Проверочная / Контрольная -->
+    <section id="screen-control" class="screen">
+      <div class="control-header">
+        <div>
+          <h2 class="screen-title control-title" id="control-title">Контрольная работа</h2>
+          <p class="control-subtitle" id="control-subtitle"></p>
         </div>
-        <div id="control-subtitle" style="text-align:center;color:var(--text-secondary);margin-bottom:20px;"></div>
-        <div id="control-container" class="control-container"></div>
-        <div class="control-footer">
-          <button id="btn-finish-control" class="btn btn-accent">✅ Завершить работу</button>
+        <div class="control-info">
+          <span class="control-timer">⏱ <span id="control-timer">00:00</span></span>
+          <span class="control-progress">Заданий: <span id="control-total">20</span></span>
         </div>
-      </section>
+      </div>
+      <div id="control-container" class="control-container"></div>
+      <div class="control-footer">
+        <button id="btn-finish-control" class="btn btn-accent">✅ Завершить работу</button>
+      </div>
+    </section>
 
-      <!-- Экран результатов -->
-      <section id="screen-results" class="screen">
-        <h2 class="screen-title">Результаты контрольной</h2>
-        <div class="results-summary">
-          <div class="results-grade-circle" id="results-grade">5</div>
-          <div class="results-stats">
-            <div class="stat-item">✅ Правильных: <b><span id="results-correct">0</span> / <span id="results-total">20</span></b></div>
-            <div class="stat-item">📊 Процент: <b><span id="results-percent">0</span>%</b></div>
-            <div class="stat-item">⏱ Время: <b><span id="results-time">00:00</span></b></div>
-          </div>
+    <!-- Результаты -->
+    <section id="screen-results" class="screen">
+      <h2 class="screen-title">Результаты</h2>
+      <div class="results-summary">
+        <div id="results-grade" class="results-grade-circle grade-5">5</div>
+        <div class="results-stats">
+          <div class="stat-item">✅ Правильных: <b><span id="results-correct">0</span> / <span id="results-total">20</span></b></div>
+          <div class="stat-item">📊 Процент: <b><span id="results-percent">0</span>%</b></div>
+          <div class="stat-item">⏱ Время: <b><span id="results-time">00:00</span></b></div>
         </div>
-        <div class="results-actions-top">         
-          <button id="btn-back-to-themes" class="btn btn-secondary">← К темам</button>
-        </div>
-        <h3 style="margin:20px 0 12px;">Разбор заданий:</h3>
-        <div id="results-review" class="results-review"></div>
-      </section>
+      </div>
+      <div class="results-actions-top">
+        <button id="btn-retry-work" class="btn btn-primary">🔄 Ещё раз</button>
+        <button id="btn-back-to-themes" class="btn btn-secondary">← К темам</button>
+      </div>
+      <h3 class="review-heading">Разбор заданий:</h3>
+      <div id="results-review" class="results-review"></div>
+    </section>
+  </main>
 
-    </main>
+  <footer class="app-footer">
+    <a href="https://vk.ru/archigpt" target="_blank" rel="noopener">Автор: archigpt</a>
+  </footer>
+</div>
 
-    <!-- Футер -->
-    <footer class="app-footer">
-      <a href="https://vk.ru/archigpt" target="_blank" rel="noopener">Автор: archigpt</a>
-    </footer>
+<!-- Теория -->
+<div id="modal-theory" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Закрыть">×</button>
+    <h3 class="modal-title">📖 Теория</h3>
+    <p id="theory-text" class="theory-text"></p>
   </div>
+</div>
 
-  <!-- Модальное окно теории -->
-  <div id="modal-theory" class="modal">
-    <div class="modal-content">
-      <span class="modal-close">&times;</span>
-      <h3>Теория</h3>
-      <div id="theory-text"></div>
-    </div>
-  </div>
-
-  <!-- Калькулятор -->
-  <div id="calculator" class="floating-panel hidden">
-    <div class="panel-header">
-      <span>Калькулятор</span>
-      <button class="panel-close">&times;</button>
-    </div>
-    <input type="text" id="calc-display" class="calc-display" readonly value="0">
-    <div class="calc-grid">
-      <button class="calc-btn" data-val="7">7</button>
-      <button class="calc-btn" data-val="8">8</button>
-      <button class="calc-btn" data-val="9">9</button>
-      <button class="calc-btn operator" data-val="/">÷</button>
-      <button class="calc-btn" data-val="4">4</button>
-      <button class="calc-btn" data-val="5">5</button>
-      <button class="calc-btn" data-val="6">6</button>
-      <button class="calc-btn operator" data-val="*">×</button>
-      <button class="calc-btn" data-val="1">1</button>
-      <button class="calc-btn" data-val="2">2</button>
-      <button class="calc-btn" data-val="3">3</button>
-      <button class="calc-btn operator" data-val="-">−</button>
-      <button class="calc-btn" data-val="0">0</button>
-      <button class="calc-btn" data-val=".">.</button>
-      <button class="calc-btn" data-action="clear">C</button>
-      <button class="calc-btn operator" data-val="+">+</button>
-      <button class="calc-btn equals" data-action="equals" style="grid-column: span 4;">=</button>
+<!-- Подтверждение -->
+<div id="modal-confirm" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-content modal-confirm-content">
+    <p id="confirm-text" class="confirm-text"></p>
+    <div class="confirm-actions">
+      <button id="confirm-cancel" class="btn btn-secondary">Отмена</button>
+      <button id="confirm-ok" class="btn btn-primary">Подтвердить</button>
     </div>
   </div>
+</div>
 
-  <!-- Интерактивная доска -->
-  <div id="board-panel" class="floating-panel board-panel hidden">
-    <div class="panel-header">
-      <span>Интерактивная доска</span>
-      <div class="board-controls">
-        <select id="board-mode">
-          <option value="overlay">Поверх заданий</option>
-          <option value="clean">Чистый фон</option>
-        </select>
-        <button class="panel-close">&times;</button>
-      </div>
-    </div>
-    <div class="board-tools">
-      <div class="color-picker">
-        <button class="color-btn active" data-color="#FF4D4D" style="background:#FF4D4D"></button>
-        <button class="color-btn" data-color="#4D79FF" style="background:#4D79FF"></button>
-        <button class="color-btn" data-color="#4DFF7C" style="background:#4DFF7C"></button>
-        <button class="color-btn" data-color="#FFDE2A" style="background:#FFDE2A"></button>
-        <button class="color-btn" data-color="#F21717" style="background:#F21717"></button>
-        <button class="color-btn" data-color="#FFFFFF" style="background:#FFFFFF"></button>
-        <button class="color-btn" data-color="#000000" style="background:#000000"></button>
-        <button class="color-btn" data-color="#880933" style="background:#880933"></button>
-        <button class="color-btn" data-color="#75DBF4" style="background:#75DBF4"></button>
-        <button class="color-btn" data-color="#235685" style="background:#235685"></button>
-        <button class="color-btn" data-color="#FF8C00" style="background:#FF8C00"></button>
-        <button class="color-btn" data-color="#8A2BE2" style="background:#8A2BE2"></button>
-      </div>
-      <div class="brush-size">
-        <button class="size-btn active" data-size="2">2px</button>
-        <button class="size-btn" data-size="5">5px</button>
-        <button class="size-btn" data-size="10">10px</button>
-        <button class="size-btn" data-size="20">20px</button>
-        <button class="size-btn" data-size="30">30px</button>
-      </div>
-      <div class="board-actions">
-        <button id="btn-line-mode" class="btn-small">📏 Линия</button>
-        <button id="btn-clear-board" class="btn-small">🗑 Очистить</button>
-      </div>
-    </div>
-    <canvas id="board-canvas"></canvas>
+<!-- Калькулятор -->
+<div id="calculator" class="floating-panel hidden">
+  <div class="panel-header"><span>🧮 Калькулятор</span><button class="panel-close" aria-label="Закрыть">×</button></div>
+  <input id="calc-display" class="calc-display" value="0" readonly>
+  <div class="calc-grid">
+    <button class="calc-btn" data-val="7">7</button><button class="calc-btn" data-val="8">8</button><button class="calc-btn" data-val="9">9</button><button class="calc-btn operator" data-val="/">÷</button>
+    <button class="calc-btn" data-val="4">4</button><button class="calc-btn" data-val="5">5</button><button class="calc-btn" data-val="6">6</button><button class="calc-btn operator" data-val="*">×</button>
+    <button class="calc-btn" data-val="1">1</button><button class="calc-btn" data-val="2">2</button><button class="calc-btn" data-val="3">3</button><button class="calc-btn operator" data-val="-">−</button>
+    <button class="calc-btn" data-val="0">0</button><button class="calc-btn" data-val=".">.</button><button class="calc-btn" data-action="clear">C</button><button class="calc-btn operator" data-val="+">+</button>
+    <button class="calc-btn equals" data-action="equals">=</button>
   </div>
+</div>
 
-  <!-- Редактор заданий (скрытый, вызывается по ?admin=true) -->
-  <div id="admin-panel" class="floating-panel hidden" style="width: 90%; max-width: 800px; top: 50%; left: 50%; transform: translate(-50%, -50%); position: fixed; z-index: 1000;">
-    <div class="panel-header">
-      <span>Редактор заданий</span>
-      <button class="panel-close">&times;</button>
+<!-- Доска -->
+<div id="board-panel" class="floating-panel board-panel hidden" data-mode="overlay">
+  <div class="panel-header"><span>✏️ Интерактивная доска</span><button class="panel-close" aria-label="Закрыть">×</button></div>
+  <div class="board-tools">
+    <div class="color-picker" id="board-colors">
+      <button class="color-btn active" data-color="#FF4D4D" style="background:#FF4D4D" title="Красный"></button>
+      <button class="color-btn" data-color="#4D79FF" style="background:#4D79FF" title="Синий"></button>
+      <button class="color-btn" data-color="#4DFF7C" style="background:#4DFF7C" title="Зелёный"></button>
+      <button class="color-btn" data-color="#FFDE2A" style="background:#FFDE2A" title="Жёлтый"></button>
+      <button class="color-btn" data-color="#FF4DD8" style="background:#FF4DD8" title="Розовый"></button>
+      <button class="color-btn" data-color="#9B4DFF" style="background:#9B4DFF" title="Фиолетовый"></button>
+      <button class="color-btn" data-color="#ffffff" style="background:#ffffff" title="Белый"></button>
+      <button class="color-btn" data-color="#1a1d2e" style="background:#1a1d2e" title="Тёмный"></button>
     </div>
-    <div style="padding: 16px; max-height: 70vh; overflow-y: auto;">
-      <label>Класс: <select id="admin-class"><option value="5">5</option></select></label>
-      <label>Тема: <input type="text" id="admin-topic" placeholder="Название темы"></label>
-      <label>Уровень: 
-        <select id="admin-level">
-          <option value="easy">Простой</option>
-          <option value="medium">Средний</option>
-          <option value="hard">Сложный</option>
-        </select>
-      </label>
-      <label>Вопрос: <textarea id="admin-question" rows="3" style="width:100%"></textarea></label>
-      <label>Тип ответа: 
-        <select id="admin-type">
-          <option value="input">Ввод текста</option>
-          <option value="choice">Выбор из 4 вариантов</option>
-        </select>
-      </label>
-      <div id="admin-choice-options" style="display:none;">
-        <label>Вариант 1: <input type="text" id="admin-opt1"></label>
-        <label>Вариант 2: <input type="text" id="admin-opt2"></label>
-        <label>Вариант 3: <input type="text" id="admin-opt3"></label>
-        <label>Вариант 4: <input type="text" id="admin-opt4"></label>
-      </div>
-      <label>Правильный ответ: <input type="text" id="admin-answer"></label>
-      <label>Краткое решение: <textarea id="admin-solution" rows="2" style="width:100%"></textarea></label>
-      <button id="admin-save" class="btn btn-primary" style="margin-top:12px;">Сохранить задание</button>
-      <hr>
+    <div class="brush-size" id="board-sizes">
+      <button class="size-btn active" data-size="2">2px</button>
+      <button class="size-btn" data-size="5">5px</button>
+      <button class="size-btn" data-size="10">10px</button>
+      <button class="size-btn" data-size="20">20px</button>
+      <button class="size-btn" data-size="30">30px</button>
+    </div>
+    <div class="board-actions">
+      <button id="btn-line-mode" class="btn-small" title="Режим прямой линии">📏 Линия</button>
+      <button id="btn-eraser" class="btn-small" title="Ластик">🧽 Ластик</button>
+      <button id="btn-undo-board" class="btn-small" title="Отменить штрих">↩️</button>
+      <button id="btn-clear-board" class="btn-small" title="Очистить">🗑</button>
+      <button id="btn-save-board" class="btn-small" title="Сохранить PNG">💾</button>
+      <select id="board-mode" title="Фон доски">
+        <option value="overlay">Поверх заданий</option>
+        <option value="clean">Чистый фон</option>
+      </select>
+    </div>
+  </div>
+  <canvas id="board-canvas"></canvas>
+</div>
+
+<!-- Редактор заданий (?admin=true) -->
+<div id="admin-panel" class="floating-panel admin-panel hidden">
+  <div class="panel-header"><span>⚙️ Редактор заданий</span><button class="panel-close" aria-label="Закрыть">×</button></div>
+  <div class="admin-body">
+    <label>Тема:
+      <select id="admin-topic"></select>
+    </label>
+    <label>Уровень:
+      <select id="admin-level"><option value="easy">Простой</option><option value="medium">Средний</option><option value="hard">Сложный</option></select>
+    </label>
+    <label>Тип ответа:
+      <select id="admin-type"><option value="input">Ввод текста</option><option value="choice">Выбор из 4 вариантов</option><option value="truefalse">Верно / Неверно</option></select>
+    </label>
+    <label>Вопрос:<textarea id="admin-question" rows="2"></textarea></label>
+    <div id="admin-choice-options" style="display:none">
+      <label>Вариант 1:<input id="admin-opt1" type="text"></label>
+      <label>Вариант 2:<input id="admin-opt2" type="text"></label>
+      <label>Вариант 3:<input id="admin-opt3" type="text"></label>
+      <label>Вариант 4:<input id="admin-opt4" type="text"></label>
+    </div>
+    <label id="admin-answer-wrap">Правильный ответ:<input id="admin-answer" type="text"></label>
+    <label id="admin-tf-wrap" style="display:none">Правильный ответ:
+      <select id="admin-tf-answer"><option value="true">Верно</option><option value="false">Неверно</option></select>
+    </label>
+    <label>Краткое решение:<textarea id="admin-solution" rows="2"></textarea></label>
+    <div class="admin-actions">
+      <button id="admin-save" class="btn btn-primary">💾 Сохранить</button>
       <button id="admin-export" class="btn btn-secondary">Экспорт JSON</button>
       <button id="admin-import" class="btn btn-secondary">Импорт JSON</button>
-      <input type="file" id="admin-file-input" accept=".json" style="display:none">
-      <p style="font-size:12px;color:var(--text-secondary);margin-top:8px;">Добавленные задания сохраняются в localStorage и учитываются при генерации.</p>
+      <input id="admin-file-input" type="file" accept=".json" hidden>
     </div>
+    <p class="admin-note">Задания сохраняются в localStorage и участвуют в генерации работ.</p>
+    <div id="admin-list" class="admin-list"></div>
   </div>
+</div>
 
-  <script src="data/data.js"></script>
-  <script src="data/data-5.js"></script>
-  <script src="data/data-6.js"></script>
-  <script src="data/data-7.js"></script>
-  <script src="app.js"></script>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="data-core.js"></script>
+<script src="data-5.js"></script>
+<script src="data-6.js"></script>
+<script src="data-7.js"></script>
+<!-- Когда будут готовы дополнительные банки заданий, подключите их здесь:
+<script src="data-8.js"></script>
+-->
+<script src="app.js"></script>
 </body>
 </html>
