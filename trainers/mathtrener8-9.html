@@ -1,41 +1,1299 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141824">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a1a">
 <title>Алгебра · тренажёр 8–9 класс</title>
-<script src="https://st.max.ru/js/max-web-app.js"></script>
-<link rel="stylesheet" href="../css/mathtrener8-9.css">
-<script src="../js/app-shell.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#0b0a1a;--bg1:#131129;--surf:#1b1740;--surf2:#241d52;--line:#322a6b;--line2:#453a8f;
+  --ink:#f1eeff;--mut:#a9a1d8;--dim:#7d75b3;
+  --vio:#7c6cff;--vio2:#a78bfa;--cyan:#22d3ee;--lime:#a3e635;--mag:#ff4d8d;--amb:#fbbf24;
+  --ok:#34d399;--bad:#ff5470;--warn:#fbbf24;--info:#22d3ee;--gold:#f5c04e;
+  --hh:62px;--rad:16px;
+  --disp:'Unbounded',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --gridc:rgba(124,108,255,.08);--symop:.14;--aur:.5;--veilrgb:11,10,26;
+}
+body.light{
+  --bg0:#f4f2fb;--bg1:#ece8f7;--surf:#ffffff;--surf2:#f3f0fc;--line:#d9d2ef;--line2:#b9aee6;
+  --ink:#221c40;--mut:#5d5490;--dim:#8a82b5;
+  --vio:#5b4bd6;--vio2:#7c6cff;--cyan:#0891b2;--lime:#65a30d;--mag:#db2777;--amb:#b45309;
+  --ok:#059669;--bad:#dc2626;--warn:#b45309;--info:#0891b2;--gold:#b45309;
+  --gridc:rgba(91,75,214,.10);--symop:.10;--aur:.22;--veilrgb:244,242,251;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+::selection{background:rgba(124,108,255,.4);color:#fff}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--vio),var(--mag));border-radius:8px;border:2px solid var(--bg1)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--vio2),var(--mag))}
+*{scrollbar-width:thin;scrollbar-color:var(--vio) var(--bg1)}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font-family:inherit;color:inherit}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--disp);line-height:1.25}
+svg{display:block}
+
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-aur{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--aur)}
+.bg-aur.a1{width:56vw;height:56vw;left:-14vw;top:-18vw;background:radial-gradient(circle,rgba(124,108,255,.55),transparent 65%);animation:dr1 26s ease-in-out infinite alternate}
+.bg-aur.a2{width:44vw;height:44vw;right:-12vw;top:22vh;background:radial-gradient(circle,rgba(34,211,238,.32),transparent 65%);animation:dr2 32s ease-in-out infinite alternate}
+.bg-aur.a3{width:48vw;height:48vw;left:24vw;bottom:-24vw;background:radial-gradient(circle,rgba(255,77,141,.30),transparent 65%);animation:dr3 38s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate(9vw,7vh) scale(1.12)}}
+@keyframes dr2{to{transform:translate(-7vw,-6vh) scale(.92)}}
+@keyframes dr3{to{transform:translate(-9vw,-8vh) scale(1.08)}}
+.bg-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,var(--gridc) 0 1px,transparent 1px 42px),repeating-linear-gradient(90deg,var(--gridc) 0 1px,transparent 1px 42px);-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 100%)}
+#sym{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#sym span{position:absolute;font-family:Georgia,serif;font-weight:700;opacity:var(--symop);animation:symf var(--d,14s) ease-in-out var(--dl,0s) infinite alternate;text-shadow:0 0 24px currentColor}
+@keyframes symf{from{transform:translateY(-18px) rotate(-6deg)}to{transform:translateY(22px) rotate(7deg)}}
+.bg-grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+#hdr{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:50;background:color-mix(in srgb,var(--bg0) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1100px;margin:0 auto;height:100%;display:flex;align-items:center;gap:14px;padding:0 18px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0;user-select:none;-webkit-tap-highlight-color:transparent}
+.logo.tap .logo-icon{animation:logoTap .28s}
+@keyframes logoTap{50%{transform:scale(.86) rotate(-6deg)}}
+.logo-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--vio),var(--mag));box-shadow:0 4px 18px rgba(124,108,255,.5)}
+.logo-icon svg{width:22px;height:22px}
+.logo b{font-family:var(--disp);font-size:13px;font-weight:700;display:block;letter-spacing:.03em}
+.logo small{font-size:11px;color:var(--cyan);font-weight:800}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav-btn{padding:8px 16px;border-radius:99px;font-weight:700;font-size:14px;color:var(--mut);transition:.2s}
+.nav-btn:hover{color:var(--ink);background:rgba(124,108,255,.12)}
+.nav-btn.on{color:#fff;background:linear-gradient(135deg,rgba(124,108,255,.4),rgba(255,77,141,.28));box-shadow:inset 0 0 0 1px var(--line2)}
+body.light .nav-btn.on{background:linear-gradient(135deg,var(--vio),var(--mag))}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--surf);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.streak b{color:var(--amb)}
+.chip.streak.zero{opacity:.55}
+.chip.xp{gap:8px}
+.xp-lvl{color:var(--vio2)}
+.xp-bar{width:52px;height:6px;border-radius:4px;background:var(--bg1);overflow:hidden}
+.xp-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--vio),var(--cyan));border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.xp-num{color:var(--mut);font-family:var(--mono);font-size:12px}
+.icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:var(--surf);border:1px solid var(--line);transition:.2s;color:var(--mut)}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn:hover{border-color:var(--vio);color:var(--ink);box-shadow:0 0 14px rgba(124,108,255,.35);transform:translateY(-1px)}
+.icon-btn.off{opacity:.55}
+
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:calc(var(--hh) + 24px) 18px 110px}
+.view{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:20px 18px 100px;text-align:center;color:var(--dim);font-size:13px}
+footer .fa{color:var(--vio2);font-weight:700}
+.grad-txt{background:linear-gradient(92deg,var(--vio2),var(--cyan) 55%,var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:800;font-size:14px;transition:.2s;border:1px solid transparent;white-space:nowrap;background:linear-gradient(135deg,var(--vio),var(--mag));color:#fff;box-shadow:0 5px 18px rgba(124,108,255,.4)}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.small{padding:8px 14px;font-size:12.5px;border-radius:10px}
+.btn.ghost{background:rgba(124,108,255,.07);border-color:var(--line2);color:var(--mut);box-shadow:none}
+.btn.ghost:hover{color:var(--ink);border-color:var(--vio);background:rgba(124,108,255,.15)}
+.btn.green{background:linear-gradient(135deg,var(--lime),var(--ok));color:#04140c;box-shadow:0 5px 18px rgba(163,230,53,.3)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--amb));color:#1a1000;box-shadow:0 5px 18px rgba(251,191,36,.3)}
+.btn.cyan{background:linear-gradient(135deg,var(--cyan),var(--info));color:#04121a}
+.btn.danger{background:linear-gradient(135deg,var(--bad),#d63a5f);color:#fff}
+.btn[disabled]{opacity:.45;pointer-events:none}
+body.touch .btn{min-height:48px}
+body.touch .input{min-height:52px;font-size:18px}
+body.touch .icon-btn{width:46px;height:46px}
+
+.hero{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:18px}
+.hero-main{background:linear-gradient(135deg,rgba(124,108,255,.2),rgba(255,77,141,.1) 60%,rgba(34,211,238,.1)),var(--surf);border:1px solid var(--line2);border-radius:22px;padding:28px 30px;position:relative;overflow:hidden}
+.hero-main::after{content:'∑';position:absolute;right:-16px;bottom:-56px;font-family:Georgia,serif;font-size:200px;color:rgba(124,108,255,.12);pointer-events:none}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.hero-kicker::before{content:'';width:24px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--mag));border-radius:2px}
+.hero h1{font-size:clamp(23px,3.6vw,36px);font-weight:900;margin-bottom:10px}
+.hero p{color:var(--mut);font-size:14.5px;max-width:54ch}
+.hero-stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.hstat{background:color-mix(in srgb,var(--bg0) 55%,transparent);border:1px solid var(--line);border-radius:13px;padding:9px 14px;min-width:96px}
+.hstat b{display:block;font-family:var(--mono);font-size:18px}
+.hstat span{font-size:11px;color:var(--dim);font-weight:700}
+.hstat.c1 b{color:var(--cyan)}.hstat.c2 b{color:var(--lime)}.hstat.c3 b{color:var(--vio2)}.hstat.c4 b{color:var(--amb)}
+.hero-side{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.ring-wrap{position:relative;width:116px;height:116px}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-txt b{font-family:var(--mono);font-size:20px}
+.ring-txt span{font-size:10.5px;color:var(--dim);font-weight:700}
+.hero-side .lbl{font-weight:800;font-size:14px}
+.hero-side .streak-big{font-size:12.5px;color:var(--mut)}
+.hero-side .streak-big b{color:var(--amb);font-size:15px}
+.mist-strip{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(255,84,112,.12),var(--surf));border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));border-radius:var(--rad);padding:14px 18px;margin-bottom:18px;flex-wrap:wrap}
+.mist-strip .big{font-family:var(--mono);font-size:26px;color:var(--bad);font-weight:700}
+.mist-strip p{flex:1;font-size:13.5px;color:var(--mut);min-width:180px}
+.tabs{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:9px 20px;border-radius:99px;font-weight:800;font-size:14px;color:var(--mut);background:var(--surf);border:1px solid var(--line);transition:.2s}
+.tab:hover{color:var(--ink);border-color:var(--vio)}
+.tab.on{color:#fff;background:linear-gradient(135deg,var(--vio),var(--mag));border-color:transparent;box-shadow:0 4px 16px rgba(124,108,255,.4)}
+.search{flex:1;min-width:180px;background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-size:14px;color:var(--ink)}
+.search:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.search::placeholder{color:var(--dim)}
+.chapter{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+.chapter.open{border-color:var(--line2)}
+.chapter-head{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;user-select:none;transition:.2s}
+.chapter-head:hover{background:rgba(124,108,255,.06)}
+.chevron{color:var(--vio2);font-size:14px;transition:transform .25s;width:18px;text-align:center}
+.chapter.open .chevron{transform:rotate(90deg)}
+.chapter-head h3{font-size:15.5px;font-family:var(--body);font-weight:800;flex:1}
+.chapter-head small{color:var(--dim);font-size:12px;font-weight:700;white-space:nowrap}
+.ch-mastery{font-family:var(--mono);font-size:12px;color:var(--cyan);font-weight:700}
+.chapter-body{padding:4px 18px 16px;border-top:1px dashed var(--line);animation:fadeUp .3s both}
+.theme-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.theme-row:last-of-type{border-bottom:none}
+.theme-name{flex:1;font-size:14px;font-weight:700;min-width:160px}
+.theme-name .tm{display:block;font-size:11px;color:var(--dim);font-weight:600;margin-top:2px}
+.tm-bar{height:4px;border-radius:3px;background:var(--bg1);overflow:hidden;margin-top:5px;max-width:220px}
+.tm-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--cyan));border-radius:3px;transition:width .6s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{font-size:clamp(16px,2.6vw,21px);flex:1;min-width:180px}
+.sess-bar{position:sticky;top:calc(var(--hh) + 8px);z-index:20;background:color-mix(in srgb,var(--bg0) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sess-bar .sb-name{font-weight:800;font-size:14px;flex:1;min-width:140px}
+.sb-chip{font-family:var(--mono);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--surf);border:1px solid var(--line);color:var(--mut)}
+.sb-chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.sb-chip.xp{color:var(--amb);border-color:color-mix(in srgb,var(--amb) 40%,transparent)}
+.sb-chip.combo{color:var(--mag);border-color:color-mix(in srgb,var(--mag) 40%,transparent)}
+.sb-chip.combo.hot{background:linear-gradient(135deg,rgba(251,146,60,.3),rgba(255,77,141,.3));color:#fff;animation:pulse .5s}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pbar{height:7px;border-radius:5px;background:var(--surf);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--cyan));border-radius:5px;transition:width .4s;box-shadow:0 0 12px rgba(124,108,255,.6)}
+.timer{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--cyan);padding:6px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line)}
+.timer.warn{color:var(--bad);border-color:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+.test-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tdot{width:34px;height:34px;border-radius:10px;font-family:var(--mono);font-size:13px;font-weight:700;background:var(--surf);border:1px solid var(--line);color:var(--dim);transition:.2s}
+.tdot:hover{border-color:var(--vio);color:var(--ink)}
+.tdot.filled{background:linear-gradient(135deg,rgba(124,108,255,.35),rgba(34,211,238,.25));color:#fff;border-color:var(--line2)}
+body.light .tdot.filled{color:var(--vio)}
+.task{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin-bottom:14px;transition:border-color .25s,box-shadow .25s;animation:fadeUp .4s both}
+.task:hover{border-color:var(--line2)}
+.task.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));box-shadow:0 0 22px rgba(52,211,153,.12)}
+.task.bad{border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.task.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.task-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--vio2);background:rgba(124,108,255,.12);padding:4px 10px;border-radius:99px;border:1px solid var(--line2)}
+.level{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}
+.level.easy{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.level.medium{color:var(--info);background:color-mix(in srgb,var(--info) 13%,transparent);border:1px solid color-mix(in srgb,var(--info) 35%,transparent)}
+.level.hard{color:var(--mag);background:color-mix(in srgb,var(--mag) 13%,transparent);border:1px solid color-mix(in srgb,var(--mag) 35%,transparent)}
+.t-status{margin-left:auto;font-size:16px}
+.task-text{font-size:16.5px;line-height:1.8;overflow-x:auto;padding-bottom:2px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.2;font-size:.92em;text-align:center}
+.frac-n{padding:0 .32em .07em}
+.frac-d{border-top:2px solid currentColor;padding:.07em .32em 0}
+.opts{list-style:none;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;counter-reset:opt}
+.opts li{counter-increment:opt;display:flex;align-items:center;gap:10px;background:var(--bg1);border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-size:15px;cursor:pointer;transition:.18s;line-height:1.6}
+.opts li::before{content:counter(opt);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--surf2);border:1px solid var(--line2);color:var(--vio2);flex-shrink:0;font-family:var(--mono)}
+.opts li:hover{border-color:var(--vio);transform:translateY(-1px)}
+.opts li.picked{border-color:var(--cyan);background:rgba(34,211,238,.1);box-shadow:0 0 12px rgba(34,211,238,.2)}
+.opts li.picked::before{background:linear-gradient(135deg,var(--cyan),var(--info));color:#04121a;border-color:transparent}
+.answer-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.input{flex:1;min-width:150px;background:var(--bg1);border:2px solid var(--line2);border-radius:12px;padding:12px 16px;font-family:var(--mono);font-size:17px;font-weight:700;color:var(--ink);transition:.2s}
+.input:focus{outline:none;border-color:var(--vio);box-shadow:0 0 0 4px rgba(124,108,255,.18)}
+.input::placeholder{color:var(--dim);font-weight:500;font-size:14px;font-family:var(--body)}
+.input[disabled]{opacity:.7}
+.input-hint{font-size:12px;color:var(--dim);margin-top:8px}
+.verdict{margin-top:14px;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;animation:fadeUp .35s both;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 50%,transparent);color:var(--ok)}
+.verdict.bad{background:color-mix(in srgb,var(--bad) 10%,transparent);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad)}
+.verdict .v-xp{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--amb);background:rgba(251,191,36,.12);padding:3px 10px;border-radius:99px;border:1px solid rgba(251,191,36,.35)}
+.solution{margin-top:12px;border-top:1px dashed var(--line2);padding-top:12px;font-size:14.5px;color:var(--mut);line-height:1.8;animation:fadeUp .35s both}
+.solution .h{color:var(--vio2);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.summary{background:linear-gradient(135deg,rgba(124,108,255,.2),rgba(34,211,238,.12)),var(--surf);border:1px solid var(--line2);border-radius:20px;padding:24px;margin:18px 0;text-align:center;animation:fadeUp .5s both}
+.summary h2{font-size:22px;margin-bottom:8px}
+.summary .s-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.summary .s-stat{background:var(--bg1);border:1px solid var(--line);border-radius:12px;padding:10px 18px}
+.summary .s-stat b{display:block;font-family:var(--mono);font-size:20px;color:var(--cyan)}
+.summary .s-stat span{font-size:11px;color:var(--dim);font-weight:700}
+.result-hero{text-align:center;padding:10px 0 18px}
+.grade-badge{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:52px;font-weight:900;margin:0 auto 14px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.grade-badge.g5{background:linear-gradient(135deg,var(--lime),var(--ok))}
+.grade-badge.g4{background:linear-gradient(135deg,var(--cyan),var(--info))}
+.grade-badge.g3{background:linear-gradient(135deg,var(--gold),var(--amb));color:#1a1000}
+.grade-badge.g2{background:linear-gradient(135deg,var(--bad),var(--mag))}
+.score-line{font-size:16px;color:var(--mut);margin-bottom:16px}
+.score-line b{color:var(--ink);font-family:var(--mono)}
+
+.pg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.pstat{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.pstat b{display:block;font-family:var(--mono);font-size:22px}
+.pstat span{font-size:11.5px;color:var(--dim);font-weight:700}
+.pstat.s1 b{color:var(--lime)}.pstat.s2 b{color:var(--cyan)}.pstat.s3 b{color:var(--vio2)}.pstat.s4 b{color:var(--amb)}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin-bottom:18px}
+.panel-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.panel-head h3{font-size:15px;flex:1}
+.sel{background:var(--bg1);border:1px solid var(--line);border-radius:10px;padding:8px 32px 8px 12px;font-size:13px;font-weight:600;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a9a1d8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.pg-row{display:grid;grid-template-columns:1.5fr 2fr 80px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.pg-row:last-child{border-bottom:none}
+.pg-name{font-weight:700;font-size:13px}
+.pg-name span{display:block;font-size:11px;color:var(--dim);font-weight:600}
+.pg-bar-wrap{display:flex;align-items:center;gap:10px}
+.pg-bar-wrap .tm-bar{flex:1;max-width:none;margin:0;height:7px}
+.pg-pct{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--cyan);min-width:42px;text-align:right}
+.pg-lvl{font-size:10.5px;font-weight:800;text-align:center;padding:4px 8px;border-radius:99px;background:rgba(124,108,255,.12);color:var(--vio2);border:1px solid var(--line2)}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ach{background:var(--bg1);border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;gap:11px;align-items:center}
+.ach .a-ic{font-size:23px;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--surf2);flex-shrink:0}
+.ach b{font-size:12.5px;display:block}
+.ach span{font-size:11px;color:var(--dim)}
+.ach.got{border-color:rgba(251,191,36,.5);background:linear-gradient(135deg,rgba(251,191,36,.1),var(--bg1))}
+.ach.got .a-ic{background:linear-gradient(135deg,rgba(251,191,36,.28),rgba(251,146,60,.2));box-shadow:0 0 14px rgba(251,191,36,.3)}
+.ach:not(.got){opacity:.5;filter:grayscale(.6)}
+.sess{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.sess:last-child{border-bottom:none}
+.sess .s-ic{font-size:17px}
+.sess .s-t{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sess .s-t span{display:block;font-size:11px;color:var(--dim);font-weight:600}
+.sess .s-score{font-family:var(--mono);font-weight:700}
+.sess .s-score.good{color:var(--lime)}.sess .s-score.mid{color:var(--amb)}.sess .s-score.low{color:var(--bad)}
+.empty-note{color:var(--dim);font-size:13.5px;padding:6px 0}
+.pg-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+
+#overlay{position:fixed;inset:0;z-index:70;display:none}
+#overlay.show{display:block}
+.scrim{position:absolute;inset:0;background:rgba(6,4,14,.66);backdrop-filter:blur(5px);animation:fadeIn .25s both}
+body.light .scrim{background:rgba(30,25,60,.4)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);background:var(--bg1);border-left:1px solid var(--line2);display:flex;flex-direction:column;animation:slideIn .32s cubic-bezier(.2,.8,.2,1) both;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+@keyframes slideIn{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-shrink:0}
+.sheet-head h3{font-size:16px;flex:1}
+.sheet-body{flex:1;overflow-y:auto;padding:20px}
+.ref h3{font-size:16px;margin:20px 0 10px;color:var(--vio2)}
+.ref h4{font-size:14.5px;margin:16px 0 8px;color:var(--cyan);font-family:var(--body);font-weight:800}
+.ref p{font-size:14.5px;color:var(--mut);margin-bottom:8px;line-height:1.8}
+.ref ul,.ref ol{margin:8px 0 12px 22px;color:var(--mut);font-size:14.5px;line-height:1.8}
+.ref li{margin-bottom:4px}
+.ref b{color:var(--ink)}
+.example{background:linear-gradient(135deg,rgba(34,211,238,.08),var(--surf));border:1px solid color-mix(in srgb,var(--cyan) 30%,var(--line));border-radius:13px;padding:14px 16px;margin:12px 0;font-size:14px;color:var(--mut);line-height:1.8}
+.example b{color:var(--cyan)}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:12.5px;font-family:var(--mono)}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+.tbl th{background:var(--surf2);color:var(--vio2);font-weight:700}
+.tbl td{color:var(--mut)}
+.calc-screen{background:var(--bg0);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;margin-bottom:14px;text-align:right;min-height:86px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.calc-screen small{color:var(--dim);font-size:13px;font-family:var(--mono);min-height:16px;word-break:break-all}
+.calc-screen span{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--ink);word-break:break-all}
+.calc-screen.err span{color:var(--bad)}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-keys .btn{padding:14px 0;font-size:17px;font-family:var(--mono);border-radius:12px}
+#modal{position:fixed;inset:0;z-index:80;display:none}
+#modal.show{display:block}
+.modal-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100vw - 32px));background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--line2);border-radius:18px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:modalIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modalIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.modal-box h3{font-size:17px;margin-bottom:10px}
+.modal-box p{color:var(--mut);font-size:14px;margin-bottom:18px}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* ===== ДОСКА: прозрачный слой поверх заданий ===== */
+#board{position:fixed;inset:0;z-index:60;display:none;pointer-events:none}
+#board.show{display:block}
+#boardVeil{position:absolute;inset:0;pointer-events:none;transition:background-color .18s linear}
+#boardCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;pointer-events:auto}
+#board.hand #boardCanvas{pointer-events:none}
+#board.eraser #boardCanvas{cursor:cell}
+#boardBar{position:absolute;top:0;left:0;right:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:9px 12px;background:color-mix(in srgb,var(--bg0) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.35);overflow-x:auto;overflow-y:hidden}
+#boardBar::-webkit-scrollbar{height:6px}
+#boardBar::-webkit-scrollbar-thumb{border:none;border-radius:6px}
+.bgroup{display:flex;gap:5px;align-items:center;padding:4px;background:var(--surf);border:1px solid var(--line);border-radius:12px;flex-shrink:0}
+.bmode{display:flex;gap:4px;padding:4px;background:var(--surf);border:1px solid var(--line2);border-radius:12px;flex-shrink:0}
+.bmode-btn{padding:8px 14px;border-radius:9px;font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap;transition:.18s}
+.bmode-btn:hover{color:var(--ink)}
+.bmode-btn.on{color:#fff;background:linear-gradient(135deg,var(--vio),var(--mag));box-shadow:0 3px 12px rgba(124,108,255,.45)}
+.bmode-btn.on.hand{background:linear-gradient(135deg,var(--cyan),var(--info));color:#04121a}
+.tool{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--mut);transition:.18s;flex-shrink:0}
+.tool svg{width:18px;height:18px}
+.tool:hover{color:var(--ink);background:rgba(124,108,255,.14)}
+.tool.on{color:#fff;background:linear-gradient(135deg,var(--vio),var(--mag))}
+.bw{display:block;border-radius:50%;background:currentColor}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent;transition:.15s;flex-shrink:0}
+.swatch:hover{transform:scale(1.15)}
+.swatch.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--vio)}
+.blabel{font-size:11px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding-left:4px;white-space:nowrap}
+.bval{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cyan);min-width:34px;text-align:right}
+.brange{-webkit-appearance:none;appearance:none;width:104px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--vio),var(--cyan));outline:none;cursor:pointer}
+.brange::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid var(--vio);box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:pointer}
+.brange::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--vio);cursor:pointer}
+.bhint{font-size:11.5px;color:var(--mut);white-space:nowrap;padding:0 6px;flex-shrink:0}
+.bhint b{color:var(--cyan)}
+#boardTag{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);pointer-events:none;font-size:12px;font-weight:800;padding:7px 16px;border-radius:99px;background:color-mix(in srgb,var(--bg0) 82%,transparent);border:1px solid var(--line2);color:var(--mut);backdrop-filter:blur(10px);white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+#boardTag b{color:var(--cyan)}
+
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:90;background:linear-gradient(135deg,var(--surf2),var(--surf));border:1px solid var(--line2);border-radius:14px;padding:13px 18px;font-size:14px;font-weight:700;display:flex;gap:12px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;max-width:min(440px,calc(100vw - 32px))}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast .t-act{color:var(--cyan);font-weight:800;font-size:13px;padding:6px 12px;border-radius:9px;border:1px solid rgba(34,211,238,.4);flex-shrink:0}
+#toast .t-act:hover{background:rgba(34,211,238,.12)}
+#fx{position:fixed;inset:0;z-index:95;pointer-events:none}
+.xp-float{position:fixed;z-index:85;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--amb);text-shadow:0 0 12px rgba(251,191,36,.7);pointer-events:none;animation:xpUp 1.1s ease-out forwards}
+@keyframes xpUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-46px)}}
+
+#toolbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:66;display:flex;gap:6px;padding:7px;background:color-mix(in srgb,var(--bg0) 85%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.tb-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 13px;border-radius:12px;font-size:10px;font-weight:800;color:var(--mut);transition:.2s}
+.tb-btn svg{width:20px;height:20px}
+.tb-btn:hover{color:var(--ink);background:rgba(124,108,255,.15);transform:translateY(-2px)}
+.tb-btn.on{color:#fff;background:linear-gradient(135deg,var(--vio),var(--mag))}
+.tb-btn.only-mobile{display:none}
+
+#print{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  body>*{display:none!important}
+  body>#print{display:block!important}
+  #print{font-family:Georgia,serif;font-size:13px;color:#000}
+  #print h1{font-size:18px;margin:0 0 4px}
+  #print h2{font-size:15px;margin:0 0 8px}
+  #print .meta{font-size:11px;color:#444;margin-bottom:12px}
+  #print .ptask{margin-bottom:14px;line-height:1.7}
+  #print .ans-line{display:inline-block;width:180px;border-bottom:1px solid #000;height:14px;vertical-align:bottom}
+  #print .page{page-break-before:always;padding-top:10px}
+  #print table{border-collapse:collapse;width:100%;font-size:11px}
+  #print th,#print td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}
+  #print .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.1;font-size:.9em}
+  #print .frac-d{border-top:1px solid #000}
+  #print .opts{list-style:none;display:block;margin:6px 0 0;padding:0}
+  #print .opts li{display:inline-block;margin-right:16px;border:none;padding:0;background:none}
+  #print .opts li::before{content:counter(opt) ") ";width:auto;height:auto;background:none;border:none;color:#000}
+  @page{margin:16mm}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-side{flex-direction:row;justify-content:flex-start;text-align:left;gap:18px}
+  .pg-cols{grid-template-columns:1fr}
+  .ach-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .tb-btn.only-mobile{display:flex}
+  .tb-btn{padding:7px 10px}
+  .tb-btn span{display:none}
+  .xp-num{display:none}
+  .logo b{font-size:11px}
+  main{padding-bottom:120px}
+  .opts{grid-template-columns:1fr}
+  .pg-stats{grid-template-columns:1fr 1fr}
+  .pg-row{grid-template-columns:1fr 70px;grid-template-rows:auto auto}
+  .pg-bar-wrap{grid-column:1 / -1}
+  .sheet{width:100%;border-left:none}
+  .hero-main{padding:22px 18px}
+  .task{padding:15px 14px}
+  .sess-bar{top:calc(var(--hh) + 4px)}
+  #toast{bottom:84px}
+  .hero-side{flex-direction:column;text-align:center}
+  .bhint{display:none}
+  #boardTag{font-size:11px;bottom:86px}
+}
+@media (max-width:520px){
+  .ach-grid{grid-template-columns:1fr}
+  .chip.xp .xp-bar{width:34px}
+  .chip.streak{padding:6px 9px}
+  .brange{width:78px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-<div class="app">
-<header class="top">
-<div class="logo" id="logo" onclick="onLogoTap()"></div>
-<button class="tool" id="themeBtn" title="Тема" onclick="toggleTheme()"></button>
-<button class="tool" id="touchBtn" title="Режим тач-панели" onclick="toggleTouch()"></button>
-</header>
-<main id="view"></main>
-<footer class="footer">Автор: <a id="author" href="https://vk.ru/archigpt" target="_blank" rel="noopener">vk.ru/archigpt</a></footer>
-</div>
-<nav class="dock">
-<button class="tool" id="homeBtn" title="Главная" onclick="showHome()"></button>
-<button class="tool" id="calcBtn" title="Калькулятор" onclick="openCalculator()"></button>
-<button class="tool" id="refBtn" title="Справочник" onclick="openReference()"></button>
-<button class="tool" id="boardBtn" title="Доска" onclick="openBoard()"></button>
-</nav>
-<div class="board" id="board"><canvas id="boardCanvas"></canvas><div class="board-bar" id="boardBar"></div></div>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()">
-<div class="sheet">
-<div class="sheet-head"><h3 id="sheetTitle"></h3><button class="tool" id="closeBtn" onclick="closeSheet()"></button></div>
-<div id="sheetBody"></div>
-</div>
-</div>
-<div class="toast" id="toast"></div>
-<div class="print" id="print"></div>
 
-<script src="../js/mathtrener8-9.js"></script>
+<div class="bg" aria-hidden="true">
+  <div class="bg-aur a1"></div><div class="bg-aur a2"></div><div class="bg-aur a3"></div>
+  <div class="bg-grid"></div><div id="sym"></div><div class="bg-grain"></div>
+</div>
+
+<header id="hdr">
+  <div class="hdr-in">
+    <div class="logo" id="logo" onclick="onLogoTap()" title="Алгебра · тренажёр"></div>
+    <nav class="nav" aria-label="Разделы">
+      <button class="nav-btn on" id="navHome" onclick="showHome()">Тренажёр</button>
+      <button class="nav-btn" id="navProg" onclick="showProgress()">Прогресс</button>
+    </nav>
+    <div class="hdr-right">
+      <div class="chip streak zero" id="streakChip" title="Серия дней подряд">🔥 <b>0</b></div>
+      <div class="chip xp" id="xpChip" title="Опыт и уровень">
+        <span class="xp-lvl">Ур. 1</span><span class="xp-bar"><i></i></span><span class="xp-num">0 XP</span>
+      </div>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-pressed="true" title="Звук">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Тема"></button>
+    </div>
+  </div>
+</header>
+
+<main><div id="view"></div></main>
+
+<footer>
+  Алгебра · тренажёр 8–9 класс &nbsp;·&nbsp; Автор: <a class="fa" href="https://vk.ru/archigpt" target="_blank" rel="noopener">vk.ru/archigpt</a>
+  <br>Прогресс хранится локально в вашем браузере.
+</footer>
+
+<div id="toolbar" role="toolbar" aria-label="Инструменты"></div>
+
+<div id="board" aria-label="Доска поверх заданий">
+  <div id="boardVeil"></div>
+  <canvas id="boardCanvas"></canvas>
+  <div id="boardBar"></div>
+  <div id="boardTag"></div>
+</div>
+
+<div id="overlay">
+  <div class="scrim" onclick="closeSheet()"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="icon-btn" id="closeBtn" onclick="closeSheet()" aria-label="Закрыть"></button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="modal"><div class="scrim" onclick="closeModal()"></div><div class="modal-box" id="modalBox"></div></div>
+
+<div id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="print"></div>
+
+<script>
+'use strict';
+/* ============================ БАЗА: утилиты ============================ */
+const $=s=>document.querySelector(s);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const rnd=x=>Math.round(x*1000)/1000;
+const ans=x=>String(rnd(x)).replace('.',',');
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const shuffle=arr=>{const c=arr.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;};
+function mulberry32(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)|0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function makeRng(seed){const f=mulberry32(seed);return{next:()=>f(),int:(a,b)=>a+Math.floor(f()*(b-a+1)),pick:arr=>arr[Math.floor(f()*arr.length)],shuffle:arr=>{const c=arr.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c;}};}
+function frac(n,d){return `<span class="frac"><span class="frac-n">${n}</span><span class="frac-d">${d}</span></span>`;}
+function fmtAnswer(a){if(/^-?\d+\/\d+$/.test(a)){const[n,d]=a.split('/');return frac(n,d);}return a;}
+function normalize(s){if(s===undefined||s===null)return'';return String(s).replace(/\s+/g,'').replace(/−/g,'-').replace(/,/g,'.').replace(/х/g,'x').replace(/у/g,'y').replace(/·/g,'').replace(/\*/g,'').replace(/²/g,'^2').replace(/³/g,'^3').toLowerCase();}
+function parseNumeric(s){if(!s)return null;const fm=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);if(fm){const d=parseFloat(fm[2]);if(!d)return null;const v=parseFloat(fm[1])/d;return isFinite(v)?v:null;}if(/^-?\d+(?:\.\d+)?$/.test(s))return parseFloat(s);return null;}
+function check(user,task){const u=normalize(user),c=normalize(task.answer);if(!u)return false;if(u===c)return true;const nu=parseNumeric(u),nc=parseNumeric(c);if(nu!==null&&nc!==null&&Math.abs(nu-nc)<0.0006)return true;return false;}
+function factorial(n){let f=1;for(let i=2;i<=n;i++)f*=i;return f;}
+const options=list=>'<ol class="opts">'+list.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const pm=n=>n<0?'− '+Math.abs(n):'+ '+n;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ============================ БАЗА: главы ============================ */
+const CHAPTERS=[
+{id:'g8-ch1',grade:8,title:'Рациональные дроби',themes:[
+ {id:'g8-reduce',name:'Сокращение дробей',generator:'reduceFraction'},
+ {id:'g8-sameDen',name:'Сложение/вычитание с одинаковыми знаменателями',generator:'sameDen'},
+ {id:'g8-diffDen',name:'Сложение/вычитание с разными знаменателями',generator:'diffDen'},
+ {id:'g8-mul',name:'Умножение дробей',generator:'mulFractions'},
+ {id:'g8-div',name:'Деление дробей',generator:'divFractions'}]},
+{id:'g8-ch2',grade:8,title:'Квадратные корни',themes:[
+ {id:'g8-root-basic',name:'Арифметический квадратный корень',generator:'rootBasic'},
+ {id:'g8-root-props',name:'Свойства корня',generator:'rootProps'},
+ {id:'g8-root-transform',name:'Преобразование выражений с корнями',generator:'rootTransform'}]},
+{id:'g8-ch3',grade:8,title:'Уравнения и системы',themes:[
+ {id:'g8-quad-eq',name:'Квадратные уравнения',generator:'quadEq'},
+ {id:'g8-vieta',name:'Теорема Виета',generator:'vieta'},
+ {id:'g8-frac-eq',name:'Дробные рациональные уравнения',generator:'fracEq'},
+ {id:'g8-root-eq',name:'Уравнения с корнями',generator:'rootEq'},
+ {id:'g8-quad-trin',name:'Квадратный трёхчлен',generator:'quadTrinomial'},
+ {id:'g8-factor-trin',name:'Разложение на множители',generator:'factorTrinomial'}]},
+{id:'g8-ch4',grade:8,title:'Неравенства',themes:[
+ {id:'g8-lin-ineq',name:'Линейные неравенства',generator:'linIneq'},
+ {id:'g8-sys-ineq',name:'Системы линейных неравенств',generator:'sysIneq'}]},
+{id:'g8-ch5',grade:8,title:'Функции',themes:[
+ {id:'g8-fn-domain',name:'Функция: значения и нули',generator:'fnDomain'},
+ {id:'g8-linear-fn',name:'Свойства линейной функции',generator:'linearFn'},
+ {id:'g8-frac-sqrt-fn',name:'Функции y=k/x и y=√x',generator:'fractionSqrt'}]},
+{id:'g8-ch6',grade:8,title:'Степень с целым показателем',themes:[
+ {id:'g8-neg-pow',name:'Степень с отрицательным показателем',generator:'negPow'},
+ {id:'g8-pow-props',name:'Свойства степени',generator:'powProps'},
+ {id:'g8-std-form',name:'Стандартный вид числа',generator:'stdForm'}]},
+{id:'g9-ch1',grade:9,title:'Квадратичная функция',themes:[
+ {id:'g9-quad-vertex',name:'Вершина параболы и свойства',generator:'quadVertex'},
+ {id:'g9-quad-graph',name:'График квадратичной функции',generator:'quadGraph'},
+ {id:'g9-root-n',name:'Корень n-й степени',generator:'rootN'}]},
+{id:'g9-ch2',grade:9,title:'Уравнения и неравенства с одной переменной',themes:[
+ {id:'g9-quad-ineq',name:'Неравенства второй степени',generator:'quadIneq'},
+ {id:'g9-interval',name:'Метод интервалов',generator:'intervalM'},
+ {id:'g9-whole-eq',name:'Целые уравнения',generator:'wholeEq'}]},
+{id:'g9-ch3',grade:9,title:'Уравнения и неравенства с двумя переменными',themes:[
+ {id:'g9-graph-sys',name:'Графический способ решения систем',generator:'graphSys'},
+ {id:'g9-sys-quad',name:'Системы уравнений второй степени',generator:'sysQuad'},
+ {id:'g9-ineq-vars',name:'Неравенства с двумя переменными',generator:'ineqVars'}]},
+{id:'g9-ch4',grade:9,title:'Арифметическая и геометрическая прогрессии',themes:[
+ {id:'g9-arith',name:'Арифметическая прогрессия',generator:'arithProg'},
+ {id:'g9-geom',name:'Геометрическая прогрессия',generator:'geomProg'},
+ {id:'g9-prog-mix',name:'Смешанные задачи',generator:'progMix'}]},
+{id:'g9-ch5',grade:9,title:'Элементы комбинаторики и теории вероятностей',themes:[
+ {id:'g9-comb',name:'Комбинаторные задачи',generator:'combTasks'},
+ {id:'g9-prob',name:'Вероятность событий',generator:'probability'},
+ {id:'g9-freq',name:'Относительная частота',generator:'freq'}]}
+];
+
+/* ============================ БАЗА: таблицы и справочник ============================ */
+function squaresTable(){const head='<tr><th></th>'+[...Array(10)].map((_,u)=>`<th>${u}</th>`).join('')+'</tr>';const rows=[...Array(9)].map((_,t)=>`<tr><th>${t+1}</th>`+[...Array(10)].map((_,u)=>`<td>${((t+1)*10+u)**2}</td>`).join('')+'</tr>').join('');return `<h4>Таблица квадратов (10–99)</h4><div class="tbl"><table>${head}${rows}</table></div>`;}
+function squaresInline(){const head='<tr><th>n</th><th>n²</th><th>n</th><th>n²</th></tr>';const rows=[];for(let i=1;i<=20;i++)rows.push(`<tr><td>${i}</td><td>${i*i}</td><td>${i+20}</td><td>${(i+20)*(i+20)}</td></tr>`);return `<h4>Таблица квадратов (1–40)</h4><div class="tbl"><table>${head}${rows.join('')}</table></div>`;}
+const TRIG_ANGLES=[['0°','0','1','0'],['30°',frac(1,2),frac('√3',2),frac('√3',3)],['45°',frac('√2',2),frac('√2',2),'1'],['60°',frac('√3',2),frac(1,2),'√3'],['90°','1','0','–'],['120°',frac('√3',2),'−'+frac(1,2),'−√3'],['135°',frac('√2',2),'−'+frac('√2',2),'−1'],['150°',frac(1,2),'−'+frac('√3',2),'−'+frac('√3',3)],['180°','0','−1','0']];
+function trigTables(){const s=TRIG_ANGLES.map(([a,s,c,t])=>`<tr><th>${a}</th><td>${s}</td><td>${c}</td><td>${t}</td></tr>`).join('');return '<h4>Синусы и косинусы основных углов</h4><div class="tbl"><table><tr><th>α</th><th>sin α</th><th>cos α</th><th>tg α</th></tr>'+s+'</table></div>';}
+const REFERENCE=[
+['Степени и корни',['a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>, a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup>, (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>','√(ab) = √a · √b, (√a)² = a']],
+['Формулы сокращённого умножения',['(a ± b)² = a² ± 2ab + b²','a² − b² = (a − b)(a + b)','a³ ± b³ = (a ± b)(a² ∓ ab + b²)']],
+['Квадратное уравнение',['ax² + bx + c = 0, D = b² − 4ac',`x = ${frac('−b ± √D','2a')}`,'Теорема Виета: x₁ + x₂ = −p, x₁ · x₂ = q для x² + px + q = 0']],
+['Прогрессии',['Арифметическая: a<sub>n</sub> = a₁ + d(n − 1), S<sub>n</sub> = '+frac('(a₁ + a<sub>n</sub>)n',2),'Геометрическая: b<sub>n</sub> = b₁q<sup>n−1</sup>, S<sub>n</sub> = '+frac('b₁(q<sup>n</sup> − 1)','q − 1')]],
+['Вероятность',['P = '+frac('m','n')+' — благоприятные / все исходы','P(не A) = 1 − P(A)']],
+['Треугольник',['Сумма углов 180°','S = '+frac(1,2)+'ah = '+frac(1,2)+'ab · sin C','Пифагор: c² = a² + b²','sin A = '+frac('противолежащий','гипотенуза')+', cos A = '+frac('прилежащий','гипотенуза')]],
+['Четырёхугольники',['Параллелограмм: S = ah','Ромб: S = '+frac('d₁d₂',2),'Трапеция: S = '+frac('a + b',2)+' · h']],
+['Окружность',['C = 2πR, S = πR²','Вписанный угол равен половине центрального','Радиус ⟂ касательной в точке касания']],
+['Шкала оценок ФИПИ (31 балл)',['«2»: 0–7, «3»: 8–14, «4»: 15–21, «5»: 22–31','Не менее 2 баллов за геометрию (№ 15–19, 23–25)','Только часть 1 (19 баллов): «3» от 8, «4» от 13, «5» от 17']]
+];
+const EX=(title,body)=>`<div class="example"><b>Пример: ${title}</b><br>${body}</div>`;
+
+/* ============================ БАЗА: теория ============================ */
+const THEORY={
+'g8-reduce':`<h4>Основное свойство дроби</h4><p>Если числитель и знаменатель умножить или разделить на одно и то же ненулевое выражение, значение дроби не изменится.</p><p><b>Формулы:</b> ${frac('a','b')} = ${frac('a·c','b·c')}, c ≠ 0.</p><h4>Алгоритм сокращения</h4><ul><li>Разложить числитель на множители.</li><li>Разложить знаменатель на множители.</li><li>Сократить общие множители.</li></ul><p><b>Важно:</b> сокращать можно только <b>множители</b>, а не слагаемые.</p><h4>Формулы для разложения</h4><p>a² − b² = (a−b)(a+b); a² ± 2ab + b² = (a±b)²; a³ ± b³ = (a±b)(a²∓ab+b²).</p>${EX('(x² − 9)/(x + 3)','<b>Шаг 1.</b> Числитель — разность квадратов: x² − 9 = (x−3)(x+3).<br><b>Шаг 2.</b> Знаменатель: (x+3).<br><b>Шаг 3.</b> Сокращаем на (x+3): получаем x − 3 (при x ≠ −3).')}`,
+'g8-sameDen':`<h4>Правило</h4><p>${frac('a','c')} + ${frac('b','c')} = ${frac('a+b','c')}; ${frac('a','c')} − ${frac('b','c')} = ${frac('a−b','c')}.</p><p>Знаменатель не меняется, работаем только с числителями.</p>${EX('(x+1)/(x+2) + 3/(x+2)','<b>Шаг 1.</b> Складываем числители: (x+1) + 3 = x+4.<br><b>Шаг 2.</b> Записываем дробь: (x+4)/(x+2), x ≠ −2.<br><b>Внимание:</b> (x+4)/(x+2) ≠ 4/2 — сокращать слагаемые нельзя.')}`,
+'g8-diffDen':`<h4>Алгоритм приведения</h4><ul><li>Разложить каждый знаменатель.</li><li>Найти НОЗ — наименьший общий знаменатель.</li><li>Найти дополнительные множители.</li><li>Умножить каждую дробь на свой доп. множитель.</li><li>Сложить (вычесть) числители, знаменатель оставить общим.</li><li>Сократить, если можно.</li></ul><p><b>Полезно:</b> b − a = −(a − b).</p>${EX('1/x + 1/y','<b>Шаг 1.</b> НОЗ = xy.<br><b>Шаг 2.</b> Доп. множители: y и x.<br><b>Шаг 3.</b> y/(xy) + x/(xy) = (x+y)/(xy).')}`,
+'g8-mul':`<h4>Правило</h4><p>${frac('a','b')} · ${frac('c','d')} = ${frac('a·c','b·d')}.</p><h4>Алгоритм</h4><ul><li>Разложить всё на множители.</li><li>Сократить общие множители (крест-накрест тоже можно).</li><li>Перемножить оставшиеся числители и знаменатели.</li></ul>${EX('(x² − 4)/(x+3) · (x+3)/(x−2)','<b>Шаг 1.</b> x² − 4 = (x−2)(x+2).<br><b>Шаг 2.</b> Сокращаем (x+3) и (x−2):<br>(x−2)(x+2)/(x+3) · (x+3)/(x−2) = x + 2 (при x ≠ −3, x ≠ 2).')}`,
+'g8-div':`<h4>Правило</h4><p>${frac('a','b')} : ${frac('c','d')} = ${frac('a','b')} · ${frac('d','c')}.</p><p>Деление заменяется умножением на обратную дробь.</p>${EX('(x² − 9)/(x−1) : (x−3)/(x−1)','<b>Шаг 1.</b> Переворачиваем вторую дробь: (x²−9)/(x−1) · (x−1)/(x−3).<br><b>Шаг 2.</b> x²−9 = (x−3)(x+3).<br><b>Шаг 3.</b> Сокращаем: остаётся x + 3 (при x ≠ 1, x ≠ 3).')}`,
+'g8-root-basic':`<h4>Определение</h4><p>√a = b означает: b ≥ 0 и b² = a.</p><p>Подкоренное выражение должно быть неотрицательным: a ≥ 0.</p><h4>Свойства</h4><p>(√a)² = a при a ≥ 0; √(a²) = |a| для любого a.</p>${EX('√144','<b>Шаг 1.</b> Ищем число, квадрат которого 144.<br><b>Шаг 2.</b> 12² = 144, значит √144 = 12.<br>Другие примеры: (√7)² = 7, √((−3)²) = |−3| = 3.')}${squaresInline()}`,
+'g8-root-props':`<h4>Корень из произведения</h4><p>√(a·b) = √a · √b при a ≥ 0, b ≥ 0.</p><h4>Корень из дроби</h4><p>√(a/b) = √a/√b при a ≥ 0, b > 0.</p>${EX('√12 · √3','<b>Шаг 1.</b> По свойству: √12 · √3 = √(12·3) = √36.<br><b>Шаг 2.</b> √36 = 6.')}${EX('√27 / √3','√27/√3 = √(27/3) = √9 = 3.')}`,
+'g8-root-transform':`<h4>Ключевые тождества</h4><ul><li>(√a)² = a при a ≥ 0</li><li>√(a²) = |a|</li><li>√(ab) = √a·√b</li><li>√(a/b) = √a/√b</li></ul>${EX('(√3 + √12)²','<b>Шаг 1.</b> Раскрываем как квадрат суммы: (√3)² + 2·√3·√12 + (√12)².<br><b>Шаг 2.</b> (√3)² = 3, (√12)² = 12, √3·√12 = √36 = 6.<br><b>Шаг 3.</b> 3 + 2·6 + 12 = 27.')}`,
+'g8-quad-eq':`<h4>Определение</h4><p>ax² + bx + c = 0, a ≠ 0.</p><h4>Дискриминант</h4><p>D = b² − 4ac.</p><ul><li>D > 0 — два корня</li><li>D = 0 — один корень</li><li>D < 0 — корней нет</li></ul><p><b>Формула корней:</b> x = ${frac('−b ± √D','2a')}.</p><h4>Неполные уравнения</h4><p>ax² + bx = 0 → x(ax+b) = 0 → x₁ = 0, x₂ = −${frac('b','a')}.</p><p>ax² + c = 0 → x² = −${frac('c','a')}.</p>${EX('2x² − 7x + 3 = 0','<b>Шаг 1.</b> D = (−7)² − 4·2·3 = 49 − 24 = 25.<br><b>Шаг 2.</b> √D = 5.<br><b>Шаг 3.</b> x = (7 ± 5)/4 → x₁ = 3, x₂ = ½.')}`,
+'g8-vieta':`<h4>Теорема Виета</h4><p>Для приведённого x² + px + q = 0 с корнями x₁, x₂:</p><p>x₁ + x₂ = −p, x₁ · x₂ = q.</p><h4>Обратная теорема</h4><p>Если m + n = −p и m·n = q, то m и n — корни x² + px + q = 0.</p><h4>Тождества</h4><p>x₁² + x₂² = (x₁+x₂)² − 2x₁x₂;</p><p>(x₁−x₂)² = (x₁+x₂)² − 4x₁x₂.</p>${EX('x² − 5x + 6 = 0','<b>Шаг 1.</b> p = −5, q = 6.<br><b>Шаг 2.</b> Сумма корней = 5, произведение = 6.<br>Подбором: 2 и 3.')}`,
+'g8-frac-eq':`<h4>Что это</h4><p>Уравнение, где хотя бы одна часть — дробь с переменной в знаменателе.</p><h4>Алгоритм</h4><ol><li>Найти ОДЗ — знаменатели ≠ 0.</li><li>Найти общий знаменатель.</li><li>Умножить обе части на общий знаменатель.</li><li>Решить целое уравнение.</li><li>Проверить по ОДЗ, посторонние отбросить.</li></ol>${EX('2/(x−1) + 1/(x−2) = 2','<b>Шаг 1.</b> ОДЗ: x ≠ 1, x ≠ 2.<br><b>Шаг 2.</b> Общий знаменатель (x−1)(x−2).<br><b>Шаг 3.</b> 2(x−2) + 1(x−1) = 2(x−1)(x−2).<br><b>Шаг 4.</b> 2x−4+x−1 = 2x²−6x+4 → 2x²−9x+9 = 0 → x = 3 или 1,5.<br><b>Шаг 5.</b> Оба не равны 1 и 2 — оба подходят.')}`,
+'g8-root-eq':`<h4>Уравнения вида √f(x) = g(x)</h4><p>Самый частый случай: корень с одной стороны, выражение без корня — с другой.</p><h4>Алгоритм</h4><ol><li>Уединить корень (оставить его одного в части уравнения).</li><li>Возвести обе части в квадрат.</li><li>Решить получившееся уравнение.</li><li>Проверить корни в исходном уравнении — при возведении в квадрат могут появиться посторонние корни.</li></ol><p><b>Дополнительно:</b> правая часть g(x) должна быть неотрицательной, иначе корней нет.</p>${EX('√(x+5) = x−1','<b>Шаг 1.</b> Корень уже уединён.<br><b>Шаг 2.</b> x + 5 = (x−1)² = x² − 2x + 1.<br><b>Шаг 3.</b> x² − 3x − 4 = 0 → (x−4)(x+1) = 0 → x = 4 или x = −1.<br><b>Шаг 4.</b> Проверка:<br>• x = 4: √9 = 3, 4 − 1 = 3 ✓;<br>• x = −1: √4 = 2, −1 − 1 = −2 ✗ — посторонний.<br><b>Ответ:</b> x = 4.')}`,
+'g8-quad-trin':`<h4>Определение</h4><p>Квадратный трёхчлен — многочлен вида ax² + bx + c, где a ≠ 0.</p><h4>Корни трёхчлена</h4><p>Это корни уравнения ax² + bx + c = 0.</p><p>Дискриминант D = b² − 4ac определяет количество корней:</p><ul><li>D > 0 — два корня</li><li>D = 0 — один корень (двойной)</li><li>D < 0 — корней нет</li></ul>${EX('Найти корни трёхчлена x² − 5x + 6','<b>Шаг 1.</b> Приравниваем к нулю: x² − 5x + 6 = 0.<br><b>Шаг 2.</b> По теореме Виета: x₁ + x₂ = 5, x₁·x₂ = 6.<br><b>Шаг 3.</b> Подбором: 2 и 3.<br><b>Проверка:</b> 2² − 5·2 + 6 = 4 − 10 + 6 = 0 ✓.')}${EX('Сколько корней у 2x² − 4x + 5?','<b>Шаг 1.</b> D = (−4)² − 4·2·5 = 16 − 40 = −24.<br><b>Шаг 2.</b> D < 0 → корней нет.')}${EX('При каком c у x² + 6x + c один корень?','<b>Шаг 1.</b> D = 6² − 4c = 36 − 4c.<br><b>Шаг 2.</b> Один корень ⇔ D = 0 ⇔ c = 9.<br><b>Проверка:</b> x² + 6x + 9 = (x+3)² — действительно полный квадрат.')}`,
+'g8-factor-trin':`<h4>Теорема</h4><p>Если x₁, x₂ — корни квадратного трёхчлена ax² + bx + c, то</p><p><b>ax² + bx + c = a(x − x₁)(x − x₂).</b></p><h4>Алгоритм</h4><ol><li>Найти корни уравнения ax² + bx + c = 0.</li><li>Подставить в формулу a(x − x₁)(x − x₂).</li><li>При необходимости перегруппировать.</li></ol><h4>Формулы</h4><p>a² − b² = (a − b)(a + b)</p><p>a³ ± b³ = (a ± b)(a² ∓ ab + b²)</p>${EX('x² − 5x + 6','<b>Шаг 1.</b> Корни 2 и 3.<br><b>Шаг 2.</b> Разложение: (x − 2)(x − 3).')}${EX('2x² − 7x + 3','<b>Шаг 1.</b> D = 49 − 24 = 25, корни: 3 и ½.<br><b>Шаг 2.</b> 2(x − 3)(x − ½).<br><b>Шаг 3.</b> Переписываем красивее: (x − 3)(2x − 1).')}${EX('x² − 25','<b>Шаг 1.</b> Это разность квадратов: x² − 5².<br><b>Шаг 2.</b> Раскладываем: (x − 5)(x + 5).')}`,
+'g8-lin-ineq':`<h4>Определение</h4><p>ax > b, ax < b, ax ≥ b, ax ≤ b.</p><h4>Правила</h4><ul><li>Слагаемое переносится с противоположным знаком.</li><li>При умножении/делении на положительное число знак сохраняется.</li><li>При умножении/делении на отрицательное число знак <b>меняется на противоположный</b>.</li></ul>${EX('−2x + 5 < 1','<b>Шаг 1.</b> Переносим 5: −2x < 1 − 5 = −4.<br><b>Шаг 2.</b> Делим на −2, знак меняем: x > 2.<br>Наименьшее целое решение: 3.')}`,
+'g8-sys-ineq':`<h4>Определение</h4><p>Решение системы — пересечение решений каждого неравенства.</p><h4>Алгоритм</h4><ol><li>Решить каждое неравенство отдельно.</li><li>Отметить решения на одной числовой прямой.</li><li>Найти пересечение (общую часть).</li></ol>${EX('{ 2x−1 > 3, x+4 < 10 }','<b>Шаг 1.</b> 2x > 4 → x > 2.<br><b>Шаг 2.</b> x < 6.<br><b>Шаг 3.</b> Пересечение (2; 6). Целые: 3, 4, 5 — всего 3.')}`,
+'g8-fn-domain':`<h4>Функция</h4><p>Зависимость, при которой каждому x соответствует единственное y.</p><h4>Область определения</h4><ul><li>Знаменатель ≠ 0.</li><li>Под корнем чётной степени выражение ≥ 0.</li></ul><h4>Нуль функции</h4><p>Значение x, при котором f(x) = 0.</p>${EX('f(x) = 3x − 12','<b>Шаг 1.</b> Приравниваем к нулю: 3x − 12 = 0.<br><b>Шаг 2.</b> 3x = 12 → x = 4.<br>Нуль функции: x = 4.')}`,
+'g8-linear-fn':`<h4>Свойства y = kx + b</h4><ul><li>k > 0 — возрастает, k < 0 — убывает, k = 0 — постоянна.</li><li>График — прямая; проходит через (0; b).</li><li>Пересекает Ox при x = −b/k.</li></ul><h4>Параллельность</h4><p>y = k₁x + b₁ ∥ y = k₂x + b₂ ⇔ k₁ = k₂.</p>${EX('y = kx − 3 ∥ y = 4x + 1','<b>Шаг 1.</b> По условию параллельности k₁ = k₂.<br><b>Шаг 2.</b> k = 4.')}`,
+'g8-frac-sqrt-fn':`<h4>y = k/x</h4><p>Обратная пропорциональность, x ≠ 0. График — гипербола. При k > 0 в I и III четвертях, при k < 0 во II и IV.</p><h4>y = √x</h4><p>Область определения x ≥ 0. График — правая ветвь параболы.</p>${EX('y = 6/x при x = 3','y = 6/3 = 2.')}${EX('√x = 3','x = 3² = 9.')}`,
+'g8-neg-pow':`<h4>Определение</h4><p>a⁻ⁿ = ${frac(1,'aⁿ')}, a ≠ 0.</p><h4>Почему так</h4><p>Хотим aᵐ · a⁻ᵐ = a⁰ = 1, значит a⁻ᵐ = 1/aᵐ.</p>${EX('2⁻³','2⁻³ = 1/2³ = 1/8.')}${EX('(1/2)⁻³','(1/2)⁻³ = 2³ = 8.')}${EX('(2/3)⁻²','(2/3)⁻² = (3/2)² = 9/4.')}`,
+'g8-pow-props':`<h4>Свойства</h4><ul><li>aᵐ · aⁿ = aᵐ⁺ⁿ</li><li>aᵐ : aⁿ = aᵐ⁻ⁿ</li><li>(aᵐ)ⁿ = aᵐⁿ</li><li>(ab)ⁿ = aⁿbⁿ, (a/b)ⁿ = aⁿ/bⁿ</li></ul>${EX('2⁻³ · 2⁵','<b>Шаг 1.</b> 2⁻³ · 2⁵ = 2⁻³⁺⁵ = 2².<br><b>Шаг 2.</b> 2² = 4.')}`,
+'g8-std-form':`<h4>Определение</h4><p>a · 10ⁿ, где 1 ≤ a < 10, n — целое (порядок).</p><h4>Перевод</h4><ul><li>Большое число → n > 0, запятая сдвигается влево.</li><li>Малое число → n < 0, запятая сдвигается вправо.</li></ul><p><b>Умножение:</b> (a·10ᵐ)(b·10ⁿ) = (ab)·10ᵐ⁺ⁿ.</p>${EX('520 000','520 000 = 5,2 · 10⁵.')}${EX('0,00052','0,00052 = 5,2 · 10⁻⁴.')}`,
+'g9-quad-vertex':`<h4>Вершина параболы y = ax² + bx + c</h4><p>x₀ = −${frac('b','2a')}, y₀ = f(x₀).</p><p>При a > 0 в вершине минимум, при a < 0 — максимум.</p><h4>Вершинная форма</h4><p>y = a(x−m)² + n, вершина (m; n).</p><p>Если известна вершина (m; n) и точка (p; q): a = ${frac('q − n','(p − m)²')}.</p>${EX('y = x² − 6x + 5','<b>Шаг 1.</b> x₀ = −(−6)/(2·1) = 3.<br><b>Шаг 2.</b> y₀ = 3² − 6·3 + 5 = −4.<br>Вершина (3; −4).')}`,
+'g9-quad-graph':`<h4>График</h4><p>Парабола. a > 0 — ветви вверх, a < 0 — вниз.</p><h4>Нули функции</h4><p>Корни ax² + bx + c = 0.</p><h4>Знак</h4><p>y > 0 — выше Ox, y < 0 — ниже.</p>${EX('x² − 5x + 6 < 0','<b>Шаг 1.</b> Корни: x = 2 и x = 3.<br><b>Шаг 2.</b> Ветви вверх → функция < 0 между корнями: (2; 3).<br><b>Шаг 3.</b> Целых чисел нет. Ответ: 0.')}`,
+'g9-root-n':`<h4>Определение</h4><p>ⁿ√a = b ⇔ bⁿ = a.</p><p>При чётном n: a ≥ 0, b ≥ 0. При нечётном: a любое, b имеет знак a.</p>${EX('∛27','∛27 = 3, т.к. 3³ = 27.')}${EX('⁵√(−32)','⁵√(−32) = −2, т.к. (−2)⁵ = −32.')}`,
+'g9-quad-ineq':`<h4>Неравенства ax² + bx + c > 0 (или < 0)</h4><h4>Алгоритм</h4><ol><li>Найти корни r₁ < r₂ уравнения = 0.</li><li>Схема знаков параболы.</li><li>При a > 0: «+» вне корней, «−» между.</li></ol>${EX('x² − 5x + 6 < 0','<b>Шаг 1.</b> Корни 2 и 3.<br><b>Шаг 2.</b> Ветви вверх → «−» между корнями.<br>Ответ: (2; 3).')}`,
+'g9-interval':`<h4>Метод интервалов</h4><ol><li>Найти нули числителя и знаменателя.</li><li>Отметить их на числовой прямой.</li><li>Определить знак в крайнем правом интервале.</li><li>Чередовать знаки при переходе через простой корень.</li></ol>${EX('(x−2)(x+1) > 0','<b>Шаг 1.</b> Нули: x = 2 и x = −1.<br><b>Шаг 2.</b> Промежутки: (−∞; −1), (−1; 2), (2; +∞).<br><b>Шаг 3.</b> При x > 2 оба множителя «+».<br><b>Шаг 4.</b> Чередуем: «+ − +».<br>Ответ: (−∞; −1) ∪ (2; +∞).')}`,
+'g9-whole-eq':`<h4>Целые уравнения</h4><h4>Биквадратное: ax⁴ + bx² + c = 0</h4><p>Замена t = x², t ≥ 0.</p>${EX('x⁴ − 13x² + 36 = 0','<b>Шаг 1.</b> t = x², t² − 13t + 36 = 0.<br><b>Шаг 2.</b> t₁ = 4, t₂ = 9.<br><b>Шаг 3.</b> x² = 4 → x = ±2; x² = 9 → x = ±3.<br>Ответ: ±2, ±3.')}<h4>Кубическое</h4><p>Сумма корней x³ + px² + qx + r = 0 равна −p.</p>`,
+'g9-graph-sys':`<h4>Графический способ</h4><ol><li>Построить графики обоих уравнений.</li><li>Найти точки пересечения.</li></ol><h4>Количество решений</h4><p>y = x² и y = kx + b: решаем x² − kx − b = 0.</p><p>D = k² + 4b. D > 0 — 2 точки, D = 0 — 1, D < 0 — 0.</p>${EX('y = x² и y = 2x + 3','<b>Шаг 1.</b> x² = 2x + 3 → x² − 2x − 3 = 0.<br><b>Шаг 2.</b> D = 4 + 12 = 16, x = (2 ± 4)/2 = 3 или −1.<br>Две общие точки.')}`,
+'g9-sys-quad':`<h4>Системы второй степени</h4><p>Если одно уравнение линейное — подстановка.</p><p>Если симметричная — замена u = x + y, v = xy.</p>${EX('{ x+y = 5, xy = 6 }','<b>Шаг 1.</b> x и y — корни t² − 5t + 6 = 0.<br><b>Шаг 2.</b> t = 2 или t = 3.<br><b>Шаг 3.</b> Решения (2; 3) и (3; 2).')}`,
+'g9-ineq-vars':`<h4>Неравенства с двумя переменными</h4><p>Решение — множество точек плоскости.</p><p>y > f(x) — выше графика; y < f(x) — ниже.</p>${EX('x,y ≥ 0, x+y ≤ 3','Целые точки: (0,0), (0,1), (0,2), (0,3), (1,0), (1,1), (1,2), (2,0), (2,1), (3,0). Всего 10.')}`,
+'g9-arith':`<h4>Арифметическая прогрессия</h4><p>Каждый член, начиная со второго, равен предыдущему плюс d.</p><p>aₙ = a₁ + d(n−1); Sₙ = ${frac('(a₁ + aₙ)·n',2)}.</p>${EX('a₁ = 2, d = 3','<b>Шаг 1.</b> a₁₀ = 2 + 3·9 = 29.<br><b>Шаг 2.</b> S₁₀ = (2+29)·10/2 = 155.')}`,
+'g9-geom':`<h4>Геометрическая прогрессия</h4><p>Каждый член равен предыдущему, умноженному на q.</p><p>bₙ = b₁·qⁿ⁻¹; Sₙ = ${frac('b₁(qⁿ − 1)','q − 1')} при q ≠ 1.</p>${EX('b₁ = 2, q = 3','<b>Шаг 1.</b> b₅ = 2·3⁴ = 162.<br><b>Шаг 2.</b> S₄ = 2(3⁴ − 1)/(3 − 1) = 2·80/2 = 80.')}`,
+'g9-prog-mix':`<h4>Смешанные задачи</h4><p>Используйте формулы обеих прогрессий.</p><p><b>Свойство арифметической:</b> aₙ = ${frac('aₙ₋₁ + aₙ₊₁',2)}.</p>${EX('3, x, 11 — арифметическая прогрессия','x = (3 + 11)/2 = 7.')}`,
+'g9-comb':`<h4>Комбинаторика</h4><p>n! = 1·2·...·n, 0! = 1.</p><p>Pₙ = n!.</p><p>A(n;k) = ${frac('n!','(n−k)!')}.</p><p>C(n;k) = ${frac('n!','k!(n−k)!')}.</p>${EX('C(7;3)','<b>Шаг 1.</b> Порядок не важен → сочетания.<br><b>Шаг 2.</b> C(7;3) = 7!/(3!·4!) = 5040/(6·24) = 35.')}`,
+'g9-prob':`<h4>Классическая вероятность</h4><p>P(A) = ${frac('m','n')}, где m — благоприятные, n — все равновозможные исходы.</p><p>P(не A) = 1 − P(A).</p>${EX('12 карандашей, 3 красных','<b>Шаг 1.</b> n = 12, m = 3.<br><b>Шаг 2.</b> P = 3/12 = 1/4 = 0,25.')}`,
+'g9-freq':`<h4>Относительная частота</h4><p>Частота = ${frac('m','n')}, где m — наступлений, n — всего испытаний.</p><p>При большом n частота приближается к вероятности.</p>${EX('200 деталей, 12 бракованных','Частота брака = 12/200 = 0,06.')}`
+};
+
+/* ============================ БАЗА: генераторы ============================ */
+function polyStr(a,b,c){let s;if(a===1)s='x²';else if(a===-1)s='−x²';else s=`${a}x²`;if(b!==0)s+=b>0?` + ${b}x`:` − ${Math.abs(b)}x`;if(c!==0)s+=c>0?` + ${c}`:` − ${Math.abs(c)}`;return s;}
+const fFr=r=>r<0?`(x + ${Math.abs(r)})`:`(x − ${Math.abs(r)})`;
+const GENERATORS={
+reduceFraction:{easy(rng){const a=rng.int(2,9),b=rng.int(2,9),g=gcd(a,b)||1,k=rng.int(2,5),v=rng.pick(['x','a','b','y']),na=a/g,da=b/g;return{prompt:`Сократите дробь ${frac(`${k*a}${v}`,`${k*b}${v}`)}.`,answer:na===da?'1':(da===1?String(na):`${na}/${da}`),solution:`${frac(`${k*a}${v}`,`${k*b}${v}`)} = ${frac(`${na}${v}`,`${da}${v}`)} = ${da===1?na:frac(na,da)}.`};},medium(rng){const a=rng.int(2,9),v=rng.pick(['x','a','b','m']);return{prompt:`Сократите дробь ${frac(`${v}² − ${a*a}`,`${v} − ${a}`)}.`,answer:`${v}+${a}`,solution:`Разность квадратов: ${v}²−${a*a} = (${v}−${a})(${v}+${a}). Ответ: ${v} + ${a}.`};},hard(rng){const a=rng.int(2,5),k=a+rng.int(3,6),val=k-a;return{prompt:`Упростите ${frac(`x²−${2*a}x+${a*a}`,`x−${a}`)} и найдите значение при x = ${k}.`,answer:String(val),solution:`(x−${a})² сокращаем: x − ${a}.<br>При x=${k}: ${val}.`};}},
+sameDen:{easy(rng){const a=rng.int(1,9),b=rng.int(1,9),c=rng.int(2,9),g=gcd(a+b,c)||1;return{prompt:`Вычислите: ${frac(a,c)} + ${frac(b,c)}.`,answer:(c/g===1)?String((a+b)/g):`${(a+b)/g}/${c/g}`,solution:`${frac(a+b,c)}${g>1?' = '+frac((a+b)/g,c/g):''}.`};},medium(rng){const b=rng.int(3,6),a=rng.int(1,b-1);return{prompt:`Упростите: ${frac(`x+${a}`,`x+${b}`)} + ${frac(b-a,`x+${b}`)}.`,answer:'1',solution:`${frac(`x+${b}`,`x+${b}`)} = 1.`};},hard(rng){const a=rng.int(1,4),b=rng.int(2,6),k=a+b+rng.int(1,3);return{prompt:`Упростите ${frac(`x²+${a}x`,`x−${b}`)} − ${frac(`${b}x+${a*b}`,`x−${b}`)} и найдите при x = ${k}.`,answer:String(k+a),solution:`(x−${b})(x+${a}) / (x−${b}) = x+${a}. При x=${k}: ${k+a}.`};}},
+diffDen:{easy(rng){const a=rng.int(2,7),b=rng.int(2,7),n=a+b,d=a*b,g=gcd(n,d)||1;return{prompt:`Вычислите: ${frac(1,a)} + ${frac(1,b)}.`,answer:(d/g===1)?String(n/g):`${n/g}/${d/g}`,solution:`${frac(n,d)}${g>1?' = '+frac(n/g,d/g):''}.`};},medium(rng){const a=rng.int(2,5),b=rng.int(2,5),dd=b-a;return{prompt:`Упростите: ${frac(1,`x−${a}`)} + ${frac(1,`x+${b}`)}.`,answer:`(2x${dd>=0?'+':'-'}${Math.abs(dd)})/((x-${a})(x+${b}))`,solution:`Общий знаменатель (x−${a})(x+${b}). Числитель: (x+${b})+(x−${a}) = 2x ${pm(dd)}.`};},hard(rng){const a=rng.int(2,4),k=a+rng.int(1,3),num=2*k,den=k*k-a*a,g=gcd(num,den)||1,na=num/g,da=den/g;return{prompt:`Упростите ${frac(1,`x−${a}`)}+${frac(1,`x+${a}`)} и найдите при x=${k}.`,answer:da===1?String(na):`${na}/${da}`,solution:`${frac('2x',`x²−${a*a}`)}. При x=${k}: ${frac(2*k,k*k-a*a)}${g>1?' = '+frac(na,da):''}.`};}},
+mulFractions:{easy(rng){const a=rng.int(1,6),b=rng.int(2,9),c=rng.int(2,6),d=rng.int(2,9),n=a*c,den=b*d,g=gcd(n,den)||1;return{prompt:`Вычислите: ${frac(a,b)} · ${frac(c,d)}.`,answer:(den/g===1)?String(n/g):`${n/g}/${den/g}`,solution:`${frac(n,den)}${g>1?' = '+frac(n/g,den/g):''}.`};},medium(rng){const a=rng.int(2,5),b=rng.int(2,5);return{prompt:`Упростите: ${frac(`x²−${a*a}`,`x+${b}`)} · ${frac(`x+${b}`,`x−${a}`)}.`,answer:`x+${a}`,solution:`Сокращаем: x + ${a}.`};},hard(rng){const a=rng.int(2,4),b=rng.int(2,4),k=rng.int(3,8);return{prompt:`Упростите ${frac(`(x+${a})²`,`x+${b}`)} · ${frac(`x+${b}`,`x+${a}`)} и найдите при x=${k}.`,answer:String(k+a),solution:`= x + ${a}. При x=${k}: ${k+a}.`};}},
+divFractions:{easy(rng){const a=rng.int(1,6),b=rng.int(2,9),c=rng.int(2,6),d=rng.int(2,9),n=a*d,den=b*c,g=gcd(n,den)||1;return{prompt:`Вычислите: ${frac(a,b)} : ${frac(c,d)}.`,answer:(den/g===1)?String(n/g):`${n/g}/${den/g}`,solution:`${frac(a,b)} · ${frac(d,c)} = ${frac(n,den)}${g>1?' = '+frac(n/g,den/g):''}.`};},medium(rng){const a=rng.int(2,6);return{prompt:`Упростите: ${frac(`x²−${a*a}`,'x−1')} : ${frac(`x−${a}`,'x−1')}.`,answer:`x+${a}`,solution:`${frac(`(x−${a})(x+${a})`,`x−${a}`)} = x + ${a}.`};},hard(rng){const a=rng.int(2,4),b=rng.int(3,6),k=rng.int(3,8);return{prompt:`Упростите ${frac(`x²−${a*a}`,`x+${b}`)} : ${frac(`x−${a}`,`x+${b}`)} и найдите при x=${k}.`,answer:String(k+a),solution:`= x + ${a}. При x=${k}: ${k+a}.`};}},
+rootBasic:{easy(rng){const s=[4,9,16,25,36,49,64,81,100,121,144,169,196,225,256,289,324,361,400,441];const n=rng.pick(s),k=Math.sqrt(n);return{prompt:`Вычислите: √${n}.`,answer:String(k),solution:`√${n} = ${k}, т.к. ${k}² = ${n}.`};},medium(rng){const a=rng.pick([4,9,16,25,36,49,64]),b=rng.pick([4,9,16,25,36,49,64,81,100,121]);return{prompt:`Вычислите: √${a} + √${b}.`,answer:String(Math.sqrt(a)+Math.sqrt(b)),solution:`${Math.sqrt(a)} + ${Math.sqrt(b)} = ${Math.sqrt(a)+Math.sqrt(b)}.`};},hard(rng){const a=rng.pick([4,9,16,25,36,49,64]),b=rng.pick([4,9,16,25,36,49]),c=rng.pick([4,9,16,25,36]);return{prompt:`Вычислите: (√${a})² + (√${b})² − √${c}.`,answer:String(a+b-Math.sqrt(c)),solution:`${a}+${b}−${Math.sqrt(c)} = ${a+b-Math.sqrt(c)}.`};}},
+rootProps:{easy(rng){const k=rng.int(2,6),m=rng.int(2,5),a=k,b=k*m*m;return{prompt:`Вычислите: √${a} · √${b}.`,answer:String(k*m),solution:`√(${a}·${b}) = √${a*b} = ${k*m}.`};},medium(rng){const p=rng.int(2,4),q=rng.int(2,4),A=p*p*q,B=q;if(A===B)return GENERATORS.rootProps.medium(rng);return{prompt:`Вычислите: √(${A} · ${B}).`,answer:String(p*q),solution:`√${A*B} = ${p*q}.`};},hard(rng){const k=rng.int(2,6),m=rng.int(2,6),A=k*k*m,B=m;return{prompt:`Вычислите: ${frac(`√${A}`,`√${B}`)}.`,answer:String(k),solution:`√(${A}/${B}) = √${k*k} = ${k}.`};}},
+rootTransform:{easy(rng){const n=rng.pick([4,9,16,25,36,49,64,81,100,121,144]);return{prompt:`Вычислите: (√${n})².`,answer:String(n),solution:`= ${n}.`};},medium(rng){const a=rng.pick([16,25,36,49,64,81,100]),b=rng.pick([4,9,16,25,36,49]);if(a<=b)return GENERATORS.rootTransform.medium(rng);return{prompt:`Вычислите: √${a} − √${b}.`,answer:String(Math.sqrt(a)-Math.sqrt(b)),solution:`${Math.sqrt(a)} − ${Math.sqrt(b)} = ${Math.sqrt(a)-Math.sqrt(b)}.`};},hard(rng){const m=rng.int(2,4),n=rng.int(2,4),a=m,b=m*n*n,sAB=m*n,val=a+b+2*sAB;return{prompt:`Вычислите: (√${a} + √${b})².`,answer:String(val),solution:`${a}+${b}+2·√${a*b} = ${val}.`};}},
+quadEq:{easy(rng){const r1=rng.int(1,6),r2=r1+rng.int(1,5),S=r1+r2,P=r1*r2;return{prompt:`Найдите больший корень уравнения x² − ${S}x + ${P} = 0.`,answer:String(r2),solution:`Корни ${r1} и ${r2}. Больший: ${r2}.`};},medium(rng){const a=rng.pick([2,3]),r1=rng.int(1,4),r2=r1+rng.int(1,3);const b=-a*(r1+r2),c=a*r1*r2,sign=b<0?'−':'+';return{prompt:`Найдите меньший корень уравнения ${a}x² ${sign} ${Math.abs(b)}x + ${c} = 0.`,answer:String(r1),solution:`Корни ${r1} и ${r2}. Меньший: ${r1}.`};},hard(rng){const r=rng.int(3,12),N=r*(r+1);return{prompt:`Произведение двух последовательных натуральных чисел равно ${N}. Найдите меньшее.`,answer:String(r),solution:`n(n+1)=${N} → n=${r}.`};}},
+vieta:{easy(rng){const r1=rng.int(1,6),r2=r1+rng.int(1,5),p=-(r1+r2),q=r1*r2;return{prompt:`Найдите сумму корней уравнения x² ${p<0?'−':'+'} ${Math.abs(p)}x + ${q} = 0.`,answer:String(r1+r2),solution:`x₁+x₂ = −p = ${r1+r2}.`};},medium(rng){const r1=rng.int(1,6),r2=r1+rng.int(1,5),p=-(r1+r2),q=r1*r2;return{prompt:`Один корень уравнения x² ${p<0?'−':'+'} ${Math.abs(p)}x + ${q} = 0 равен ${r1}. Найдите другой.`,answer:String(r2),solution:`x₂ = ${r1+r2} − ${r1} = ${r2}.`};},hard(rng){const r1=rng.int(1,5),r2=r1+rng.int(1,4),p=r1+r2,D=r2-r1,q=r1*r2;return{prompt:`Разность корней уравнения x² − ${p}x + q = 0 равна ${D}. Найдите q.`,answer:String(q),solution:`(x₁−x₂)² = p²−4q = ${D*D}. 4q = ${p*p-D*D}, q = ${q}.`};}},
+fracEq:{easy(rng){const k=rng.pick([2,3]),xr=rng.int(3,8),b=rng.int(1,xr-2),a=(k-1)*xr-k*b;if(a<=0)return GENERATORS.fracEq.easy(rng);return{prompt:`Решите уравнение ${frac(`x+${a}`,`x−${b}`)} = ${k}.`,answer:String(xr),solution:`x+${a}=${k}(x−${b}). ${a+k*b}=${k-1}x. x=${xr}.`};},medium(rng){const v=rng.pick([{a:2,b:-1,c:1,d:-2,k:2,roots:[1.5,3],bigger:3},{a:3,b:1,c:2,d:-2,k:2,roots:[0,3.5],bigger:3.5}]);return{prompt:`Найдите больший корень уравнения ${frac(v.a,`x ${v.b>=0?'+':'−'} ${Math.abs(v.b)}`)} + ${frac(v.c,`x ${v.d>=0?'+':'−'} ${Math.abs(v.d)}`)} = ${v.k}.`,answer:String(v.bigger),solution:`Корни: ${v.roots.map(ans).join(' и ')}. Больший: ${ans(v.bigger)}.`};},hard(rng){const[p,k,q]=rng.pick([[12,5,13],[3,4,5]]),r1=(p+q)/k,r2=(p-q)/k,big=Math.max(r1,r2);return{prompt:`Найдите больший корень уравнения ${frac(1,'x−1')} + ${frac(1,'x+1')} = ${frac(k,p)}.`,answer:ans(big),solution:`${k}x²−${2*p}x−${k}=0, D=${4*(p*p+k*k)}, √D=${2*q}.<br>Корни ${ans(r1)} и ${ans(r2)}. Больший ${ans(big)}.`};}},
+rootEq:{easy(rng){const k=rng.int(2,9);if(rng.next()<0.5){return{prompt:`Решите уравнение √x = ${k}.`,answer:String(k*k),solution:`Возводим обе части в квадрат: x = ${k}² = ${k*k}.<br>Проверка: √${k*k} = ${k} ✓.`};}const a=rng.int(1,10);return{prompt:`Решите уравнение √(x − ${a}) = ${k}.`,answer:String(k*k+a),solution:`x − ${a} = ${k}² = ${k*k}.<br>x = ${k*k} + ${a} = ${k*k+a}.<br>Проверка: √(${k*k+a} − ${a}) = √${k*k} = ${k} ✓.`};},medium(rng){const c=rng.int(3,6);const a=rng.pick([2,3]);const x=rng.int(1,10);const b=c*c-a*x;if(b<0)return GENERATORS.rootEq.medium(rng);return{prompt:`Решите уравнение √(${a}x + ${b}) = ${c}.`,answer:String(x),solution:`Возводим обе части в квадрат: ${a}x + ${b} = ${c}² = ${c*c}.<br>${a}x = ${c*c} − ${b} = ${a*x}.<br>x = ${x}.<br>Проверка: √(${a}·${x}+${b}) = √${c*c} = ${c} ✓.`};},hard(rng){const pairs=[[1,1],[5,1],[11,1],[10,2],[18,2],[3,3],[9,3]];const[a,b]=rng.pick(pairs);const p2=4*b+1+4*a;const p=Math.sqrt(p2);const x1=(2*b+1+p)/2;const x2=(2*b+1-p)/2;const valid=[x1,x2].filter(v=>v-b>=0);const answer=valid[0];const checked=x2<b?`x₂ = ${x2} < ${b}, значит x−${b} < 0 — посторонний корень.`:`x₂ = ${x2} ≥ ${b} — тоже подходит.`;return{prompt:`Решите уравнение √(x + ${a}) = x − ${b}.`,answer:String(answer),solution:`Возводим в квадрат: x + ${a} = (x−${b})² = x² − ${2*b}x + ${b*b}.<br>Получаем: x² − ${2*b+1}x + ${b*b-a} = 0.<br>D = ${p2}, √D = ${p}.<br>x₁ = ${x1}, x₂ = ${x2}.<br>${checked}<br>Ответ: ${answer}.`};}},
+quadTrinomial:{easy(rng){let r1=rng.int(-6,6),r2=rng.int(-6,6);while(r1===0||r2===0||r1===r2){r1=rng.int(-6,6);r2=rng.int(-6,6);}const b=-(r1+r2),c=r1*r2;const big=Math.max(r1,r2);return{prompt:`Найдите больший корень квадратного трёхчлена ${polyStr(1,b,c)}.`,answer:String(big),solution:`Корни уравнения ${polyStr(1,b,c)} = 0 по теореме Виета: сумма = ${-b}, произведение = ${c}.<br>Корни: ${r1} и ${r2}.<br>Больший: ${big}.`};},medium(rng){const a=rng.pick([1,2,3]);let r1=rng.int(-4,4),r2=r1+rng.int(1,4);const b=-a*(r1+r2),c=a*r1*r2;const D=b*b-4*a*c;if(rng.next()<0.5){const x0=rng.int(-3,3);const val=a*x0*x0+b*x0+c;return{prompt:`Найдите значение трёхчлена ${polyStr(a,b,c)} при x = ${x0}.`,answer:String(val),solution:`Подставляем x = ${x0}:<br>${a}·${x0}² ${b>=0?'+':'−'} ${Math.abs(b)}·${x0} ${c>=0?'+':'−'} ${Math.abs(c)} = ${val}.`};}return{prompt:`Сколько корней имеет трёхчлен ${polyStr(a,b,c)}?`,answer:D>0?'2':D===0?'1':'0',solution:`D = ${b}² − 4·${a}·${c} = ${D}.<br>${D>0?'D > 0 — два корня':D===0?'D = 0 — один корень':'D < 0 — корней нет'}.`};},hard(rng){const k=rng.int(2,6)*(rng.next()<0.5?1:-1);const b=2*k,c=k*k;return{prompt:`При каком значении c трёхчлен ${polyStr(1,b,0)} + c является полным квадратом (имеет единственный корень)?`,answer:String(c),solution:`Единственный корень ⇔ D = 0.<br>D = b² − 4c = ${b*b} − 4c = 0.<br>c = ${b*b}/4 = ${c}.<br>Проверка: ${polyStr(1,b,c)} = (x ${b<0?'+':'−'} ${Math.abs(k)})².`};}},
+factorTrinomial:{easy(rng){let r1=rng.int(-5,5),r2=rng.int(-5,5);while(r1===0||r2===0||r1===r2||r1===-r2){r1=rng.int(-5,5);r2=rng.int(-5,5);}const b=-(r1+r2),c=r1*r2;const poly=polyStr(1,b,c);const correct=fFr(r1)+fFr(r2);const w1=fFr(-r1)+fFr(r2);const w2=fFr(r1)+fFr(-r2);const w3=fFr(-r1)+fFr(-r2);const opts=shuffle([correct,w1,w2,w3]);const idx=opts.indexOf(correct)+1;return{prompt:`Разложите на множители: ${poly}.`+options(opts),answer:String(idx),solution:`Корни уравнения ${poly} = 0: x₁ = ${r1}, x₂ = ${r2}.<br>Разложение: a(x−x₁)(x−x₂) = ${correct}.<br>Ответ: вариант ${idx}.`};},medium(rng){const a=rng.pick([2,3]);let r1=rng.int(1,4),r2=r1+rng.int(1,3);if(rng.next()<0.5)r1=-r1;const b=-a*(r1+r2),c=a*r1*r2;const poly=polyStr(a,b,c);const correct=`${a}${fFr(r1)}${fFr(r2)}`;const w1=`${a}${fFr(-r1)}${fFr(r2)}`;const w2=`${a}${fFr(r1)}${fFr(-r2)}`;const w3=`${a}${fFr(-r1)}${fFr(-r2)}`;const opts=shuffle([correct,w1,w2,w3]);const idx=opts.indexOf(correct)+1;return{prompt:`Разложите на множители: ${poly}.`+options(opts),answer:String(idx),solution:`Корни: x₁ = ${r1}, x₂ = ${r2}.<br>Разложение: a(x−x₁)(x−x₂) = ${a}(x−${r1})(x−${r2}).<br>Ответ: вариант ${idx}.`};},hard(rng){const factor=rng.pick([[1,4],[1,9],[1,16],[1,25],[4,9],[4,16],[9,25],[4,25]]);const[p,q]=factor;const pRoot=Math.sqrt(p),qRoot=Math.sqrt(q);const poly=p===1?`x² − ${q}`:`${p}x² − ${q}`;const px=pRoot===1?'x':`${pRoot}x`;const correct=`(${px} − ${qRoot})(${px} + ${qRoot})`;const w1=`(${px} − ${qRoot})²`;const w2=`(${px} + ${qRoot})²`;const w3=`(${px} − ${q})(${px} + ${q})`;const opts=shuffle([correct,w1,w2,w3]);const idx=opts.indexOf(correct)+1;return{prompt:`Разложите на множители: ${poly}.`+options(opts),answer:String(idx),solution:`Формула разности квадратов: a² − b² = (a−b)(a+b).<br>${poly} = (${px})² − ${qRoot}² = ${correct}.<br>Ответ: вариант ${idx}.`};}},
+linIneq:{easy(rng){const a=rng.int(2,6),b=rng.int(2,20);if(rng.next()<0.5){const t=b/a,m=Math.floor(t)+1;return{prompt:`Найдите наименьшее целое решение ${a}x > ${b}.`,answer:String(m),solution:`x > ${ans(t)}, наименьшее целое ${m}.`};}const t=b/a,m=Math.ceil(t)-1;return{prompt:`Найдите наибольшее целое решение ${a}x < ${b}.`,answer:String(m),solution:`x < ${ans(t)}, наибольшее целое ${m}.`};},medium(rng){const a=rng.pick([-3,-2,2,3,4]),x0=rng.int(-5,5),b=rng.int(-10,10),c=a*x0+b;const bStr=b>=0?`+ ${b}`:`− ${Math.abs(b)}`;if(a>0)return{prompt:`Наибольшее целое решение ${a}x ${bStr} < ${c}.`,answer:String(x0-1),solution:`x < ${x0}, наибольшее ${x0-1}.`};return{prompt:`Наименьшее целое решение ${a}x ${bStr} < ${c}.`,answer:String(x0+1),solution:`Делим на ${a}<0, знак меняется: x > ${x0}. Наименьшее ${x0+1}.`};},hard(rng){const a=rng.int(2,4);let b=rng.int(1,4);if(b===a)b=a+1;const p=rng.int(1,4),q=rng.int(1,4),coef=a-b,prod=a*p+b*q,tgt=rng.int(-3,3),cVal=coef*tgt-prod;const ineq=`${a}(x−${p})−${b}(x+${q}) < ${cVal}`;if(coef>0)return{prompt:`Наибольшее целое решение ${ineq}.`,answer:String(tgt-1),solution:`${coef}x − ${prod} < ${cVal} → x < ${tgt}. Ответ ${tgt-1}.`};return{prompt:`Наименьшее целое решение ${ineq}.`,answer:String(tgt+1),solution:`${coef}x−${prod}<${cVal}, делим на ${coef}<0, x > ${tgt}. Ответ ${tgt+1}.`};}},
+sysIneq:{easy(rng){const a=rng.int(-5,2),b=a+rng.int(3,8),count=b-a-1;return{prompt:`Сколько целых решений у системы { x > ${a}, x < ${b} }?`,answer:String(count),solution:`x ∈ (${a};${b}), целых ${count}.`};},medium(rng){const x0=rng.int(-5,1),x1=x0+rng.int(2,6),b=2*x0,t=(b+1)/2;return{prompt:`Наименьшее целое решение системы { 2x−1 > ${b}, x < ${x1} }.`,answer:String(x0+1),solution:`x > ${ans(t)}, x < ${x1}. Ответ ${x0+1}.`};},hard(rng){const x0=rng.int(-3,3),x1=x0+rng.int(2,5),b1=2*x1-1,b2=3*x0+2;return{prompt:`Наибольшее целое решение системы { 2x−1 < ${b1}, 3x+2 > ${b2} }.`,answer:String(x1-1),solution:`x < ${x1}, x > ${x0}. Ответ ${x1-1}.`};}},
+fnDomain:{easy(rng){const k=rng.int(2,5),x0=rng.int(-5,5),b=-k*x0,arg=rng.int(-3,5),r=k*arg+b;const bStr=b>=0?`+ ${b}`:`− ${Math.abs(b)}`;return{prompt:`Дана функция f(x) = ${k}x ${bStr}. Найдите f(${arg}).`,answer:String(r),solution:`${k}·${arg} ${b>=0?'+':'−'} ${Math.abs(b)} = ${r}.`};},medium(rng){const k=rng.int(2,5),x0=rng.int(-6,6),b=-k*x0,bStr=b>=0?`+ ${b}`:`− ${Math.abs(b)}`;return{prompt:`Дана y = ${k}x ${bStr}. Найдите нуль функции.`,answer:String(x0),solution:`${k}x ${b>=0?'+':'−'} ${Math.abs(b)} = 0 → x = ${x0}.`};},hard(rng){const r1=rng.int(-4,0),r2=r1+rng.int(2,5),S=r1+r2,P=r1*r2,tgt=P+rng.int(1,3);return{prompt:`Дана f(x) = ${polyStr(1,-S,tgt)}. Найдите меньший корень уравнения f(x) = ${P}.`,answer:String(r1),solution:`x²−(${S})x+${tgt-P}=0, корни ${r1}, ${r2}. Меньший ${r1}.`};}},
+linearFn:{easy(rng){const k=rng.pick([2,3,4,5,-2,-3,-4]);return{prompt:`y = ${k}x + 1. Введите 1, если возрастает, 0 — если убывает.`,answer:k>0?'1':'0',solution:`k ${k>0?'>':'<'} 0 → ${k>0?'возрастает':'убывает'}.`};},medium(rng){const k0=rng.int(2,6),b0=rng.int(-5,5);return{prompt:`Найдите k, при котором y=kx−3 параллелен y=${k0}x ${b0>=0?'+':'−'} ${Math.abs(b0)}.`,answer:String(k0),solution:`k = ${k0}.`};},hard(rng){const x0=rng.int(1,4),y0=rng.int(4,15),b=rng.int(-5,3),k=(y0-b)/x0;if(!Number.isInteger(k)||k<=0)return GENERATORS.linearFn.hard(rng);return{prompt:`При каком k график y = kx ${b>=0?'+':'−'} ${Math.abs(b)} проходит через (${x0}; ${y0})?`,answer:String(k),solution:`${y0} = k·${x0} ${b>=0?'+':'−'} ${Math.abs(b)} → k = ${k}.`};}},
+fractionSqrt:{easy(rng){const k=rng.pick([6,8,12,10,15]),x0=rng.int(2,5);if(k%x0!==0)return GENERATORS.fractionSqrt.easy(rng);return{prompt:`Дана y = ${frac(k,'x')}. Найдите y при x = ${x0}.`,answer:String(k/x0),solution:`${frac(k,x0)} = ${k/x0}.`};},medium(rng){const k=rng.pick([4,9,16,25,36,49]);return{prompt:`y = √x. При каком x значение равно ${Math.sqrt(k)}?`,answer:String(k),solution:`√x = ${Math.sqrt(k)} → x = ${k}.`};},hard(rng){const k=rng.pick([12,18,24,30,36]),y0=rng.pick([2,3,4]);if(k%y0!==0)return GENERATORS.fractionSqrt.hard(rng);return{prompt:`y = ${frac(k,'x')}. При каком x значение равно ${y0}?`,answer:String(k/y0),solution:`${frac(k,'x')} = ${y0} → x = ${k/y0}.`};}},
+negPow:{easy(rng){const a=rng.pick([2,3,4,5]),n=rng.int(1,4);return{prompt:`Вычислите: ${a}^(−${n}).`,answer:`1/${Math.pow(a,n)}`,solution:`= ${frac(1,Math.pow(a,n))}.`};},medium(rng){const a=rng.pick([2,3,4]),n=rng.int(2,3);return{prompt:`Вычислите: (${frac(1,a)})^(−${n}).`,answer:String(Math.pow(a,n)),solution:`= ${a}^${n} = ${Math.pow(a,n)}.`};},hard(rng){const[a,b]=rng.pick([[2,3],[3,4],[2,5]]),n=rng.int(2,3);const num=Math.pow(b,n),den=Math.pow(a,n),g=gcd(num,den);return{prompt:`Вычислите: (${frac(a,b)})^(−${n}).`,answer:(den/g===1)?String(num/g):`${num/g}/${den/g}`,solution:`= (${frac(b,a)})^${n} = ${frac(num,den)}${g>1?' = '+frac(num/g,den/g):''}.`};}},
+powProps:{easy(rng){const a=rng.pick([2,3,5]),m=rng.int(2,4),n=rng.int(1,3);return{prompt:`Вычислите: ${a}^${m} · ${a}^${n}.`,answer:String(Math.pow(a,m+n)),solution:`${a}^${m+n} = ${Math.pow(a,m+n)}.`};},medium(rng){const a=rng.pick([2,3]),m=rng.int(2,3),n=rng.int(2,3);return{prompt:`Вычислите: (${a}^${m})^${n}.`,answer:String(Math.pow(a,m*n)),solution:`${a}^${m*n} = ${Math.pow(a,m*n)}.`};},hard(rng){const a=rng.pick([2,3]),m=rng.int(3,5),n=rng.int(1,2),k=rng.int(1,2),exp=m-n-k;return{prompt:`Вычислите: ${frac(`${a}^${m}`,`${a}^${n} · ${a}^${k}`)}.`,answer:String(Math.pow(a,exp)),solution:`${a}^${exp} = ${Math.pow(a,exp)}.`};}},
+stdForm:{easy(rng){const s=rng.pick([{n:520000,o:5},{n:34500,o:4},{n:0.00052,o:-4},{n:0.0032,o:-3},{n:0.000078,o:-5},{n:7300000,o:6}]);return{prompt:`Порядок числа ${s.n} в виде a·10ⁿ (найдите n).`,answer:String(s.o),solution:`${s.n} = a·10^${s.o}. n = ${s.o}.`};},medium(rng){const s=rng.pick([{n:42000,m:'4,2'},{n:0.00071,m:'7,1'},{n:850000,m:'8,5'}]);return{prompt:`Запишите ${s.n} в стандартном виде a·10ⁿ (1 ≤ a < 10). В ответ — a.`,answer:s.m,solution:`${s.n} = ${s.m}·10ⁿ. a = ${s.m}.`};},hard(rng){const a=rng.int(2,6),m=rng.int(2,4),b=rng.int(2,5),n=rng.int(2,3),val=a*b*Math.pow(10,m+n);return{prompt:`Вычислите (${a}·10^${m})·(${b}·10^${n}) как целое число.`,answer:String(val),solution:`${a*b}·10^${m+n} = ${val}.`};}},
+quadVertex:{easy(rng){const b=rng.int(-6,6)*2,c=rng.int(-9,9),x0=-b/2;return{prompt:`Найдите x-координату вершины параболы y = ${polyStr(1,b,c)}.`,answer:String(x0),solution:`x₀ = −b/(2a) = −(${b})/2 = ${x0}.`};},medium(rng){const b=rng.int(-6,6)*2,c=rng.int(-9,9),x0=-b/2,y0=x0*x0+b*x0+c;return{prompt:`Найдите y-координату вершины параболы y = ${polyStr(1,b,c)}.`,answer:String(y0),solution:`x₀ = ${x0}; y₀ = ${x0}²+(${b})·${x0}+(${c}) = ${y0}.`};},hard(rng){const m=rng.int(-3,3),n=rng.int(-5,5),a=rng.pick([1,2,-1,-2]),d=rng.pick([2,3]),p=m+d,q=n+a*d*d;return{prompt:`Вершина параболы y = a(x−m)² + n находится в точке (${m}; ${n}), и график проходит через точку (${p}; ${q}). Найдите a.`,answer:String(a),solution:`${q} = a·${p-m}² + ${n} = ${d*d}a + ${n}. ${d*d}a = ${q-n}. a = ${a}.`};}},
+quadGraph:{easy(rng){const r1=rng.int(1,5),r2=r1+rng.int(1,4),S=r1+r2,P=r1*r2;return{prompt:`Найдите больший нуль функции y = x² − ${S}x + ${P}.`,answer:String(r2),solution:`Корни ${r1} и ${r2}. Больший ${r2}.`};},medium(rng){const a=rng.int(1,3),b=rng.int(-6,6),c=rng.int(-9,9),x0=rng.int(-3,3),y0=a*x0*x0+b*x0+c;return{prompt:`Дана y = ${polyStr(a,b,c)}. Найдите y при x = ${x0}.`,answer:String(y0),solution:`Подставляем: ${a}·(${x0})² + (${b})·(${x0}) + (${c}) = ${y0}.`};},hard(rng){const r1=rng.int(1,5),r2=r1+rng.int(2,5),S=r1+r2,P=r1*r2;return{prompt:`Найдите количество целых решений неравенства x² − ${S}x + ${P} < 0.`,answer:String(r2-r1-1),solution:`Корни ${r1} и ${r2}. Решение (${r1};${r2}). Целых: ${r2-r1-1}.`};}},
+rootN:{easy(rng){const b=rng.int(2,5),n=rng.pick([3,4]);const a=Math.pow(b,n);return{prompt:`Вычислите: ${n}-й корень из ${a}.`,answer:String(b),solution:`${b}^${n} = ${a}, корень = ${b}.`};},medium(rng){const a=rng.pick([8,27,64,125]),b=rng.pick([8,27,64,125]);return{prompt:`Вычислите: ∛${a} + ∛${b}.`,answer:String(Math.cbrt(a)+Math.cbrt(b)),solution:`${Math.cbrt(a)} + ${Math.cbrt(b)} = ${Math.cbrt(a)+Math.cbrt(b)}.`};},hard(rng){const b=rng.int(2,4),n=rng.pick([3,4]);const val=Math.pow(b,n);return{prompt:`Вычислите: ${n}-й корень из ${val*val}.`,answer:String(b*b),solution:`= ${b*b}.`};}},
+quadIneq:{easy(rng){const a=rng.int(2,6);const target=Math.floor(a*a/2)+1;const minPos=Math.floor(Math.sqrt(target))+1;return{prompt:`Наименьшее натуральное решение x² > ${target}.`,answer:String(minPos),solution:`√${target} ≈ ${Math.sqrt(target).toFixed(2)}. Наименьшее натуральное > √ = ${minPos}.`};},medium(rng){const a=rng.int(1,4),b=a+rng.int(2,5);return{prompt:`Количество целых решений неравенства (x−${a})(x−${b}) < 0.`,answer:String(b-a-1),solution:`Решение (${a};${b}). Целых: ${b-a-1}.`};},hard(rng){const r1=rng.int(-4,0),r2=r1+rng.int(3,6);const sum=r1+r2,prod=r1*r2;let sumPos=0;for(let x=r1+1;x<r2;x++)if(x>0)sumPos+=x;return{prompt:`Решите ${polyStr(1,-sum,prod)} < 0. Найдите сумму положительных целых решений.`,answer:String(sumPos),solution:`Корни ${r1} и ${r2}. Сумма = ${sumPos}.`};}},
+intervalM:{easy(rng){const a=rng.int(-4,0),b=rng.int(2,6);return{prompt:`Наименьшее натуральное решение (x−${a})(x−${b}) > 0.`,answer:String(b+1),solution:`Решение (−∞;${a})∪(${b};+∞). Ответ ${b+1}.`};},medium(rng){const a=rng.int(1,3),b=a+rng.int(1,2),c=b+rng.int(2,4);return{prompt:`Наибольшее целое решение (x−${a})(x−${b})(x−${c}) < 0.`,answer:String(c-1),solution:`Решение (−∞;${a})∪(${b};${c}). Ответ ${c-1}.`};},hard(rng){const a=rng.int(0,2),b=a+rng.int(2,3),c=b+rng.int(2,3);return{prompt:`Наименьшее положительное целое решение (x−${a})(x−${b})(x−${c}) > 0.`,answer:String(a+1),solution:`Решение (${a};${b})∪(${c};+∞). Ответ ${a+1}.`};}},
+wholeEq:{easy(rng){const a=rng.int(1,3),b=a+rng.int(1,3),aa=a*a,bb=b*b;return{prompt:`Наибольший корень уравнения x⁴ − ${aa+bb}x² + ${aa*bb} = 0.`,answer:String(b),solution:`t = x², t=${aa} или t=${bb}. x=±${a}, ±${b}. Наибольший ${b}.`};},medium(rng){const a=rng.int(1,3),b=a+rng.int(1,3),aa=a*a,bb=b*b;return{prompt:`Сумма положительных корней x⁴ − ${aa+bb}x² + ${aa*bb} = 0.`,answer:String(a+b),solution:`x=±${a}, ±${b}. Сумма = ${a+b}.`};},hard(rng){const r1=rng.int(-4,-1),r2=rng.int(1,3),r3=r2+rng.int(1,3);const S=r1+r2+r3;return{prompt:`Сумма всех корней x³ ${S<0?'+':'−'} ${Math.abs(S)}x² + Px − Q = 0. Найдите S.`,answer:String(S),solution:`По обобщённой теореме Виета S = ${S}.`};}},
+graphSys:{easy(rng){const c=rng.int(-3,3),N=rng.pick([-5,-2,0,2,5,8]);const diff=N-c;let count=diff>0?2:diff===0?1:0;return{prompt:`Сколько общих точек у y = x² ${pm(c)} и y = ${N}?`,answer:String(count),solution:`x² = ${diff}. ${diff>0?'Два':diff===0?'Один':'Нет'}.`};},medium(rng){const k=rng.int(-4,4),c=rng.pick([-4,-3,-2,-1,1,2,3,4]);return{prompt:`Сумма абсцисс точек пересечения y = x² и y = ${k>=0?'':'−'}${Math.abs(k)}x ${c>=0?'+':'−'} ${Math.abs(c)}.`,answer:String(k),solution:`По Виета x₁+x₂ = ${k}.`};},hard(rng){const k=rng.int(2,6),b=rng.int(-4,4);if(b===0)return GENERATORS.graphSys.hard(rng);return{prompt:`Произведение абсцисс точек пересечения y = x² и y = ${k}x ${b>=0?'+':'−'} ${Math.abs(b)}.`,answer:String(-b),solution:`x² − ${k}x ${b>=0?'−':'+'} ${Math.abs(b)} = 0. x₁·x₂ = ${-b}.`};}},
+sysQuad:{easy(rng){const a=rng.int(1,4),b=a+rng.int(1,3),S=a+b,P=a*b;return{prompt:`Решите { x + y = ${S}, xy = ${P} }. Большее значение x.`,answer:String(b),solution:`Корни t²−${S}t+${P}=0: ${a}, ${b}. Большее x = ${b}.`};},medium(rng){const a=rng.int(1,4),b=a+rng.int(1,3);const D=b-a,sumSq=a*a+b*b;return{prompt:`Решите { x − y = ${D}, x² + y² = ${sumSq} }. Большее значение x.`,answer:String(b),solution:`y = x − ${D}. Подстановка даёт x = ${b} или x = −${a}. Большее: ${b}.`};},hard(rng){const a=rng.int(1,4),b=a+rng.int(1,3);const sumSq=a*a+b*b,prod=a*b;return{prompt:`Решите { x² + y² = ${sumSq}, xy = ${prod} }. Большее значение |x|.`,answer:String(b),solution:`(x+y)² = ${sumSq+2*prod}. x+y = ±${a+b}. Большее |x| = ${b}.`};}},
+ineqVars:{easy(rng){const N=rng.int(2,5);const count=(N+1)*(N+2)/2;return{prompt:`Сколько целых точек (x;y), x ≥ 0, y ≥ 0, x + y ≤ ${N}?`,answer:String(count),solution:`Треугольник. Целых точек: ${count}.`};},medium(rng){const N=rng.int(4,8);let count=0;for(let x=1;x<=N;x++)for(let y=1;y<=N;y++)if(x*y<=N)count++;return{prompt:`Сколько целых точек (x;y), x ≥ 1, y ≥ 1, xy ≤ ${N}?`,answer:String(count),solution:`Всего ${count}.`};},hard(rng){const R2=rng.pick([4,5,8,9,10,13]);let count=0;for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++)if(x*x+y*y<R2)count++;return{prompt:`Сколько целых точек удовлетворяют x² + y² < ${R2}?`,answer:String(count),solution:`Круг R = √${R2} ≈ ${Math.sqrt(R2).toFixed(2)}. Целых: ${count}.`};}},
+arithProg:{easy(rng){const a1=rng.int(2,10),d=rng.int(2,5),n=rng.int(5,12),an=a1+(n-1)*d;return{prompt:`Арифметическая прогрессия: a₁ = ${a1}, d = ${d}. Найдите a<sub>${n}</sub>.`,answer:String(an),solution:`a<sub>n</sub> = a₁ + d(n−1) = ${a1} + ${d}·${n-1} = ${an}.`};},medium(rng){const a1=rng.int(2,8),d=rng.int(2,4),n=rng.int(5,10),an=a1+(n-1)*d,S=n*(a1+an)/2;return{prompt:`Арифметическая прогрессия: a₁ = ${a1}, d = ${d}. Найдите сумму первых ${n} членов.`,answer:String(S),solution:`a<sub>${n}</sub> = ${an}. S = ${frac(`(${a1} + ${an})·${n}`,2)} = ${S}.`};},hard(rng){const a1=rng.int(2,6),d=rng.int(2,4),n1=rng.int(3,6),n2=n1+rng.int(2,5),aN1=a1+(n1-1)*d,aN2=a1+(n2-1)*d;return{prompt:`В арифметической прогрессии a<sub>${n1}</sub> = ${aN1}, a<sub>${n2}</sub> = ${aN2}. Найдите d.`,answer:String(d),solution:`a<sub>${n2}</sub> − a<sub>${n1}</sub> = d·(${n2}-${n1}) = ${aN2-aN1}. d = ${d}.`};}},
+geomProg:{easy(rng){const b1=rng.pick([1,2,3]),q=rng.pick([2,3]),n=rng.int(4,6),bn=b1*Math.pow(q,n-1);return{prompt:`Геометрическая прогрессия: b₁ = ${b1}, q = ${q}. Найдите b<sub>${n}</sub>.`,answer:String(bn),solution:`b<sub>n</sub> = b₁·qⁿ⁻¹ = ${b1}·${q}^${n-1} = ${bn}.`};},medium(rng){const b1=rng.pick([2,3]),q=rng.pick([2,3]),n=rng.int(3,5),S=b1*(Math.pow(q,n)-1)/(q-1);return{prompt:`Геометрическая прогрессия: b₁ = ${b1}, q = ${q}. Найдите сумму первых ${n} членов.`,answer:String(S),solution:`S = ${frac('b₁(qⁿ − 1)','q − 1')} = ${frac(`${b1}·(${q}^${n} − 1)`,`${q} − 1`)} = ${S}.`};},hard(rng){const q=rng.pick([2,3]),b1=rng.pick([1,2,3]),n1=rng.int(2,3),n2=n1+rng.int(1,2),bN1=b1*Math.pow(q,n1-1),bN2=b1*Math.pow(q,n2-1);return{prompt:`В геометрической прогрессии b<sub>${n1}</sub> = ${bN1}, b<sub>${n2}</sub> = ${bN2}. Найдите q (q > 0).`,answer:String(q),solution:`q^${n2-n1} = ${bN2}/${bN1} = ${Math.pow(q,n2-n1)}. q = ${q}.`};}},
+progMix:{easy(rng){const a1=rng.int(1,5),d=rng.int(1,3);return{prompt:`Определите вид прогрессии: ${a1}; ${a1+d}; ${a1+2*d}; ${a1+3*d}; ... Введите 1, если арифметическая, 2 — если геометрическая.`,answer:'1',solution:`Разность между членами постоянна: ${d}. Арифметическая.`};},medium(rng){const b1=rng.pick([1,2]),q=rng.pick([2,3]);return{prompt:`Геометрическая прогрессия: b₁ = ${b1}, q = ${q}. Найдите b₁ + b₂ + b₃.`,answer:String(b1+b1*q+b1*q*q),solution:`b₂ = ${b1*q}, b₃ = ${b1*q*q}. Сумма = ${b1+b1*q+b1*q*q}.`};},hard(rng){const a1=rng.int(2,5),d=rng.int(2,4),n=rng.int(5,8),an=a1+(n-1)*d,S=n*(a1+an)/2;return{prompt:`Сумма первых ${n} членов арифметической прогрессии равна ${S}. a₁ = ${a1}. Найдите d.`,answer:String(d),solution:`a<sub>${n}</sub> = ${an}. ${an} = ${a1} + ${d}·${n-1}. d = ${d}.`};}},
+combTasks:{easy(rng){const n=rng.int(3,6),fact=factorial(n);return{prompt:`Вычислите ${n}! (факториал).`,answer:String(fact),solution:`${n}! = 1·2·3·...·${n} = ${fact}.`};},medium(rng){const n=rng.int(4,7),k=rng.int(2,n-1),C=factorial(n)/(factorial(k)*factorial(n-k));return{prompt:`Вычислите число сочетаний C(${n}; ${k}).`,answer:String(C),solution:`C(${n};${k}) = ${n}!/(${k}!·${n-k}!) = ${C}.`};},hard(rng){const items=rng.int(5,8),choice=rng.int(2,4),A=factorial(items)/factorial(items-choice);return{prompt:`Сколькими способами можно выбрать ${choice} человек из ${items} на разные должности?`,answer:String(A),solution:`A(${items};${choice}) = ${items}!/(${items}−${choice})! = ${A}.`};}},
+probability:{easy(rng){const total=rng.int(10,20),red=rng.int(2,total-2);return{prompt:`В коробке ${total} карандашей, из них ${red} красных. Наугад достают один. Какова вероятность, что он красный?`,answer:ans(red/total),solution:`P = ${frac(red,total)} = ${ans(red/total)}.`};},medium(rng){const sum=rng.int(4,10),ways=6-Math.abs(sum-7);return{prompt:`Игральную кость бросают дважды. Найдите вероятность того, что сумма очков равна ${sum}.`,answer:ans(ways/36),solution:`Всего 36, благоприятных ${ways}. P = ${frac(ways,36)} ≈ ${ans(ways/36)}.`};},hard(rng){const total=rng.int(20,50),red=rng.int(5,15),green=rng.int(5,15),blue=total-red-green;if(blue<3)return GENERATORS.probability.hard(rng);return{prompt:`В урне ${total} шаров: ${red} красных, ${green} зелёных, ${blue} синих. Наугад достают один. Найдите вероятность, что он НЕ красный.`,answer:ans((green+blue)/total),solution:`P(не красный) = ${frac(green+blue,total)} = ${ans((green+blue)/total)}.`};}},
+freq:{easy(rng){const n=rng.pick([100,200,300,500]),m=rng.int(10,n-10);return{prompt:`Из ${n} деталей ${m} бракованных. Найдите относительную частоту брака.`,answer:ans(m/n),solution:`Частота = ${frac(m,n)} = ${ans(m/n)}.`};},medium(rng){const n=rng.pick([500,800,1000,2000]),m=rng.int(50,Math.floor(n/2));return{prompt:`Монету бросили ${n} раз, орёл выпал ${m} раз. Найдите относительную частоту выпадения орла.`,answer:ans(m/n),solution:`Частота = ${frac(m,n)} = ${ans(m/n)}.`};},hard(rng){const n=rng.pick([1000,1500,2000]),p=rng.pick([0.3,0.4,0.5]),m=Math.round(n*p);return{prompt:`В серии из ${n} выстрелов стрелок поразил мишень ${m} раз. Оцените вероятность попадания по относительной частоте.`,answer:ans(m/n),solution:`P ≈ ${frac(m,n)} = ${ans(m/n)}.`};}}
+};
+function buildTraining(theme,seed){if(!GENERATORS[theme.generator])return Array(10).fill(0).map((_,i)=>({prompt:`<p>Тема «${theme.name}» в разработке.</p>`,answer:'',solution:'—',stub:true,difficulty:'easy',n:i+1,topic:theme.name}));const rng=makeRng(seed),gen=GENERATORS[theme.generator],tasks=[];for(let i=0;i<4;i++)tasks.push({...gen.easy(rng),difficulty:'easy'});for(let i=0;i<4;i++)tasks.push({...gen.medium(rng),difficulty:'medium'});for(let i=0;i<2;i++)tasks.push({...gen.hard(rng),difficulty:'hard'});return tasks.map((t,i)=>({...t,n:i+1,topic:theme.name}));}
+function buildTest(chapter,seed){const active=chapter.themes.filter(t=>GENERATORS[t.generator]);if(!active.length)return Array(10).fill(0).map((_,i)=>({prompt:'Задания появятся позже.',answer:'',solution:'—',stub:true,difficulty:'easy',n:i+1,topic:chapter.title}));const rng=makeRng(seed),plan=['easy','easy','easy','easy','medium','medium','medium','medium','hard','hard'];return plan.map((diff,i)=>{const theme=active[i%active.length];return{...GENERATORS[theme.generator][diff](rng),difficulty:diff,n:i+1,topic:theme.name,themeId:theme.id};});}
+
+/* ============================ настройки и прогресс ============================ */
+let settings={light:false,touch:false,sound:true,openChapters:{},board:{veil:0,grid:true,color:'#ff4d8d',width:4}};
+try{const s=JSON.parse(localStorage.getItem('alg-settings')||'{}');settings=Object.assign(settings,s);settings.openChapters=settings.openChapters||{};settings.board=Object.assign({veil:0,grid:true,color:'#ff4d8d',width:4},s.board||{});}catch(e){}
+const saveSettings=()=>{try{localStorage.setItem('alg-settings',JSON.stringify(settings));}catch(e){}};
+const PKEY='alg-progress-v1';
+const defProg=()=>({xp:0,answered:0,correct:0,themes:{},mistakes:[],ach:[],sessions:[],streak:{last:'',count:0},daily:{date:'',n:0},seenTheory:[],maxCombo:0,perfectTest:false,bestGrade:0,cleared:0,tested:[]});
+let PROG=defProg();
+try{const p=JSON.parse(localStorage.getItem(PKEY)||'null');if(p)PROG=Object.assign(defProg(),p);}catch(e){}
+const saveProg=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROG));}catch(e){}};
+const lvlInfo=()=>{const l=Math.floor(Math.sqrt(PROG.xp/60))+1;const base=60*(l-1)*(l-1);const span=60*(2*l-1);return{l,pct:Math.min(1,(PROG.xp-base)/span)};};
+const tStats=id=>PROG.themes[id]||{a:0,c:0};
+const mastery=id=>{const s=tStats(id);return s.a?Math.round(100*s.c/s.a):0;};
+const lvlName=id=>{const s=tStats(id),m=mastery(id);if(!s.a)return'Новая';if(s.a>=15&&m>=85)return'Мастер';if(m>=70)return'Знаток';if(m>=40)return'Ученик';return'Новичок';};
+const DAILY_GOAL=15;
+const ACH=[
+{id:'first',ic:'🚀',t:'Первый шаг',d:'Завершите первую сессию'},
+{id:'ten',ic:'🧮',t:'Десятка',d:'Решите 10 задач'},
+{id:'hundred',ic:'💯',t:'Сотня',d:'Решите 100 задач'},
+{id:'combo8',ic:'🔥',t:'Серия ×8',d:'8 верных подряд'},
+{id:'five',ic:'🏅',t:'Отличник',d:'Контрольная на «5»'},
+{id:'perfect',ic:'🎯',t:'Идеал',d:'10 из 10 в контрольной'},
+{id:'theory10',ic:'📚',t:'Теоретик',d:'Изучите теорию 10 тем'},
+{id:'streak3',ic:'📅',t:'Постоянство',d:'Серия из 3 дней'},
+{id:'clear10',ic:'🩹',t:'Чистильщик',d:'Исправьте 10 ошибок'},
+{id:'allch',ic:'🧭',t:'Все главы',d:'Контрольная по всем 11 главам'}
+];
+function checkAch(){
+const conds={first:PROG.sessions.length>=1,ten:PROG.answered>=10,hundred:PROG.answered>=100,combo8:PROG.maxCombo>=8,five:PROG.bestGrade>=5,perfect:PROG.perfectTest,theory10:PROG.seenTheory.length>=10,streak3:PROG.streak.count>=3,clear10:PROG.cleared>=10,allch:PROG.tested.length>=11};
+let got=false;
+for(const a of ACH){if(!PROG.ach.includes(a.id)&&conds[a.id]){PROG.ach.push(a.id);got=true;toast('🏅 Достижение: '+a.t);AU.lvl();}}
+if(got)saveProg();
+}
+function bumpDaily(){
+const td=today();
+if(PROG.daily.date!==td)PROG.daily={date:td,n:0};
+PROG.daily.n++;
+if(PROG.streak.last!==td){const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();PROG.streak.count=PROG.streak.last===yd?PROG.streak.count+1:1;PROG.streak.last=td;}
+}
+function addMistake(t,themeId,user){
+if(PROG.mistakes.some(m=>m.task.prompt===t.prompt&&m.task.answer===t.answer))return;
+PROG.mistakes.push({id:uid(),ts:Date.now(),themeId:themeId||t.themeId||'',themeName:t.topic||'',user:String(user||''),task:{prompt:t.prompt,answer:t.answer,solution:t.solution,difficulty:t.difficulty,topic:t.topic,themeId:themeId||t.themeId||''}});
+if(PROG.mistakes.length>80)PROG.mistakes.shift();
+}
+
+/* ============================ звук ============================ */
+const AU={ctx:null,master:null,
+ensure(){if(!this.ctx){try{const AC=window.AudioContext||window.webkitAudioContext;this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=settings.sound?0.8:0;this.master.connect(this.ctx.destination);}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+t(f,dur,type,g,when,slide){if(!this.ctx||!settings.sound)return;try{const t0=this.ctx.currentTime+(when||0);const o=this.ctx.createOscillator(),gn=this.ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+dur);gn.gain.setValueAtTime(0.0001,t0);gn.gain.exponentialRampToValueAtTime(g,t0+0.012);gn.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(gn);gn.connect(this.master);o.start(t0);o.stop(t0+dur+0.05);}catch(e){}},
+click(){this.ensure();this.t(1100,0.05,'square',0.05);},
+ok(){this.ensure();this.t(660,0.12,'sine',0.22);this.t(990,0.18,'sine',0.2,0.09);},
+bad(){this.ensure();this.t(210,0.28,'sawtooth',0.13,0,110);},
+combo(){this.ensure();this.t(880,0.08,'triangle',0.15);this.t(1320,0.1,'triangle',0.12,0.06);},
+lvl(){this.ensure();[523,659,784,1047].forEach((f,i)=>this.t(f,0.22,'triangle',0.17,i*0.09));},
+fin(){this.ensure();[392,523,659,784].forEach((f,i)=>this.t(f,0.32,'sine',0.15,i*0.12));},
+tick(){this.t(880,0.03,'square',0.05);}
+};
+function toggleSound(){settings.sound=!settings.sound;saveSettings();AU.ensure();if(AU.master)AU.master.gain.value=settings.sound?0.8:0;syncHeader();if(settings.sound)AU.ok();toast(settings.sound?'Звук включён':'Звук выключен');}
+
+/* ============================ конфетти ============================ */
+const CF={c:null,x:null,ps:[],raf:0,cols:['#7c6cff','#22d3ee','#a3e635','#ff4d8d','#fbbf24','#f1eeff'],
+init(){this.c=$('#fx');this.x=this.c.getContext('2d');const rs=()=>{const r=Math.min(devicePixelRatio||1,2);this.c.width=innerWidth*r;this.c.height=innerHeight*r;this.c.style.width=innerWidth+'px';this.c.style.height=innerHeight+'px';this.x.setTransform(r,0,0,r,0,0);};rs();addEventListener('resize',rs);},
+burst(x,y,n){for(let i=0;i<n&&this.ps.length<420;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*6;this.ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:3+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:pick(this.cols),l:1,d:0.008+Math.random()*0.012});}if(!this.raf)this.loop();},
+loop(){this.raf=requestAnimationFrame(()=>this.loop());const x=this.x;x.clearRect(0,0,innerWidth,innerHeight);this.ps=this.ps.filter(p=>p.l>0);for(const p of this.ps){p.x+=p.vx;p.y+=p.vy;p.vy+=0.14;p.vx*=0.99;p.r+=p.vr;p.l-=p.d;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);x.restore();}if(!this.ps.length){cancelAnimationFrame(this.raf);this.raf=0;x.clearRect(0,0,innerWidth,innerHeight);}}
+};
+function floatXP(n){const r=$('#xpChip').getBoundingClientRect();const s=document.createElement('span');s.className='xp-float';s.textContent='+'+n+' XP';s.style.left=(r.left+r.width/2-20)+'px';s.style.top=(r.bottom+6)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1150);}
+
+/* ============================ иконки / toast / modal ============================ */
+const ICONS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/>',touch:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18.5h8"/>',ref:'<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',line:'<path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/>',grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',broom:'<path d="M19 3l-7 8"/><path d="M12 11l-3 1-5 8h10l2-6z"/><path d="M8 20l2-4M11 20l1-4"/>',print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',eraser:'<path d="M7 21l-4-4 10-10 4 4-7 7z"/><path d="M13 7l4 4M5 19h16"/>',hand:'<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 12V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 12V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 13v-1.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-3.5a1.5 1.5 0 0 1 3 0"/>'};
+function svgIcon(n){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;}
+let toastTimer=0;
+function toast(t,action){
+const b=$('#toast');
+b.innerHTML='<span>'+t+'</span>'+(action?'<button class="t-act">'+action.label+'</button>':'');
+if(action)b.querySelector('.t-act').onclick=()=>{action.fn();b.classList.remove('show');};
+b.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>b.classList.remove('show'),action?7000:2600);
+}
+function openModal(title,body,okLabel,okFn,danger){
+$('#modalBox').innerHTML='<h3>'+title+'</h3><p>'+body+'</p><div class="modal-btns"><button class="btn ghost" onclick="closeModal()">Отмена</button><button class="btn '+(danger?'danger':'')+'" id="modalOk">'+okLabel+'</button></div>';
+$('#modalOk').onclick=()=>{closeModal();okFn();};
+$('#modal').classList.add('show');
+}
+function closeModal(){$('#modal').classList.remove('show');}
+let sheetKind='';
+function openSheet(t,b,kind){sheetKind=kind||'';$('#sheetTitle').textContent=t;$('#sheetBody').innerHTML=b;$('#sheetBody').scrollTop=0;$('#overlay').classList.add('show');}
+function closeSheet(){$('#overlay').classList.remove('show');sheetKind='';}
+
+/* ============================ состояние ============================ */
+const state={grade:8,chapterId:null,themeId:null,mode:null,tasks:[],answers:{},res:{},finished:false,startTime:0,seed:0,combo:0,xpEarned:0,correctCount:0,recorded:false,query:''};
+let timerHandle=0,logoTaps=[],curPage='home';
+const TEST_MINUTES=40;
+function stopTimer(){if(timerHandle)clearInterval(timerHandle);timerHandle=0;}
+function render(html,preserve){
+const y=preserve?window.scrollY:0;
+$('#view').innerHTML=`<div class="view">${html}</div>`;
+if(preserve)window.scrollTo({top:y,behavior:'auto'});else window.scrollTo({top:0,behavior:'auto'});
+if(board.ready&&board.strokes.length){board.strokes=[];board.dirty=true;schedulePaint();}
+}
+function syncHeader(){
+const li=lvlInfo();
+$('#xpChip .xp-lvl').textContent='Ур. '+li.l;
+$('#xpChip .xp-bar i').style.width=(li.pct*100)+'%';
+$('#xpChip .xp-num').textContent=PROG.xp+' XP';
+const sc=$('#streakChip');sc.querySelector('b').textContent=PROG.streak.count;sc.classList.toggle('zero',!PROG.streak.count);
+$('#soundBtn').textContent=settings.sound?'🔊':'🔇';$('#soundBtn').classList.toggle('off',!settings.sound);$('#soundBtn').setAttribute('aria-pressed',settings.sound);
+$('#themeBtn').innerHTML=svgIcon(settings.light?'moon':'sun');
+$('#navHome').classList.toggle('on',curPage==='home');
+$('#navProg').classList.toggle('on',curPage==='progress');
+}
+function applyLook(){document.body.classList.toggle('light',settings.light);document.body.classList.toggle('touch',settings.touch);syncHeader();renderToolbar();if(board.ready)applyVeil();}
+function initMax(){const wa=window.WebApp;if(!wa)return;if(wa.ready)wa.ready();if(wa.expand)wa.expand();}
+function navGuard(fn){if(state.mode==='test'&&!state.finished){openModal('Прервать контрольную?','Ответы не будут проверены, таймер остановится.','Прервать',()=>{stopTimer();state.mode=null;fn();},true);}else fn();}
+
+/* ============================ главная ============================ */
+function showHome(){navGuard(()=>{stopTimer();curPage='home';state.mode=null;renderHome();syncHeader();});}
+function setGrade(g){state.grade=g;AU.click();renderHome();}
+function searchThemes(v){state.query=v;renderChapterList();}
+function chapterMastery(c){let a=0,cc=0;c.themes.forEach(t=>{const s=tStats(t.id);a+=s.a;cc+=s.c;});return a?Math.round(100*cc/a):0;}
+function themeRowHtml(c,t){const m=mastery(t.id),s=tStats(t.id);
+return `<div class="theme-row"><div class="theme-name">${t.name}<span class="tm">${lvlName(t.id)} · ${s.c}/${s.a} верно · ${m}%</span><div class="tm-bar"><i style="width:${m}%"></i></div></div><button class="btn small" onclick="startTrain('${c.id}','${t.id}')">Тренировка</button><button class="btn small ghost" onclick="showTheory('${t.id}')">Теория</button></div>`;}
+function chapterBodyHtml(c){
+return `<div class="chapter-body">${c.themes.map(t=>themeRowHtml(c,t)).join('')}<div class="row" style="margin-top:12px"><button class="btn ghost small" onclick="showChapterTheory('${c.id}')">📖 Теория по главе</button><button class="btn gold small" onclick="startTest('${c.id}')">📝 Контрольная · 40 мин</button></div></div>`;
+}
+function renderChapterList(){
+const q=(state.query||'').toLowerCase();
+const list=CHAPTERS.filter(c=>c.grade===state.grade).map(c=>{
+const matched=q?c.themes.filter(t=>t.name.toLowerCase().includes(q)||c.title.toLowerCase().includes(q)):c.themes;
+if(q&&!matched.length&&!c.title.toLowerCase().includes(q))return'';
+const isOpen=q?true:!!settings.openChapters[c.id];
+const cm=chapterMastery(c);
+const body=isOpen?(q?`<div class="chapter-body">${matched.map(t=>themeRowHtml(c,t)).join('')}</div>`:chapterBodyHtml(c)):'';
+return `<div class="chapter ${isOpen?'open':'closed'}" data-chapter="${c.id}"><div class="chapter-head" onclick="toggleChapter('${c.id}')"><span class="chevron">▸</span><h3>${c.title}</h3><span class="ch-mastery">${cm}%</span><small>${c.themes.length} тем</small></div>${body}</div>`;
+}).join('');
+$('#chapterList').innerHTML=list||'<div class="empty-note">Ничего не найдено. Попробуйте другой запрос.</div>';
+}
+function renderHome(){
+const acc=PROG.answered?Math.round(100*PROG.correct/PROG.answered):0;
+const li=lvlInfo();
+const daily=PROG.daily.date===today()?PROG.daily.n:0;
+const dp=Math.min(1,daily/DAILY_GOAL),circ=2*Math.PI*46;
+const misN=PROG.mistakes.length;
+const anyOpen=Object.keys(settings.openChapters).some(id=>settings.openChapters[id]);
+render(`<div class="hero"><div class="hero-main"><div class="hero-kicker">Алгебра · 8–9 класс · ОГЭ</div><h1>Готовимся к алгебре<br><span class="grad-txt">задача за задачей</span></h1><p>8 класс — 6 глав, 9 класс — 5 глав. Полный цикл: тренировка → теория → контрольная → оценка. 111 типов заданий с генерацией чисел, разбор решений и работа над ошибками. Доска пишет прямо поверх заданий.</p><div class="hero-stats"><div class="hstat c1"><b>${PROG.answered}</b><span>решено задач</span></div><div class="hstat c2"><b>${acc}%</b><span>точность</span></div><div class="hstat c3"><b>${li.l}</b><span>уровень</span></div><div class="hstat c4"><b>${PROG.xp}</b><span>опыт XP</span></div></div></div><div class="hero-side"><div class="ring-wrap"><svg width="116" height="116"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs><circle cx="58" cy="58" r="46" fill="none" stroke="var(--surf2)" stroke-width="9"/><circle cx="58" cy="58" r="46" fill="none" stroke="url(#gA)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-dp)}" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg><div class="ring-txt"><b>${daily}/${DAILY_GOAL}</b><span>задач</span></div></div><div><div class="lbl">🎯 Цель дня</div><div class="streak-big">Серия дней: <b>🔥 ${PROG.streak.count}</b></div></div></div></div>
+${misN?`<div class="mist-strip"><span class="big">${misN}</span><p>В копилке ошибок ${misN} задач. Реши их верно — и они исчезнут из списка.</p><button class="btn danger small" onclick="startReview()">🩹 Работа над ошибками</button></div>`:''}
+<div class="tabs"><div class="tab ${state.grade===8?'on':''}" onclick="setGrade(8)">8 класс</div><div class="tab ${state.grade===9?'on':''}" onclick="setGrade(9)">9 класс</div><input class="search" id="homeSearch" placeholder="🔍 Поиск темы…" value="${esc(state.query)}" oninput="searchThemes(this.value)"><button class="btn small ghost" onclick="toggleAllChapters(${!anyOpen})">${anyOpen?'Свернуть все':'Открыть все'}</button></div>
+<div id="chapterList"></div>`);
+renderChapterList();
+}
+function toggleChapter(id){settings.openChapters[id]=!settings.openChapters[id];saveSettings();AU.click();renderChapterList();}
+function toggleAllChapters(open){CHAPTERS.forEach(c=>{if(c.grade===state.grade)settings.openChapters[c.id]=open;});saveSettings();renderHome();}
+
+/* ============================ теория ============================ */
+function markTheory(id){if(!PROG.seenTheory.includes(id)){PROG.seenTheory.push(id);saveProg();checkAch();}}
+function showTheory(id){const c=CHAPTERS.find(c=>c.themes.some(t=>t.id===id));if(!c)return;const t=c.themes.find(t=>t.id===id);const body=THEORY[t.id]||'<p>Теория появится вместе с генератором.</p>';markTheory(id);AU.click();openSheet('Теория: '+t.name,`<div class="ref">${body}</div><div class="row" style="margin-top:16px"><button class="btn" onclick="closeSheet();startTrain('${c.id}','${t.id}')">▶ Тренировать тему</button></div>`,'theory');}
+function showChapterTheory(id){const c=CHAPTERS.find(c=>c.id===id);if(!c)return;const body=c.themes.map(t=>{const th=THEORY[t.id];if(th)markTheory(t.id);return th?`<h3>${t.name}</h3>${th}`:'';}).join('');if(!body)return toast('Теории нет');AU.click();openSheet('Теория по главе: '+c.title,`<div class="ref">${body}</div>`,'theory');}
+function openReference(){AU.click();openSheet('Справочник','<div class="ref">'+REFERENCE.map(([t,l])=>`<h4>${t}</h4>`+l.map(x=>`<p>${x}</p>`).join('')).join('')+squaresTable()+trigTables()+'</div>','ref');}
+
+/* ============================ тренировка ============================ */
+function startTrain(cid,tid){
+const c=CHAPTERS.find(c=>c.id===cid),t=c.themes.find(t=>t.id===tid);
+stopTimer();curPage='home';
+Object.assign(state,{chapterId:cid,themeId:tid,mode:'train',seed:Date.now()%2147483647,answers:{},res:{},finished:false,combo:0,xpEarned:0,correctCount:0,recorded:false});
+state.tasks=buildTraining(t,state.seed);
+AU.click();renderTrain();syncHeader();
+}
+function startReview(){
+const pool=PROG.mistakes.slice(0,10);
+if(!pool.length){toast('Копилка ошибок пуста — нечего повторять!');return;}
+stopTimer();curPage='home';
+Object.assign(state,{chapterId:null,themeId:null,mode:'review',answers:{},res:{},finished:false,combo:0,xpEarned:0,correctCount:0,recorded:false});
+state.tasks=pool.map((m,i)=>({...m.task,n:i+1,mid:m.id,topic:m.themeName||'Ошибка'}));
+AU.click();renderTrain();syncHeader();
+}
+function sessionTitle(){return state.mode==='review'?'Работа над ошибками':(CHAPTERS.find(c=>c.id===state.chapterId).themes.find(t=>t.id===state.themeId).name);}
+function sessBarHtml(){
+const done=Object.keys(state.res).length,total=state.tasks.length;
+return `<div class="sess-bar" id="sessBar"><button class="btn ghost small" onclick="showHome()">← К темам</button><span class="sb-name">${sessionTitle()}</span><span class="sb-chip">✓ ${done}/${total}</span><span class="sb-chip ok">верно ${state.correctCount}</span><span class="sb-chip combo ${state.combo>=5?'hot':''}" id="comboChip">🔥 ×${state.combo}</span><span class="sb-chip xp">+${state.xpEarned} XP</span></div><div class="pbar"><i id="sessProg" style="width:${done/total*100}%"></i></div>`;
+}
+function renderTrain(){
+const cards=state.tasks.map(t=>renderTask(t,'train')).join('');
+const theoryBtn=state.mode==='train'?`<button class="btn ghost" onclick="showTheory('${state.themeId}')">📖 Теория</button>`:'';
+render(`<div class="bar"><h2>${sessionTitle()}</h2></div>${sessBarHtml()}<div class="row" style="margin-bottom:14px"><button class="btn green" onclick="newExamples()">🔄 Новые примеры</button>${theoryBtn}<button class="btn cyan" onclick="openBoard()">✏️ Доска поверх заданий</button></div><div id="taskList">${cards}</div><div id="summarySlot"></div>`);
+}
+function newExamples(){
+if(state.mode==='review'){startReview();return;}
+const c=CHAPTERS.find(c=>c.id===state.chapterId),t=c.themes.find(t=>t.id===state.themeId);
+state.seed=Date.now()%2147483647;state.tasks=buildTraining(t,state.seed);state.answers={};state.res={};state.combo=0;state.xpEarned=0;state.correctCount=0;state.recorded=false;
+AU.click();renderTrain();toast('Новые примеры сгенерированы');
+}
+function answerHint(t){
+if(t.stub)return'';
+if(t.prompt.includes('class="opts"'))return'Ответ: номер варианта 1–4 (можно нажать на вариант)';
+const a=t.answer||'';
+if(/^-?\d+\/\d+$/.test(a))return'Ответ: дробь (например 3/4) или десятичная';
+if(/[xyzabmn]/i.test(a))return'Ответ: выражение, например x+2 или (2x+1)/((x-1)(x+3))';
+if(String(a).includes(','))return'Ответ: десятичная дробь (округление до 0,001)';
+return'Ответ: число';
+}
+function renderTask(t,ctx){
+const ll=t.difficulty==='easy'?'простое':t.difficulty==='medium'?'среднее':'сложное';
+const r=state.res[t.n];
+const revealed=ctx==='result'||(ctx==='train'&&r);
+const a=state.answers[t.n]??'';
+const ok=ctx==='result'?check(a,t):(r?r.ok:false);
+const status=revealed?`<span class="t-status">${ok?'✅':'❌'}</span>`:'';
+let input='';
+if(t.stub){input='<p style="color:var(--dim)">Заглушка</p>';}
+else{
+input=`<div class="answer-row"><input class="input" id="inp-${t.n}" placeholder="Введите ответ" value="${esc(a)}" ${revealed?'disabled':''} oninput="state.answers[${t.n}]=this.value;${ctx==='test'?'updateTestNav();':''}" onkeydown="taskKey(event,${t.n})">${ctx==='train'&&!revealed?`<button class="btn" onclick="checkTask(${t.n})">Проверить</button><button class="btn ghost" onclick="revealTask(${t.n})">Решение</button>`:''}</div>${!revealed?`<div class="input-hint">${answerHint(t)}</div>`:''}`;
+}
+let fb='';
+if(revealed&&!t.stub){
+fb=`<div class="verdict ${ok?'ok':'bad'}"><span>${ok?'Верно!':'Неверно. Правильный ответ: '+fmtAnswer(t.answer)}</span>${ctx==='train'&&r&&r.xp?`<span class="v-xp">+${r.xp} XP</span>`:''}</div><div class="solution"><span class="h">Ответ:</span> ${fmtAnswer(t.answer)}<br><span class="h">Решение:</span><br>${t.solution}</div>`;
+}
+const promptHtml=(!revealed&&t.prompt.includes('class="opts"'))?t.prompt.replace(/<li>/g,`<li onclick="pickOpt(${t.n},this)">`):t.prompt;
+return `<div class="task ${revealed?(ok?'ok':'bad'):''}" id="task-${t.n}"><div class="task-head"><span class="num">№ ${t.n}</span><span class="level ${t.difficulty}">${ll}</span>${t.topic&&ctx!=='train'?`<span class="input-hint" style="margin:0">${t.topic}</span>`:''}${status}</div><div class="task-text">${promptHtml}</div>${input}${fb}</div>`;
+}
+function pickOpt(n,li){
+const idx=Array.from(li.parentElement.children).indexOf(li)+1;
+const t=state.tasks.find(x=>x.n===n);if(!t)return;
+if(state.mode==='train'&&state.res[n])return;
+if(state.finished)return;
+state.answers[n]=String(idx);
+const inp=$('#inp-'+n);if(inp)inp.value=idx;
+Array.from(li.parentElement.children).forEach((x,i)=>x.classList.toggle('picked',i===idx-1));
+if(state.mode==='test')updateTestNav();
+AU.click();
+}
+function taskKey(e,n){
+if(e.key!=='Enter')return;
+e.preventDefault();
+if(state.mode==='test'){const next=$('#inp-'+(n+1));if(next)next.focus();else confirmFinish();}
+else checkTask(n);
+}
+function shakeTask(n){const c=$('#task-'+n);if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');}}
+function checkTask(n){
+const t=state.tasks.find(x=>x.n===n);if(!t||t.stub||state.res[n])return;
+const inp=$('#inp-'+n);if(inp)state.answers[n]=inp.value;
+if(!String(state.answers[n]||'').trim()){toast('Сначала введите ответ');shakeTask(n);return;}
+const ok=check(state.answers[n],t);
+let xp=0;
+PROG.answered++;
+const tid=state.mode==='review'?(t.themeId||''):(state.themeId||'');
+if(tid){const s=PROG.themes[tid]||{a:0,c:0};s.a++;if(ok)s.c++;PROG.themes[tid]=s;}
+if(ok){
+PROG.correct++;state.correctCount++;state.combo++;PROG.maxCombo=Math.max(PROG.maxCombo,state.combo);
+const base=t.difficulty==='easy'?8:t.difficulty==='medium'?12:18;
+xp=Math.max(1,Math.round(base*(1+0.1*Math.min(state.combo,8))));
+const before=lvlInfo().l;
+PROG.xp+=xp;state.xpEarned+=xp;
+bumpDaily();
+if(state.mode==='review'&&t.mid){PROG.mistakes=PROG.mistakes.filter(m=>m.id!==t.mid);PROG.cleared++;}
+else PROG.mistakes=PROG.mistakes.filter(m=>!(m.task.prompt===t.prompt&&m.task.answer===t.answer));
+AU.ok();if(state.combo>=3)AU.combo();
+const card=$('#task-'+n);if(card){const r=card.getBoundingClientRect();CF.burst(r.left+r.width/2,r.top+30,state.combo>=3?40:20);}
+floatXP(xp);
+if(lvlInfo().l>before){toast('🎉 Новый уровень: '+lvlInfo().l+'!');AU.lvl();CF.burst(innerWidth/2,120,80);}
+}else{
+state.combo=0;
+addMistake(t,tid,state.answers[n]);
+AU.bad();shakeTask(n);
+}
+state.res[n]={ok,xp};
+saveProg();checkAch();syncHeader();
+rerenderTask(n);updateSessBar();
+if(Object.keys(state.res).length===state.tasks.length)finishTrain();
+}
+function revealTask(n){
+const t=state.tasks.find(x=>x.n===n);if(!t||t.stub||state.res[n])return;
+state.res[n]={ok:false,xp:0};
+state.combo=0;
+PROG.answered++;
+const tid=state.mode==='review'?(t.themeId||''):(state.themeId||'');
+if(tid){const s=PROG.themes[tid]||{a:0,c:0};s.a++;PROG.themes[tid]=s;}
+addMistake(t,tid,state.answers[n]||'—');
+saveProg();checkAch();syncHeader();
+AU.click();rerenderTask(n);updateSessBar();
+if(Object.keys(state.res).length===state.tasks.length)finishTrain();
+}
+function rerenderTask(n){
+const t=state.tasks.find(x=>x.n===n);
+const el=$('#task-'+n);
+if(el){el.outerHTML=renderTask(t,'train');const v=$('#task-'+n+' .verdict');if(v)v.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function updateSessBar(){
+const bar=$('#sessBar');if(!bar)return;
+const done=Object.keys(state.res).length,total=state.tasks.length;
+const chips=bar.querySelectorAll('.sb-chip');
+chips[0].textContent='✓ '+done+'/'+total;
+chips[1].textContent='верно '+state.correctCount;
+const cc=$('#comboChip');cc.textContent='🔥 ×'+state.combo;cc.classList.toggle('hot',state.combo>=5);
+chips[3].textContent='+'+state.xpEarned+' XP';
+const p=$('#sessProg');if(p)p.style.width=(done/total*100)+'%';
+}
+function finishTrain(){
+if(state.recorded)return;state.recorded=true;
+const total=state.tasks.length,correct=state.correctCount,p=Math.round(100*correct/total);
+PROG.sessions.unshift({ts:Date.now(),mode:state.mode,name:sessionTitle(),correct,total,xp:state.xpEarned});
+if(PROG.sessions.length>15)PROG.sessions.pop();
+saveProg();checkAch();
+const msg=p>=90?'Блестяще! 🏆':p>=70?'Отличная работа! 💪':p>=50?'Неплохо, продолжай! 📈':'Разбери ошибки — и станет легче 🩹';
+$('#summarySlot').innerHTML=`<div class="summary"><h2>${msg}</h2><div class="s-stats"><div class="s-stat"><b>${correct}/${total}</b><span>верных</span></div><div class="s-stat"><b>${p}%</b><span>точность</span></div><div class="s-stat"><b>+${state.xpEarned}</b><span>XP</span></div></div><div class="row" style="justify-content:center"><button class="btn green" onclick="newExamples()">🔄 Ещё примеры</button>${PROG.mistakes.length?'<button class="btn danger" onclick="startReview()">🩹 Разбор ошибок</button>':''}<button class="btn ghost" onclick="showHome()">К главам</button></div></div>`;
+$('#summarySlot').scrollIntoView({behavior:'smooth',block:'nearest'});
+AU.fin();if(p>=70){CF.burst(innerWidth*0.3,innerHeight*0.35,80);setTimeout(()=>CF.burst(innerWidth*0.7,innerHeight*0.3,80),250);}
+}
+
+/* ============================ контрольная ============================ */
+function startTest(cid){
+const c=CHAPTERS.find(c=>c.id===cid);
+stopTimer();curPage='home';
+Object.assign(state,{chapterId:cid,mode:'test',tasks:buildTest(c,Date.now()%2147483647),answers:{},res:{},finished:false,startTime:Date.now(),combo:0,xpEarned:0,correctCount:0,recorded:false});
+timerHandle=setInterval(updateTimer,1000);
+AU.click();renderTest();syncHeader();
+}
+function renderTest(){
+const c=CHAPTERS.find(c=>c.id===state.chapterId);
+const cards=state.tasks.map(t=>renderTask(t,'test')).join('');
+const dots=state.tasks.map(t=>`<button class="tdot" id="dot-${t.n}" onclick="jumpTask(${t.n})">${t.n}</button>`).join('');
+render(`<div class="bar"><h2>Контрольная: ${c.title}</h2><span class="timer" id="timer">40:00</span></div><div class="sess-bar"><button class="btn ghost small" onclick="cancelTest()">✕ Отменить</button><span class="sb-name">10 заданий · 40 минут · проверка после сдачи</span><span class="sb-chip" id="answeredChip">ответов 0/10</span></div><div class="test-nav">${dots}</div>${cards}<div class="row" style="margin-top:14px"><button class="btn gold" onclick="confirmFinish()">📤 Сдать</button><button class="btn cyan" onclick="openBoard()">✏️ Доска поверх заданий</button><button class="btn ghost" onclick="cancelTest()">Отменить</button></div>`);
+updateTimer();updateTestNav();
+}
+function jumpTask(n){const el=$('#task-'+n);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});const i=$('#inp-'+n);if(i)setTimeout(()=>i.focus(),350);}}
+function updateTestNav(){
+if(state.mode!=='test')return;
+let cnt=0;
+state.tasks.forEach(t=>{const has=String(state.answers[t.n]||'').trim().length>0;if(has)cnt++;const d=$('#dot-'+t.n);if(d)d.classList.toggle('filled',has);});
+const ch=$('#answeredChip');if(ch)ch.textContent='ответов '+cnt+'/10';
+}
+function updateTimer(){
+const b=$('#timer');if(!b)return;
+const el=Math.floor((Date.now()-state.startTime)/1000),left=Math.max(0,TEST_MINUTES*60-el);
+const mm=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');
+b.textContent=`${mm}:${ss}`;b.classList.toggle('warn',left<300);
+if(left<=10&&left>0)AU.tick();
+if(left===0){toast('⏱ Время вышло!');finishTest();}
+}
+function confirmFinish(){
+const empty=state.tasks.filter(t=>!String(state.answers[t.n]||'').trim()).length;
+openModal('Сдать контрольную?',empty?`Без ответа: ${empty} заданий. Они будут засчитаны как ошибки.`:'Все задания с ответами. Проверить и выставить оценку?','Сдать',finishTest);
+}
+function cancelTest(){openModal('Отменить контрольную?','Ответы не сохранятся.','Отменить',()=>{stopTimer();state.mode=null;showHome();},true);}
+function finishTest(){
+if(state.finished)return;
+stopTimer();state.finished=true;
+let correct=0;
+state.tasks.forEach(t=>{
+const ok=check(state.answers[t.n],t);
+state.res[t.n]={ok,xp:0};
+PROG.answered++;
+const tid=t.themeId||'';
+if(tid){const s=PROG.themes[tid]||{a:0,c:0};s.a++;if(ok)s.c++;PROG.themes[tid]=s;}
+if(ok){correct++;PROG.correct++;bumpDaily();PROG.mistakes=PROG.mistakes.filter(m=>!(m.task.prompt===t.prompt&&m.task.answer===t.answer));}
+else addMistake(t,tid,state.answers[t.n]||'—');
+});
+const grade=correct>=9?5:correct>=7?4:correct>=5?3:2;
+const xp=correct*12+(grade===5?50:grade===4?25:grade===3?10:0);
+const before=lvlInfo().l;
+PROG.xp+=xp;state.xpEarned=xp;
+PROG.bestGrade=Math.max(PROG.bestGrade,grade);
+if(correct===10)PROG.perfectTest=true;
+if(!PROG.tested.includes(state.chapterId))PROG.tested.push(state.chapterId);
+PROG.sessions.unshift({ts:Date.now(),mode:'test',name:CHAPTERS.find(c=>c.id===state.chapterId).title,correct,total:10,xp,grade});
+if(PROG.sessions.length>15)PROG.sessions.pop();
+saveProg();checkAch();syncHeader();
+if(lvlInfo().l>before){toast('🎉 Новый уровень: '+lvlInfo().l+'!');AU.lvl();}
+renderResult(grade,correct,xp);
+AU.fin();
+if(grade>=4){CF.burst(innerWidth*0.3,innerHeight*0.3,100);setTimeout(()=>CF.burst(innerWidth*0.7,innerHeight*0.25,100),250);}
+}
+function renderResult(grade,correct,xp){
+const c=CHAPTERS.find(c=>c.id===state.chapterId);
+const cards=state.tasks.map(t=>renderTask(t,'result')).join('');
+render(`<div class="result-hero"><div class="grade-badge g${grade}">${grade}</div><h2>Оценка: ${grade}</h2><div class="score-line">Правильно: <b>${correct} из 10</b> · +<b>${xp}</b> XP · ${c.title}</div><div class="row" style="justify-content:center"><button class="btn gold" onclick="startTest('${state.chapterId}')">🔄 Новый вариант</button>${PROG.mistakes.length?'<button class="btn danger" onclick="startReview()">🩹 Разбор ошибок</button>':''}<button class="btn ghost" onclick="showHome()">К главам</button></div></div>${cards}`);
+}
+
+/* ============================ прогресс ============================ */
+let pgSort='mastery';
+function showProgress(){navGuard(()=>{stopTimer();curPage='progress';state.mode=null;renderProgress();syncHeader();});}
+function sortThemes(v){pgSort=v;renderProgress();}
+function renderProgress(){
+const acc=PROG.answered?Math.round(100*PROG.correct/PROG.answered):0;
+const li=lvlInfo();
+const all=CHAPTERS.flatMap(c=>c.themes.map(t=>({...t,chapter:c.title,grade:c.grade})));
+all.sort((a,b)=>pgSort==='name'?a.name.localeCompare(b.name,'ru'):pgSort==='count'?tStats(b.id).a-tStats(a.id).a:mastery(b.id)-mastery(a.id));
+const modeIc={train:'🏋️',test:'📝',review:'🩹'};
+const modeNm={train:'Тренировка',test:'Контрольная',review:'Ошибки'};
+render(`<div class="bar"><h2>📊 Прогресс</h2><button class="btn ghost small" onclick="showHome()">← К темам</button></div>
+<div class="pg-stats"><div class="pstat s1"><b>${PROG.correct}</b><span>верных решений</span></div><div class="pstat s2"><b>${acc}%</b><span>общая точность</span></div><div class="pstat s3"><b>${li.l}</b><span>уровень · ${PROG.xp} XP</span></div><div class="pstat s4"><b>🔥 ${PROG.streak.count}</b><span>серия дней</span></div></div>
+<div class="panel"><div class="panel-head"><h3>Освоение тем</h3><select class="sel" onchange="sortThemes(this.value)"><option value="mastery"${pgSort==='mastery'?' selected':''}>По освоению</option><option value="name"${pgSort==='name'?' selected':''}>По названию</option><option value="count"${pgSort==='count'?' selected':''}>По числу задач</option></select></div>${all.map(t=>{const m=mastery(t.id),s=tStats(t.id);return `<div class="pg-row"><div class="pg-name">${t.name}<span>${t.grade} класс · ${t.chapter} · ${s.c}/${s.a} верно</span></div><div class="pg-bar-wrap"><div class="tm-bar"><i style="width:${m}%"></i></div><span class="pg-pct">${m}%</span></div><span class="pg-lvl">${lvlName(t.id)}</span></div>`;}).join('')}</div>
+<div class="panel"><div class="panel-head"><h3>🏅 Достижения · ${PROG.ach.length}/${ACH.length}</h3></div><div class="ach-grid">${ACH.map(a=>`<div class="ach${PROG.ach.includes(a.id)?' got':''}"><span class="a-ic">${a.ic}</span><div><b>${a.t}</b><span>${a.d}</span></div></div>`).join('')}</div></div>
+<div class="pg-cols"><div class="panel"><div class="panel-head"><h3>🕘 Последние сессии</h3></div>${PROG.sessions.length?PROG.sessions.map(s=>{const p=s.total?Math.round(100*s.correct/s.total):0;const d=new Date(s.ts);return `<div class="sess"><span class="s-ic">${modeIc[s.mode]||'🏋️'}</span><div class="s-t">${s.name}<span>${modeNm[s.mode]||''} · ${d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} · +${s.xp} XP${s.grade?' · оценка '+s.grade:''}</span></div><span class="s-score ${p>=70?'good':p>=40?'mid':'low'}">${s.correct}/${s.total}</span></div>`;}).join(''):'<div class="empty-note">Сессий пока нет — начни первую тренировку!</div>'}</div>
+<div class="panel"><div class="panel-head"><h3>🩹 Копилка ошибок</h3></div><div style="font-family:var(--mono);font-size:34px;color:var(--bad);font-weight:700">${PROG.mistakes.length}</div><p style="font-size:13.5px;color:var(--mut);margin:8px 0 14px">Каждая ошибка сохраняется сюда. Реши задачу верно в режиме «Работа над ошибками» — и она исчезнет.</p><button class="btn danger" onclick="startReview()"${PROG.mistakes.length?'':' disabled'}>Повторить ошибки</button></div></div>
+<div class="panel"><div class="panel-head"><h3>Данные</h3></div><div class="row"><button class="btn ghost small" onclick="exportProgress()">⬇ Экспорт прогресса</button><button class="btn danger small" onclick="resetProgress()">🗑 Сбросить прогресс</button></div><p style="font-size:12.5px;color:var(--dim);margin-top:10px">Данные хранятся только в этом браузере.</p></div>`);
+}
+function exportProgress(){
+AU.click();
+const blob=new Blob([JSON.stringify(PROG,null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='algebra-8-9-progress.json';a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+toast('Резервная копия сохранена');
+}
+function resetProgress(){
+openModal('Сбросить весь прогресс?','XP, уровни, достижения, статистика и копилка ошибок будут удалены. Действие можно отменить в течение 7 секунд.','Сбросить',()=>{
+const snap=JSON.stringify(PROG);
+PROG=defProg();saveProg();syncHeader();renderProgress();
+toast('Прогресс сброшен',{label:'Отменить',fn:()=>{PROG=JSON.parse(snap);saveProg();syncHeader();if(curPage==='progress')renderProgress();if(curPage==='home')renderHome();toast('Прогресс восстановлен');}});
+},true);
+}
+
+/* ============================ секретная печать (5 тапов по логотипу) ============================ */
+function openPrintSheet(){
+AU.click();
+const body='<p style="color:var(--mut);font-size:14px;margin-bottom:14px">PDF с двумя вариантами контрольной и листом ответов.</p>'+CHAPTERS.map(c=>`<div class="row" style="margin-bottom:8px"><b style="flex:1;font-size:14px">${c.grade} кл · ${c.title}</b><button class="btn small" onclick="printTest('${c.id}')">Печать</button></div>`).join('');
+openSheet('Секретная печать',body,'print');
+}
+function printTest(cid){
+closeSheet();
+const c=CHAPTERS.find(c=>c.id===cid);
+const sA=Date.now()%2147483647,sB=sA+7919;
+const tA=buildTest(c,sA),tB=buildTest(c,sB);
+const code=String(Math.floor(Math.random()*9000)+1000);
+const rv=(t,l)=>`<h1>${c.title} · Вариант ${l}</h1><div class="meta">Код ${code}-${l} · 40 минут · 10 заданий</div>${t.map(x=>`<div class="ptask"><b>${x.n}.</b> ${x.prompt}<br><span class="ans-line"></span></div>`).join('')}<div class="page"></div>`;
+const ans2=(t,l)=>`<h2>Ответы · Вариант ${l} (код ${code}-${l})</h2><table><tr><th>№</th><th>Ответ</th><th>Решение</th></tr>${t.map(x=>`<tr><td>${x.n}</td><td>${fmtAnswer(x.answer)||'—'}</td><td>${x.solution}</td></tr>`).join('')}</table>`;
+$('#print').innerHTML=rv(tA,'А')+rv(tB,'Б')+`<div class="page">${ans2(tA,'А')}</div><div class="page">${ans2(tB,'Б')}</div>`;
+setTimeout(()=>window.print(),200);
+}
+function onLogoTap(){
+const now=Date.now();logoTaps=logoTaps.filter(t=>now-t<2500);logoTaps.push(now);
+const lg=$('#logo');lg.classList.remove('tap');void lg.offsetWidth;lg.classList.add('tap');
+if(logoTaps.length>=5){logoTaps=[];openPrintSheet();return;}
+if(!state.mode)showHome();
+}
+
+/* ============================ калькулятор ============================ */
+const CALC_KEYS=['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','√','0',',','=','x²','^','⌫','π'];
+let calcExpr='';
+function openCalculator(){
+AU.click();
+const keys=CALC_KEYS.map(k=>`<button class="btn ${/[0-9,]/.test(k)?'ghost':k==='='?'gold':''}" onclick="calcPress('${k}')">${k}</button>`).join('');
+openSheet('Калькулятор',`<div class="calc-screen" id="calcScreen"><small id="calcHint"></small><span id="calcView">${esc(calcExpr)||'0'}</span></div><div class="calc-keys">${keys}</div><p style="font-size:12px;color:var(--dim);margin-top:12px">Поддерживаются + − × ÷ ^ ( ) √ π. Можно вводить с клавиатуры: Enter — «=», Backspace — ⌫.</p>`,'calc');
+}
+function calcPress(k){
+const hint=$('#calcHint'),screen=$('#calcScreen');if(!hint)return;
+hint.textContent='';screen.classList.remove('err');
+if(k==='C')calcExpr='';
+else if(k==='⌫')calcExpr=calcExpr.slice(0,-1);
+else if(k==='x²')calcExpr+='^2';
+else if(k==='√')calcExpr+='√(';
+else if(k==='='){
+const r=evaluate(calcExpr);
+if(r===null){hint.textContent='Ошибка в выражении';screen.classList.add('err');AU.bad();}
+else{hint.textContent=calcExpr+' =';calcExpr=String(rnd(r));AU.click();}
+}else calcExpr+=k;
+$('#calcView').textContent=calcExpr||'0';
+}
+function evaluate(expr){
+let s=String(expr).replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'p').replace(/√/g,'s').replace(/\s+/g,'');
+if(!s)return null;
+let i=0;
+const peek=()=>s[i];
+function parseExpr(){let v=parseTerm();while(peek()==='+'||peek()==='-'){const op=s[i++];const r=parseTerm();v=op==='+'?v+r:v-r;}return v;}
+function parseTerm(){let v=parsePow();while(peek()==='*'||peek()==='/'){const op=s[i++];const r=parsePow();v=op==='*'?v*r:v/r;}return v;}
+function parsePow(){let v=parseUnary();if(peek()==='^'){i++;const r=parsePow();v=Math.pow(v,r);}return v;}
+function parseUnary(){if(peek()==='-'){i++;return -parseUnary();}if(peek()==='+'){i++;return parseUnary();}return parseAtom();}
+function parseAtom(){const c=peek();
+if(c==='('){i++;const v=parseExpr();if(peek()!==')')throw 0;i++;return v;}
+if(c==='s'){i++;if(peek()!=='(')throw 0;i++;const v=parseExpr();if(peek()!==')')throw 0;i++;return Math.sqrt(v);}
+if(c==='p'){i++;return Math.PI;}
+if(c&&/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const num=s.slice(i,j);i=j;if(!/^\d*\.?\d+$/.test(num))throw 0;return parseFloat(num);}
+throw 0;}
+try{const v=parseExpr();if(i!==s.length||typeof v!=='number'||!isFinite(v))return null;return v;}catch(e){return null;}
+}
+
+/* ============================ ДОСКА: прозрачный слой поверх заданий ============================ */
+const BOARD_COLORS=['#ff4d8d','#fbbf24','#a3e635','#34d399','#22d3ee','#4d7cff','#a78bfa','#f472b6','#fb923c','#ffffff','#1b1740','#8a94a6'];
+const BOARD_WIDTHS=[2,4,7,11,16];
+const board={tool:'pen',hand:false,color:settings.board.color,width:settings.board.width,veil:settings.board.veil,grid:settings.board.grid,
+ strokes:[],current:null,ready:false,cache:null,cctx:null,dirty:true,raf:0,dpr:1};
+const boardOpen=()=>$('#board').classList.contains('show');
+function openBoard(){
+closeSheet();
+if(!board.ready)setupBoard();
+$('#board').classList.add('show');
+sizeBoard();applyVeil();renderBoardBar();updateBoardTag();
+AU.click();
+toast('Доска поверх заданий: пишите прямо на них. Режим «Решать» — листайте и отвечайте.');
+}
+function closeBoard(){$('#board').classList.remove('show');board.current=null;}
+function setupBoard(){
+const c=$('#boardCanvas');
+c.addEventListener('pointerdown',startStroke);
+c.addEventListener('pointermove',moveStroke);
+c.addEventListener('pointerup',endStroke);
+c.addEventListener('pointercancel',endStroke);
+c.addEventListener('pointerleave',endStroke);
+board.cache=document.createElement('canvas');board.cctx=board.cache.getContext('2d');
+addEventListener('resize',()=>{if(boardOpen())sizeBoard();});
+addEventListener('scroll',()=>{if(boardOpen()){board.dirty=true;schedulePaint();}},{passive:true});
+board.ready=true;
+}
+function renderBoardBar(){
+const tb=(n,t,a,on)=>`<button class="tool${on?' on':''}" title="${t}" aria-label="${t}" onclick="${a}">${svgIcon(n)}</button>`;
+const ws=BOARD_WIDTHS.map(w=>`<button class="tool${w===board.width?' on':''}" title="Толщина ${w}" onclick="setBW(${w})"><i class="bw" style="width:${w+2}px;height:${w+2}px"></i></button>`).join('');
+const cs=BOARD_COLORS.map(c=>`<button class="swatch${c===board.color?' on':''}" style="background:${c}" title="Цвет" onclick="setBC('${c}')"></button>`).join('');
+$('#boardBar').innerHTML=
+`<div class="bmode"><button class="bmode-btn${!board.hand?' on':''}" onclick="setBMode(false)">✏️ Писать</button><button class="bmode-btn hand${board.hand?' on':''}" onclick="setBMode(true)">✋ Решать</button></div>
+<div class="bgroup">${tb('pen','Кисть (B)',"setBT('pen')",board.tool==='pen'&&!board.hand)}${tb('line','Прямая (L)',"setBT('line')",board.tool==='line'&&!board.hand)}${tb('eraser','Ластик (E)',"setBT('eraser')",board.tool==='eraser'&&!board.hand)}</div>
+<div class="bgroup">${ws}</div>
+<div class="bgroup">${cs}</div>
+<div class="bgroup"><span class="blabel">Подложка</span><input class="brange" type="range" min="0" max="90" step="5" value="${board.veil}" oninput="setVeil(this.value)" aria-label="Плотность подложки"><span class="bval" id="veilVal">${board.veil}%</span>${tb('grid','Клетка','toggleGrid()',board.grid)}</div>
+<div class="bgroup">${tb('undo','Отменить (Ctrl+Z)','undoStroke()')}${tb('broom','Очистить','clearBoard()')}<button class="tool" title="Закрыть доску (Esc)" onclick="closeBoard()">${svgIcon('close')}</button></div>
+<span class="bhint">Фон <b>${board.veil===0?'прозрачный':'полупрозрачный'}</b> · рисунки привязаны к странице</span>`;
+$('#board').classList.toggle('hand',board.hand);
+$('#board').classList.toggle('eraser',board.tool==='eraser'&&!board.hand);
+}
+function updateBoardTag(){
+$('#boardTag').innerHTML=board.hand
+?'✋ <b>Режим «Решать»</b> — листайте страницу, вводите ответы. Рисунки остаются на месте.'
+:'✏️ <b>Режим «Писать»</b> — рисуйте поверх заданий. Колесо мыши листает страницу.';
+}
+function setBMode(hand){board.hand=hand;renderBoardBar();updateBoardTag();AU.click();}
+function setBT(t){board.tool=t;board.hand=false;renderBoardBar();updateBoardTag();}
+function setBW(w){board.width=w;settings.board.width=w;saveSettings();renderBoardBar();}
+function setBC(c){board.color=c;settings.board.color=c;saveSettings();renderBoardBar();if(board.tool==='eraser'){board.tool='pen';renderBoardBar();}}
+function setVeil(v){board.veil=+v;settings.board.veil=+v;saveSettings();applyVeil();const l=$('#veilVal');if(l)l.textContent=board.veil+'%';const h=$('#boardBar .bhint');if(h)h.innerHTML='Фон <b>'+(board.veil===0?'прозрачный':'полупрозрачный')+'</b> · рисунки привязаны к странице';}
+function toggleGrid(){board.grid=!board.grid;settings.board.grid=board.grid;saveSettings();applyVeil();renderBoardBar();}
+function applyVeil(){
+const v=$('#boardVeil');if(!v)return;
+const rgb=getComputedStyle(document.body).getPropertyValue('--veilrgb').trim()||'11,10,26';
+v.style.backgroundColor=`rgba(${rgb},${board.veil/100})`;
+v.style.backgroundImage=board.grid?`repeating-linear-gradient(0deg,rgba(124,108,255,.16) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgba(124,108,255,.16) 0 1px,transparent 1px 32px)`:'none';
+}
+function undoStroke(){if(!board.strokes.length)return;board.strokes.pop();board.dirty=true;schedulePaint();}
+function clearBoard(){
+if(!board.strokes.length)return;
+const snap=board.strokes.slice();board.strokes=[];board.dirty=true;schedulePaint();
+toast('Доска очищена',{label:'Отменить',fn:()=>{board.strokes=snap;board.dirty=true;schedulePaint();}});
+}
+function sizeBoard(){
+const c=$('#boardCanvas');
+board.dpr=Math.min(window.devicePixelRatio||1,2);
+const w=Math.max(1,Math.round(innerWidth*board.dpr)),h=Math.max(1,Math.round(innerHeight*board.dpr));
+c.width=w;c.height=h;board.cache.width=w;board.cache.height=h;
+board.dirty=true;paint();
+}
+function schedulePaint(){if(!board.ready||board.raf)return;board.raf=requestAnimationFrame(()=>{board.raf=0;paint();});}
+function drawStroke(ctx,s){
+ctx.globalCompositeOperation=s.tool==='eraser'?'destination-out':'source-over';
+ctx.strokeStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';
+const p=s.points;
+ctx.beginPath();
+if(s.tool==='line'||p.length<3){ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);}
+else{ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;ctx.quadraticCurveTo(p[i][0],p[i][1],mx,my);}ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);}
+ctx.stroke();
+ctx.globalCompositeOperation='source-over';
+}
+function rebuildCache(){
+const ctx=board.cctx,r=board.dpr;
+ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,board.cache.width,board.cache.height);
+ctx.setTransform(r,0,0,r,0,0);
+ctx.save();ctx.translate(0,-window.scrollY);
+board.strokes.forEach(s=>drawStroke(ctx,s));
+ctx.restore();
+board.dirty=false;
+}
+function paint(){
+if(!board.ready)return;
+if(board.dirty)rebuildCache();
+const c=$('#boardCanvas'),ctx=c.getContext('2d');
+ctx.setTransform(1,0,0,1,0,0);
+ctx.clearRect(0,0,c.width,c.height);
+ctx.drawImage(board.cache,0,0);
+if(board.current){
+ctx.setTransform(board.dpr,0,0,board.dpr,0,0);
+ctx.save();ctx.translate(0,-window.scrollY);drawStroke(ctx,board.current);ctx.restore();
+}
+}
+function boardPoint(e){return[e.clientX,e.clientY+window.scrollY];}
+function startStroke(e){
+if(board.hand)return;
+e.preventDefault();
+try{e.target.setPointerCapture(e.pointerId);}catch(err){}
+const p=boardPoint(e);
+board.current={tool:board.tool,color:board.color,width:board.tool==='eraser'?board.width*3:board.width,points:[p,p]};
+schedulePaint();
+}
+function moveStroke(e){
+if(!board.current)return;
+const p=boardPoint(e),pts=board.current.points,last=pts[pts.length-1];
+if(board.current.tool==='line')pts[1]=p;
+else{if(Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])<2)return;pts.push(p);if(pts.length>4000)pts.shift();}
+schedulePaint();
+}
+function endStroke(){
+if(!board.current)return;
+const p=board.current.points;
+if(p.length>1&&(Math.abs(p[0][0]-p[p.length-1][0])+Math.abs(p[0][1]-p[p.length-1][1])>1||p.length>2)){
+board.strokes.push(board.current);
+if(board.strokes.length>300)board.strokes.shift();
+}
+board.current=null;board.dirty=true;schedulePaint();
+}
+
+/* ============================ тема / тач / тулбар ============================ */
+function toggleTheme(){settings.light=!settings.light;saveSettings();applyLook();AU.click();}
+function toggleTouch(){settings.touch=!settings.touch;saveSettings();applyLook();toast(settings.touch?'Режим тач-панели включён':'Обычный режим');}
+function renderToolbar(){
+$('#toolbar').innerHTML=
+`<button class="tb-btn only-mobile${curPage==='home'?' on':''}" onclick="showHome()">${svgIcon('home')}<span>Главная</span></button>
+<button class="tb-btn only-mobile${curPage==='progress'?' on':''}" onclick="showProgress()">${svgIcon('chart')}<span>Прогресс</span></button>
+<button class="tb-btn" onclick="openCalculator()">${svgIcon('calc')}<span>Калькулятор</span></button>
+<button class="tb-btn" onclick="openReference()">${svgIcon('ref')}<span>Справочник</span></button>
+<button class="tb-btn" onclick="openBoard()">${svgIcon('pen')}<span>Доска</span></button>
+<button class="tb-btn${settings.touch?' on':''}" onclick="toggleTouch()">${svgIcon('touch')}<span>Тач</span></button>`;
+}
+
+/* ============================ инициализация ============================ */
+function init(){
+$('#logo').innerHTML=`<div class="logo-icon"><svg viewBox="0 0 32 32"><path d="M6 9h20M16 4v12M8 22l8 6 8-6M8 22h16" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Алгебра · тренажёр</b><small>8–9 класс</small></div>`;
+$('#closeBtn').innerHTML=svgIcon('close');
+applyLook();initMax();
+const chars=['√','π','∑','∞','±','≈','x²','Δ','ƒ','∫','÷','α','≠','§'];
+const cols=['#7c6cff','#22d3ee','#ff4d8d','#a3e635','#fbbf24','#f472b6'];
+const sym=$('#sym');
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+for(let i=0;i<15;i++){const s=document.createElement('span');s.textContent=pick(chars);s.style.left=ri(2,94)+'%';s.style.top=ri(4,92)+'%';s.style.fontSize=ri(22,64)+'px';s.style.color=pick(cols);s.style.setProperty('--d',ri(10,22)+'s');s.style.setProperty('--dl',(-ri(0,12))+'s');sym.appendChild(s);}
+if(matchMedia('(pointer:fine)').matches){addEventListener('mousemove',e=>{const dx=(e.clientX/innerWidth-.5)*18,dy=(e.clientY/innerHeight-.5)*14;sym.style.transform='translate('+dx+'px,'+dy+'px)';},{passive:true});}
+CF.init();
+addEventListener('pointerdown',()=>AU.ensure(),{once:true});
+document.addEventListener('keydown',e=>{
+const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
+if(e.key==='Escape'){
+if($('#modal').classList.contains('show')){closeModal();return;}
+if($('#overlay').classList.contains('show')){closeSheet();return;}
+if(boardOpen()){closeBoard();return;}
+return;
+}
+if(boardOpen()&&!typing){
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undoStroke();return;}
+const k=e.key.toLowerCase();
+if(k==='h'||k==='р'){e.preventDefault();setBMode(!board.hand);return;}
+if(k==='b'||k==='и'){e.preventDefault();setBT('pen');return;}
+if(k==='l'||k==='д'){e.preventDefault();setBT('line');return;}
+if(k==='e'||k==='у'){e.preventDefault();setBT('eraser');return;}
+}
+if(sheetKind==='calc'&&$('#overlay').classList.contains('show')){
+if(/^[0-9]$/.test(e.key)){calcPress(e.key);e.preventDefault();}
+else if(e.key==='Enter'||e.key==='='){calcPress('=');e.preventDefault();}
+else if(e.key==='Backspace'){calcPress('⌫');e.preventDefault();}
+else if(['+','-','*','/','(',')','^','.'].includes(e.key)){calcPress(e.key==='*'?'×':e.key==='/'?'÷':e.key==='-'?'−':e.key==='.'?',':e.key);e.preventDefault();}
+}
+});
+showHome();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
 </body>
 </html>
