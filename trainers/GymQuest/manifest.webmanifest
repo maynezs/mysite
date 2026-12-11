@@ -1,0 +1,16 @@
+{
+  "name": "GymQuest — тренажёрный зал как игра",
+  "short_name": "GymQuest",
+  "description": "Персональный игровой план тренировок: интерактивные занятия, таймеры, челленджи, ачивки и домашний режим.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F1218",
+  "theme_color": "#0F1218",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
