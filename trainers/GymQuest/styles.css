@@ -56,7 +56,6 @@ h1,h2,h3,.disp{font-family:var(--font-d);letter-spacing:.2px;line-height:1.2}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--lime),var(--blue))}
 *{scrollbar-width:thin;scrollbar-color:var(--lime-d) transparent}
 
-/* полоса под статус-бар iPhone (PWA standalone) */
 .statusguard{position:fixed;top:0;left:0;right:0;height:var(--sat);background:#0F1218;z-index:70;pointer-events:none}
 
 /* ---- animated background ---- */
@@ -130,7 +129,7 @@ h1,h2,h3,.disp{font-family:var(--font-d);letter-spacing:.2px;line-height:1.2}
   #app.nochrome #side{display:none}
 }
 
-/* ---- buttons (Duolingo-style 3D) ---- */
+/* ---- buttons ---- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   font-weight:900;font-size:16px;padding:14px 24px;border-radius:17px;
@@ -160,7 +159,7 @@ h1,h2,h3,.disp{font-family:var(--font-d);letter-spacing:.2px;line-height:1.2}
 .chip.amber{color:var(--acc-amber);border-color:color-mix(in srgb,var(--amber) 45%, transparent);background:color-mix(in srgb,var(--amber) 13%, transparent)}
 .chip.violet{color:var(--acc-violet);border-color:color-mix(in srgb,var(--violet) 40%, transparent);background:color-mix(in srgb,var(--violet) 12%, transparent)}
 .chip.pink{color:var(--acc-pink);border-color:color-mix(in srgb,var(--pink) 40%, transparent);background:color-mix(in srgb,var(--pink) 12%, transparent)}
-.sect{font-size:19px;margin:26px 0 14px;display:flex;align-items:center;gap:9px}
+.sect{font-size:19px;margin:26px 0 14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .sect .ic{width:21px;height:21px;color:var(--acc-lime)}
 .mut{color:var(--mut)} .small{font-size:13.5px}
 .bar{height:12px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
@@ -333,6 +332,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .resach{display:flex;gap:11px;align-items:center;padding:12px 15px;border-radius:15px;background:linear-gradient(120deg,color-mix(in srgb,var(--amber) 16%, var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--amber) 50%, transparent);margin-bottom:9px;text-align:left;animation:achIn .6s var(--ease) both}
 @keyframes achIn{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
 .resach .ae{font-size:26px}
+.resach .atier{font-size:10.5px;font-weight:900;color:var(--acc-amber);letter-spacing:.4px}
 .streakbig{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:900;font-size:22px;color:var(--acc-orange);padding:10px 20px;border-radius:17px;background:color-mix(in srgb,var(--orange) 13%, var(--card));border:1.5px solid color-mix(in srgb,var(--orange) 50%, transparent);margin:6px 0 4px;animation:curPulse 2s infinite}
 
 /* ---- gym catalog ---- */
@@ -366,7 +366,7 @@ table.sum th{background:var(--card2);text-align:left;padding:10px 13px;font-size
 table.sum td{padding:10px 13px;border-top:1px solid var(--line);font-weight:700}
 table.sum td:first-child{color:var(--acc-lime);font-family:var(--font-d);font-size:12px}
 
-/* ---- awards ---- */
+/* ---- awards / achievements ---- */
 .chal{display:flex;gap:13px;align-items:center;padding:15px;border-radius:17px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
 .chal .ce{font-size:25px;width:50px;height:50px;flex:none;display:grid;place-items:center;border-radius:15px;background:var(--card2);border:1px solid var(--line)}
 .chal .cbody{flex:1;min-width:0}
@@ -375,19 +375,48 @@ table.sum td:first-child{color:var(--acc-lime);font-family:var(--font-d);font-si
 .chal .cp{font-size:12px;color:var(--mut);font-weight:800;margin-top:4px;display:flex;justify-content:space-between}
 .achgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 @media(min-width:700px){.achgrid{grid-template-columns:repeat(3,1fr)}}
-.ach{padding:16px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-align:center;position:relative;transition:.2s}
+@media(min-width:1100px){.achgrid{grid-template-columns:repeat(4,1fr)}}
+.ach{padding:17px 13px 14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);text-align:center;position:relative;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;cursor:pointer;overflow:hidden}
+.ach:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--blue) 40%, var(--line))}
+.ach:active{transform:translateY(0) scale(.985)}
 .ach.got{border-color:color-mix(in srgb,var(--amber) 55%, transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 13%, var(--card)),var(--card) 70%)}
-.ach.got:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.ach .ae{font-size:33px;filter:grayscale(1) opacity(.4)}
+.ach.max{border-color:var(--amber);background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 24%, var(--card)),var(--card) 72%);box-shadow:0 0 0 1px color-mix(in srgb,var(--amber) 35%, transparent),var(--shadow-sm)}
+.ach.max::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);transform:translateX(-100%);animation:shine 4.5s 1s infinite;pointer-events:none}
+.ach .ae{font-size:33px;filter:grayscale(1) opacity(.4);transition:filter .3s}
 .ach.got .ae{filter:none;animation:achPop .5s var(--ease)}
+.ach.max .ae{filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--amber) 55%, transparent))}
 @keyframes achPop{0%{transform:scale(.4) rotate(-15deg)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
-.ach .an{font-weight:900;font-size:13.5px;margin:7px 0 3px}
-.ach .ad{font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.35;min-height:30px}
+.ach .an{font-weight:900;font-size:13.5px;margin:7px 0 3px;line-height:1.25}
+.ach .ad{font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.35;min-height:31px}
 .ach .bar{height:7px;margin-top:9px}
-.ach .ap{font-size:10.5px;color:var(--mut);font-weight:800;margin-top:4px}
+.ach .ap{font-size:10.5px;color:var(--mut);font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums}
 .ach.got .ap{color:var(--acc-amber)}
+.achrew{font-size:10px;font-weight:900;color:var(--acc-blue);margin-top:4px;letter-spacing:.2px}
+.tierbadge{position:absolute;top:8px;right:9px;font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--mut);letter-spacing:.3px}
+.ach.got .tierbadge{color:var(--acc-amber);border-color:color-mix(in srgb,var(--amber) 45%, transparent);background:color-mix(in srgb,var(--amber) 12%, var(--card2))}
+.fambadge{position:absolute;top:8px;left:9px;font-size:9px;font-weight:900;padding:2px 7px;border-radius:99px;color:var(--acc-violet);border:1px solid color-mix(in srgb,var(--violet) 35%, transparent);background:color-mix(in srgb,var(--violet) 10%, transparent);letter-spacing:.3px}
+.tierdots{display:flex;gap:4px;justify-content:center;margin-top:9px}
+.tierdots i{width:7px;height:7px;border-radius:99px;background:var(--line)}
+.tierdots i.on{background:linear-gradient(180deg,#FFD66E,var(--amber));box-shadow:0 0 6px color-mix(in srgb,var(--amber) 55%, transparent)}
+.tierdots i.cur{background:transparent;border:1.5px solid var(--amber);animation:dotPulse 1.5s infinite}
+.ach.levelup{animation:achLevel .95s var(--ease) both}
+@keyframes achLevel{0%{transform:scale(.82) rotate(-5deg);filter:brightness(1.7)}45%{transform:scale(1.09) rotate(2.5deg);filter:brightness(1.25)}100%{transform:none;filter:none}}
+.achempty{grid-column:1/-1;text-align:center;padding:26px 10px;color:var(--mut);font-weight:800}
 .shopcard{display:flex;align-items:center;gap:14px}
 .shopcard .se{font-size:34px}
+/* лестница наград в модалке */
+.ladder{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.lrow{display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);position:relative}
+.lrow.done{border-color:color-mix(in srgb,var(--lime) 45%, transparent);background:color-mix(in srgb,var(--lime) 9%, var(--card))}
+.lrow.cur{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 16%, transparent)}
+.lrow.lock{opacity:.55}
+.lrow .le{font-size:23px;width:34px;text-align:center;flex:none}
+.lrow .ln{flex:1;min-width:0}
+.lrow .ln b{font-size:14px;display:block;line-height:1.25}
+.lrow .ln small{font-size:11.5px;color:var(--mut);font-weight:700}
+.lrow .lr{text-align:right;font-size:11px;font-weight:900;color:var(--acc-blue);flex:none;line-height:1.35}
+.lrow .lmark{font-size:15px;flex:none;width:20px;text-align:center}
+.ladderbar{height:9px;margin-top:10px}
 
 /* ---- home mode ---- */
 .housegrid{display:grid;grid-template-columns:1fr;gap:10px}
@@ -486,6 +515,7 @@ input[type=time].inp{padding:9px 12px;font-weight:900}
   .logo .lt{display:none}
   #top{gap:7px}
   .resgrid{grid-template-columns:1fr 1fr}
+  .ach .ad{min-height:34px}
 }
 @media(max-width:400px){
   .tab{font-size:10px}
