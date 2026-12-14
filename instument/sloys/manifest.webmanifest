@@ -1,0 +1,25 @@
+{
+  "id": "slay-studio",
+  "name": "Слой — дизайн-студия",
+  "short_name": "Слой",
+  "description": "Посты, презентации и плакаты: слои, видео-оверлеи, переходы, экспорт PNG · PDF · PPTX · WebM.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0d0c14",
+  "theme_color": "#0d0c14",
+  "categories": ["graphics", "productivity", "photo"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Новый пост", "short_name": "Пост", "url": "./index.html#new-post" },
+    { "name": "Новая презентация", "short_name": "Слайды", "url": "./index.html#new-slides" },
+    { "name": "Новый плакат", "short_name": "Плакат", "url": "./index.html#new-poster" }
+  ]
+}
