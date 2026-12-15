@@ -464,11 +464,11 @@ footer .fl span{display:none}
 <span class="chip" id="arChip">16:9</span>
 <button class="ib" id="bGuides" data-tip="Направляющие|Правило третей и безопасная зона кадра|G"></button>
 <button class="ib" id="bShot" data-tip="Кадр PNG|Сохранить текущий кадр в полном разрешении"></button>
-<button class="ib propsb" id="bPropsP" data-tip="Свойства|Открыть параметры выбранного клипа"></button>
+<button class="ib propsb" id="bPropsP" data-tip="Параметры|Открыть параметры выбранного элемента"></button>
 </div>
 </main>
 <div class="vs" id="splitR" role="separator" tabindex="0" data-tip="Ширина свойств|Тяните, чтобы изменить. Двойной клик — сброс"></div>
-<aside class="insp" id="insp"><div class="ih"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.4"/><circle cx="9.5" cy="16" r="2.4"/></svg><span class="tt" id="itt">Свойства</span><div class="sp"></div><button class="ib propsb" id="bInspClose"></button></div><div class="ibody" id="ibody"></div></aside>
+<aside class="insp" id="insp"><div class="ih"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.4"/><circle cx="9.5" cy="16" r="2.4"/></svg><span class="tt" id="itt">Параметры</span><div class="sp"></div><button class="ib propsb" id="bInspClose"></button></div><div class="ibody" id="ibody"></div></aside>
 </div>
 <div class="hs" id="splitT" role="separator" tabindex="0" data-tip="Высота таймлайна|Тяните, чтобы изменить. Двойной клик — сброс"></div>
 <section class="timeline">
@@ -493,7 +493,7 @@ footer .fl span{display:none}
 <input type="range" class="zr" id="zoom" min="10" max="320" value="72" data-tip="Масштаб таймлайна|Плотность отображения кадров и волн">
 <button class="ib" id="bZIn" data-tip="Приблизить|Увеличить масштаб таймлайна|+"></button>
 <button class="ib" id="bFit" data-tip="Вписать|Показать весь проект целиком|F"></button>
-<button class="ib propsb" id="bPropsT" data-tip="Свойства|Открыть параметры выбранного клипа"></button>
+<button class="ib propsb" id="bPropsT" data-tip="Параметры|Открыть параметры выбранного элемента"></button>
 <span class="tli" id="tli"></span>
 </div>
 <div class="selbar" id="selbar"></div>
@@ -3268,7 +3268,7 @@ var s=el("section","pn");
 s.id="pn-"+tab[0];s.style.setProperty("--pa",tab[3]);
 host.appendChild(s)});
 var tb=$("tabbar");tb.innerHTML="";
-TABS.concat([["clip","Клип","sliders","#22D3EE","Свойства выбранного клипа"]]).forEach(function(tab){
+TABS.concat([["clip","Параметры","sliders","#22D3EE","Параметры выбранного элемента"]]).forEach(function(tab){
 var b=el("button",null,ic(tab[2],16,1.9)+"<span>"+tab[1]+"</span>");
 b.dataset.tab=tab[0];b.style.setProperty("--ta",tab[3]);
 b.setAttribute("data-tip",tab[1]+"|"+tab[4]);
@@ -4144,7 +4144,7 @@ render:function(){
 var h=$("ibody");h.innerHTML="";
 if(S.sel.junc){var jf=find(S.sel.junc);if(jf){this.junc(h,jf);return}}
 var f=selC();
-$("itt").textContent=f?"Свойства клипа":(S.set.size>1?"Выделено: "+S.set.size:"Проект");
+$("itt").textContent="Параметры";
 if(!f){if(S.set.size>1){this.multi(h);return}this.project(h);return}
 var c=f.clip,tr=f.track,idx=f.index,m=S.src.get(c.srcId);
 var kindName=m&&m.engine==="webcodecs"?"WC":tr.type==="main"?"видео":tr.type==="overlay"?"PiP":tr.type==="adj"?"слой":tr.type==="text"?"текст":tr.type==="sub"?"субтитр":"аудио";
@@ -4213,7 +4213,7 @@ row.appendChild(rm);
 lw.appendChild(row)});
 list.appendChild(lw)},
 junc:function(h,f){
-$("itt").textContent="Переход";
+$("itt").textContent="Параметры";
 var m=mainT(),p=m.clips[f.index-1];
 h.appendChild(el("div","cname",'<i style="background:var(--am)"></i><b>'+esc(p.name)+" → "+esc(f.clip.name)+"</b>"));
 var s=this.sec(h,"Эффект","trans","var(--am)");
@@ -5376,7 +5376,7 @@ function resetSizes(){UI.lw=296;UI.rw=312;UI.tlh=null;sizes();fitPV();TL.render(
 function openSheet(tab){
 if(!mqM.matches){if(tab==="clip"){$("insp").classList.add("on");$("scrim").classList.add("on")}return}
 var h=$("shb");h.innerHTML="";
-if(tab==="clip"){h.appendChild($("insp"));$("insp").classList.add("insheet");$("sht").textContent="Свойства";INSP.render()}
+if(tab==="clip"){h.appendChild($("insp"));$("insp").classList.add("insheet");$("sht").textContent="Параметры";INSP.render()}
 else{h.appendChild($("phost"));setPanel(tab);
 var t=TABS.find(function(x){return x[0]===tab});
 $("sht").textContent=t?t[1]:"Панель"}
