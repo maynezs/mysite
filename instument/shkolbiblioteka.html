@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Школьная библиотека</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Библиотека">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Школьная библиотека">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Автоматизация школьной библиотеки: фонд, выдача, аналитика.">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--bd:#e2e8f0;--tx:#0f172a;--mut:#64748b;--pri:#2563eb;--dan:#dc2626;--ok:#16a34a;--warn:#d97706;--side:#0f172a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:235px;background:var(--side);color:#cbd5e1;padding:14px 0;flex-shrink:0;display:flex;flex-direction:column;overflow-y:auto}
+.brand{padding:0 16px 14px;font-size:16px;font-weight:700;color:#fff;border-bottom:1px solid #1e293b;margin-bottom:8px}
+.nav-item{padding:9px 16px;cursor:pointer;font-size:13.5px;display:flex;gap:8px;align-items:center;border-left:3px solid transparent}
+.nav-item:hover{background:#1e293b;color:#fff}
+.nav-item.active{background:#1e293b;color:#fff;border-left-color:var(--pri)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:52px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:8px}
+.topbar .who{display:flex;gap:8px;align-items:center;font-size:13px;flex-wrap:wrap}
+.content{padding:18px;overflow:auto;flex:1}
+h2{margin:0 0 14px;font-size:20px}
+h3{margin:18px 0 8px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+@media(max-width:720px){.sidebar{position:fixed;left:-250px;top:0;bottom:0;z-index:900;transition:left .25s}.sidebar.open{left:0}.app{margin-left:0}.hamburger{display:inline-block!important}}
+.hamburger{display:none;background:none;border:none;font-size:20px;cursor:pointer;padding:4px 8px}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:14px}
+.stat .v{font-size:26px;font-weight:700}
+.stat .l{color:var(--mut);font-size:12.5px;margin-top:2px}
+.stat.dan .v{color:var(--dan)}.stat.warn .v{color:var(--warn)}.stat.ok .v{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.02em;position:sticky;top:0}
+tr:hover td{background:#f8fafc}
+.btn{background:var(--pri);color:#fff;border:none;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;font-family:inherit}
+.btn:hover{filter:brightness(.93)}
+.btn.sec{background:#e2e8f0;color:#0f172a}
+.btn.dan{background:var(--dan)}
+.btn.ok{background:var(--ok)}
+.btn.sm{padding:4px 8px;font-size:12px}
+input,select,textarea{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;font-size:13px;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--pri)}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.field{margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}
+.t-ok{background:#dcfce7;color:#166534}.t-dan{background:#fee2e2;color:#991b1b}
+.t-warn{background:#fef3c7;color:#92400e}.t-mut{background:#e2e8f0;color:#475569}
+.t-info{background:#dbeafe;color:#1e40af}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;z-index:1000;padding:40px 16px;overflow:auto}
+.modal{background:#fff;border-radius:10px;width:100%;max-width:860px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bd)}
+.modal-head h3{margin:0;font-size:16px}
+.modal-body{padding:16px 18px;max-height:75vh;overflow:auto}
+.x{background:none;border:none;font-size:22px;cursor:pointer;color:var(--mut);line-height:1}
+#toast{position:fixed;right:16px;bottom:16px;z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:tin .2s;pointer-events:auto}
+.toast.ok{background:var(--ok)}.toast.dan{background:var(--dan)}.toast.warn{background:var(--warn)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#1e3a8a)}
+.login{background:#fff;padding:28px;border-radius:12px;width:340px;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.login h1{font-size:19px;margin:0 0 4px}
+.login .hint{font-size:12px;color:var(--mut);margin-bottom:14px}
+.bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.bar > div{height:100%;background:var(--pri)}
+.chip{display:inline-block;background:#f1f5f9;border:1px solid var(--bd);border-radius:12px;padding:2px 8px;font-size:12px;margin:2px 2px 0 0}
+.muted{color:var(--mut);font-size:12px}
+.right{text-align:right}
+.nowrap{white-space:nowrap}
+.pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px}
+.hidden{display:none}
+.install-help{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:12px;margin-top:10px}
+#fatal{display:none;position:fixed;inset:0;background:#fee;color:#900;padding:24px;font-family:monospace;overflow:auto;z-index:9999;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<div id="fatal"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+/* ============ UTILS ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=> (crypto.randomUUID?crypto.randomUUID():'id-'+Math.random().toString(36).slice(2)+Date.now());
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+pad2(x.getMonth()+1)+'-'+pad2(x.getDate());};
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d);};
+const fmtDate=s=>{if(!s)return '';const d=new Date(s);if(isNaN(d))return s;return pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+d.getFullYear();};
+const fmtDateDMY=s=>{if(!s)return '';const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[3]+'.'+m[2]+'.'+m[1];const d=new Date(s);if(isNaN(d))return s;return pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+d.getFullYear();};
+const money=n=>(Number(n)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const daysBetween=(a,b)=>Math.floor((new Date(b)-new Date(a))/86400000);
+
+function parseDateAny(s){
+  if(!s)return null;
+  s=String(s).trim().replace(/\.+$/,'').replace(/\s+/g,' ');
+  if(!s)return null;
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+  m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+  if(m)return `${m[3]}-${pad2(m[2])}-${pad2(m[1])}`;
+  return null;
+}
+
+async function sha256(str){
+  if(crypto.subtle){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){}}
+  let h1=0x811c9dc5,h2=0x811c9dc5;
+  for(let i=0;i<str.length;i++){h1=(h1^str.charCodeAt(i))*16777619>>>0;h2=(h2+str.charCodeAt(i)*31)>>>0;}
+  return ('00000000'+h1.toString(16)).slice(-8)+('00000000'+h2.toString(16)).slice(-8);
+}
+
+function generateLogin(fullName){
+  const trans={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+  let base=fullName.toLowerCase().split(/\s+/).filter(Boolean).map(p=>p.split('').map(ch=>trans[ch]||(ch.match(/[a-z0-9]/)?ch:'')).join('')).filter(Boolean).join('_').slice(0,20);
+  if(!base)base='user';
+  let login=base,i=1;
+  while(state.users.some(u=>u.login===login))login=base+(++i);
+  return login;
+}
+
+/* ============ DB ============ */
+let idb_=null;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('slib-db',1);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('state'))d.createObjectStore('state');};r.onsuccess=e=>{idb_=e.target.result;res();};r.onerror=e=>rej(e.target.error);});}
+const idbGet=k=>new Promise((res,rej)=>{const tx=idb_.transaction('state','readonly');const rq=tx.objectStore('state').get(k);rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);});
+const idbPut=(k,v)=>new Promise((res,rej)=>{const tx=idb_.transaction('state','readwrite');const rq=tx.objectStore('state').put(v,k);rq.onsuccess=()=>res();rq.onerror=()=>rej(rq.error);});
+
+/* ============ STATE ============ */
+let state=null, currentUser=null, saveTimer=null;
+const ui={
+  fund:{q:'',subject:'',level:'',grade:'',umk:'',status:'',publisher:'',year:'',author:'',sort:[{field:'title',dir:'asc'}],selected:new Set()},
+  overdue:{classId:'',bookId:'',minDays:''},
+  analytics:{from:'',to:'',classId:'',subject:'',umk:''},
+  popularity:{from:'',to:'',subject:'',classId:''}
+};
+
+function defaultState(){
+  return {
+    version:1,
+    settings:{academicYear:'2022-2023',studentLoanDays:14,teacherLoanDays:30,schoolYearEnd:'2024-05-31',maxRenewals:2,librarianEmail:'',smtp:{host:'',port:587,user:'',from:'',enabled:false},notifyDaysBefore:[3],notifyOverdue:true,notifyIntervalDays:7},
+    dictionaries:{subjects:[],publishers:[],umk:[],educationLevels:['начальное','основное','среднее'],gradeRanges:['1','2','1-4','5-6','7-9','10-11'],writeoffReasons:['ветхий','утрата','повреждение','морально устарел']},
+    classes:[],users:[],books:[],copies:[],loans:[],transfers:[],notifications:[],audit:[],importJobs:[]
+  };
+}
+function saveState(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{idbPut('main',state).catch(e=>console.error(e));},200);}
+function audit(action,object,oldVal,newVal){
+  state.audit.unshift({id:uid(),at:new Date().toISOString(),user:currentUser?currentUser.fullName:'система',action,object,oldVal,newVal});
+  if(state.audit.length>5000)state.audit.length=5000;
+  saveState();
+}
+
+/* ============ MODAL / TOAST ============ */
+function modal(title,html,onMount){
+  const root=$('#modal-root');
+  root.innerHTML=`<div class="modal-bg"><div class="modal"><div class="modal-head"><h3>${esc(title)}</h3><button class="x" data-close>&times;</button></div><div class="modal-body">${html}</div></div></div>`;
+  const bg=root.querySelector('.modal-bg');
+  bg.addEventListener('click',e=>{if(e.target===bg)closeModal();});
+  root.querySelector('[data-close]').addEventListener('click',closeModal);
+  if(onMount)onMount(root.querySelector('.modal'));
+}
+function closeModal(){$('#modal-root').innerHTML='';}
+function toast(msg,type='info'){
+  const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;
+  $('#toast').appendChild(t);setTimeout(()=>t.remove(),3200);
+}
+
+/* ============ PWA ============ */
+let deferredPrompt=null;
+function makeIcon(size){
+  const c=document.createElement('canvas');c.width=size;c.height=size;const ctx=c.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,size,size);g.addColorStop(0,'#1e3a8a');g.addColorStop(1,'#0f172a');
+  ctx.fillStyle=g;ctx.fillRect(0,0,size,size);
+  const m=size*0.15,w=size-2*m,h=size-2*m;
+  ctx.fillStyle='#3b82f6';ctx.fillRect(m,m+h*0.1,w,h*0.85);
+  ctx.fillStyle='#fff';ctx.fillRect(m+w*0.08,m+h*0.15,w*0.84,h*0.75);
+  ctx.fillStyle='#94a3b8';
+  for(let i=0;i<4;i++)ctx.fillRect(m+w*0.15,m+h*0.28+i*h*0.14,w*0.7,h*0.04);
+  ctx.fillStyle='#1e40af';ctx.fillRect(m,m+h*0.1,w*0.08,h*0.85);
+  return c.toDataURL('image/png');
+}
+function setupPWA(){
+  try{
+    const i180=makeIcon(180),i192=makeIcon(192),i512=makeIcon(512);
+    let l=document.createElement('link');l.rel='apple-touch-icon';l.href=i180;document.head.appendChild(l);
+    l=document.createElement('link');l.rel='apple-touch-icon-precomposed';l.href=i180;document.head.appendChild(l);
+    l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=i192;document.head.appendChild(l);
+    const base=location.href.split('#')[0],dir=base.replace(/[^/]*$/,'');
+    const manifest={name:'Школьная библиотека',short_name:'Библиотека',description:'Автоматизация школьной библиотеки',start_url:base,scope:dir,display:'standalone',display_override:['standalone','minimal-ui','browser'],orientation:'any',background_color:'#0f172a',theme_color:'#0f172a',lang:'ru',prefer_related_applications:false,icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));
+    l=document.createElement('link');l.rel='manifest';l.href=url;document.head.appendChild(l);
+  }catch(e){console.warn('PWA setup:',e);}
+}
+function setupInstallHandler(){
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('install-btn');if(b)b.classList.remove('hidden');});
+  window.addEventListener('appinstalled',()=>{toast('Приложение установлено','ok');const b=document.getElementById('install-btn');if(b)b.classList.add('hidden');});
+}
+function doInstall(){
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}
+  else showInstallHelp();
+}
+function showInstallHelp(){
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  let html='';
+  if(isIOS)html=`<p>Чтобы добавить на домашний экран iPhone/iPad:</p><ol><li>Откройте в <b>Safari</b>.</li><li>Нажмите <b>«Поделиться»</b> (квадрат со стрелкой).</li><li>Выберите <b>«На экран "Домой"</b>».</li><li>Нажмите <b>«Добавить»</b>.</li></ol>`;
+  else if(isAndroid)html=`<p>Чтобы установить на Android:</p><ol><li>Откройте в <b>Chrome</b>.</li><li>Меню <b>⋮</b> → <b>«Установить приложение»</b>.</li><li>Подтвердите.</li></ol>`;
+  else html=`<p>Чтобы установить на ПК:</p><ol><li>Откройте в <b>Chrome</b> или <b>Edge</b>.</li><li>Иконка установки в адресной строке (⊕).</li><li>Или меню <b>⋮</b> → <b>«Установить приложение»</b>.</li></ol>`;
+  modal('Установить приложение',html+`<div class="install-help"><b>Совет:</b> работает полностью в браузере, данные хранятся локально.</div>`);
+}
+
+/* ============ AUTH ============ */
+const NAV=[
+  {route:'dashboard',label:'Дашборд',icon:'📊',roles:['admin','librarian','observer']},
+  {route:'fund',label:'Фонд / Книги',icon:'📚',roles:['admin','librarian']},
+  {route:'acquisition',label:'Поступление',icon:'➕',roles:['admin','librarian']},
+  {route:'issue',label:'Выдача / Возврат',icon:'🔄',roles:['admin','librarian']},
+  {route:'readers',label:'Читатели',icon:'👥',roles:['admin','librarian']},
+  {route:'overdue',label:'Просрочки',icon:'⏰',roles:['admin','librarian','observer']},
+  {route:'analytics_classes',label:'Аналитика: классы',icon:'🏫',roles:['admin','librarian','observer']},
+  {route:'analytics_authors',label:'Аналитика: авторы',icon:'✍️',roles:['admin','librarian','observer']},
+  {route:'analytics_popularity',label:'Аналитика: популярность',icon:'🔥',roles:['admin','librarian','observer']},
+  {route:'importexport',label:'Импорт / Экспорт',icon:'💾',roles:['admin','librarian']},
+  {route:'admin',label:'Администрирование',icon:'⚙️',roles:['admin']},
+  {route:'myloans',label:'Мои выдачи',icon:'📖',roles:['student','teacher']}
+];
+const canEdit=()=>currentUser&&['admin','librarian'].includes(currentUser.role);
+
+function renderLogin(){
+  $('#root').innerHTML=`<div class="login-wrap"><div class="login">
+    <h1>📚 Школьная библиотека</h1>
+    <div class="hint">Демо‑доступ: логин <b>admin</b> / пароль <b>1234</b></div>
+    <div class="field"><label>Логин</label><input id="lg" value="admin"></div>
+    <div class="field"><label>Пароль</label><input id="pw" type="password" value="1234"></div>
+    <button class="btn" style="width:100%" onclick="doLogin()">Войти</button>
+  </div></div>`;
+  $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+}
+async function doLogin(){
+  const lg=$('#lg').value.trim(),pw=$('#pw').value;
+  const u=state.users.find(x=>x.login===lg&&x.active);
+  if(!u){toast('Пользователь не найден','dan');return;}
+  const h=await sha256(pw);
+  if(u.passwordHash!==h){toast('Неверный пароль','dan');return;}
+  currentUser=u;sessionStorage.setItem('slib_uid',u.id);
+  audit('вход','user',null,u.login);
+  bootApp();
+}
+function logout(){currentUser=null;sessionStorage.removeItem('slib_uid');renderLogin();}
+
+/* ============ ROUTING ============ */
+const routes={};let currentRoute='dashboard';
+function navigate(name,params){location.hash='#/'+name+(params?'?'+new URLSearchParams(params):'');}
+function handleHash(){
+  const h=location.hash.replace(/^#\/?/,'');
+  const [name,qs]=h.split('?');
+  const params=Object.fromEntries(new URLSearchParams(qs||''));
+  currentRoute=name||'dashboard';
+  const nav=NAV.find(n=>n.route===currentRoute);
+  if(!nav||!nav.roles.includes(currentUser.role)){
+    currentRoute=NAV.find(n=>n.roles.includes(currentUser.role)).route;
+    location.hash='#/'+currentRoute;return;
+  }
+  renderNav();
+  const fn=routes[currentRoute]||routes.dashboard;
+  const c=$('#content');c.innerHTML='';
+  fn(params);
+  const sb=document.querySelector('.sidebar');if(sb)sb.classList.remove('open');
+}
+window.addEventListener('hashchange',handleHash);
+function renderNav(){
+  const items=NAV.filter(n=>n.roles.includes(currentUser.role));
+  $('#nav').innerHTML=items.map(n=>`<div class="nav-item ${n.route===currentRoute?'active':''}" data-route="${n.route}">${n.icon} ${n.label}</div>`).join('');
+  $$('#nav .nav-item').forEach(e=>e.addEventListener('click',()=>navigate(e.dataset.route)));
+}
+
+/* ============ BOOT ============ */
+async function bootApp(){
+  $('#root').innerHTML=`
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">📚 Школьная библиотека</div>
+      <div id="nav"></div>
+    </aside>
+    <div class="main">
+      <div class="topbar">
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <div id="crumb" class="muted"></div>
+        </div>
+        <div class="who">
+          <button class="btn sm sec hidden" id="install-btn" onclick="doInstall()" title="Установить приложение">📲 Установить</button>
+          <span class="tag t-info">${currentUser.role}</span>
+          <b>${esc(currentUser.fullName)}</b>
+          <button class="btn sm sec" onclick="logout()">Выйти</button>
+        </div>
+      </div>
+      <div class="content" id="content"></div>
+    </div>
+  </div>`;
+  recomputeOverdue();generateNotifications();
+  if(!location.hash)location.hash='#/dashboard';
+  handleHash();
+}
+
+/* ============ BUSINESS LOGIC ============ */
+function recomputeOverdue(){
+  const t=today();let changed=false;
+  for(const l of state.loans){
+    if(l.status!=='active')continue;
+    const c=state.copies.find(x=>x.id===l.copyId);if(!c)continue;
+    const overdue=l.dueAt<t;
+    if(overdue&&c.status!=='overdue'){c.status='overdue';changed=true;}
+    else if(!overdue&&c.status==='overdue'){c.status='issued';changed=true;}
+  }
+  if(changed)saveState();
+}
+function generateNotifications(){
+  const t=today(),t3=addDays(t,3);let changed=false;
+  for(const l of state.loans){
+    if(l.status!=='active')continue;
+    let type=null;
+    if(l.dueAt===t)type='due_today';
+    else if(l.dueAt===t3)type='due_in_3';
+    else if(l.dueAt<t)type='overdue';
+    if(!type)continue;
+    const exists=state.notifications.some(n=>n.loanId===l.id&&n.type===type&&n.date===t);
+    if(exists)continue;
+    state.notifications.unshift({id:uid(),loanId:l.id,type,channel:'app',recipient:state.settings.librarianEmail||'библиотекарь',date:t,status:'logged',error:''});
+    changed=true;
+  }
+  if(changed)saveState();
+}
+function bookStats(){
+  const m=new Map();
+  for(const b of state.books)m.set(b.id,{total:0,available:0,issued:0,overdue:0,transferred:0,writtenoff:0,unused:0});
+  for(const c of state.copies){
+    const s=m.get(c.bookId);if(!s)continue;
+    s.total++;
+    if(c.status==='available')s.available++;
+    else if(c.status==='issued'||c.status==='overdue'){s.issued++;if(c.status==='overdue')s.overdue++;}
+    else if(c.status==='transferred')s.transferred++;
+    else if(c.status==='writtenoff')s.writtenoff++;
+    if(c.unused)s.unused++;
+  }
+  return m;
+}
+const getBook=id=>state.books.find(b=>b.id===id);
+const getCopy=id=>state.copies.find(c=>c.id===id);
+const getUser=id=>state.users.find(u=>u.id===id);
+const getClass=id=>state.classes.find(c=>c.id===id);
+function nextInventory(){
+  const nums=state.copies.map(c=>{const m=String(c.inv).match(/(\d+)$/);return m?parseInt(m[1]):0;});
+  const max=nums.length?Math.max(...nums):1000;
+  return 'INV-'+(max+1);
+}
+function createBookWithCopies(data){
+  const b=Object.assign({id:uid(),createdAt:today()},data);
+  state.books.push(b);
+  const qty=Number(data.qty)||0;
+  const invs=[];
+  if(data.invList&&data.invList.trim()){
+    data.invList.split(/[\s,;]+/).forEach(s=>{
+      const m=s.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+      if(m){for(let i=+m[1];i<=+m[2];i++)invs.push('INV-'+i);}
+      else if(s.trim())invs.push(s.trim());
+    });
+  }
+  while(invs.length<qty)invs.push(nextInventory());
+  const created=[];
+  for(let i=0;i<qty;i++){
+    const c={id:uid(),bookId:b.id,inv:invs[i]||nextInventory(),status:'available',acquiredAt:data.acquiredAt||today(),price:Number(data.price)||0,unused:false,transferId:null};
+    state.copies.push(c);created.push(c);
+  }
+  audit('создание книги',b.title||b.subject,null,b.id);
+  saveState();
+  return {book:b,copies:created};
+}
+
+/* ============ PAGES ============ */
+routes.dashboard=function(){
+  recomputeOverdue();
+  const t=today();
+  const overdue=state.loans.filter(l=>l.status==='active'&&l.dueAt<t);
+  const issuedToday=state.loans.filter(l=>l.issuedAt===t);
+  const returnsToday=state.loans.filter(l=>l.returnedAt===t);
+  const soon=state.loans.filter(l=>l.status==='active'&&l.dueAt>=t&&l.dueAt<=addDays(t,3));
+  const active=state.loans.filter(l=>l.status==='active');
+  const row=l=>{
+    const c=getCopy(l.copyId),b=c&&getBook(c.bookId),u=getUser(l.borrowerId);
+    const d=daysBetween(t,l.dueAt);
+    return `<tr><td>${esc(u?u.fullName:'—')}</td><td>${esc(b?b.title:'—')}</td>
+      <td class="nowrap">${fmtDate(l.dueAt)}</td>
+      <td>${d<0?`<span class="tag t-dan">просрочка ${-d} дн.</span>`:`через ${d} дн.`}</td></tr>`;
+  };
+  $('#content').innerHTML=`
+    <h2>Дашборд</h2>
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="stat dan"><div class="v">${overdue.length}</div><div class="l">Просрочки</div></div>
+      <div class="stat"><div class="v">${issuedToday.length}</div><div class="l">Выдач сегодня</div></div>
+      <div class="stat ok"><div class="v">${returnsToday.length}</div><div class="l">Возвратов сегодня</div></div>
+      <div class="stat warn"><div class="v">${soon.length}</div><div class="l">Срок ≤ 3 дней</div></div>
+    </div>
+    <div class="card">
+      <h3>Активные выдачи (${active.length})</h3>
+      <div style="max-height:420px;overflow:auto">
+      <table><thead><tr><th>Читатель</th><th>Книга</th><th>Срок</th><th>Статус</th></tr></thead>
+      <tbody>${active.slice(0,200).map(row).join('')||'<tr><td colspan="4" class="muted">Нет активных выдач</td></tr>'}</tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Быстрые действия</h3>
+      <div class="row">
+        <button class="btn" onclick="navigate('acquisition')">➕ Поступление</button>
+        <button class="btn" onclick="navigate('issue')">🔄 Выдача</button>
+        <button class="btn" onclick="navigate('overdue')">⏰ Просрочки</button>
+        <button class="btn sec" onclick="navigate('importexport')">💾 Импорт / Экспорт</button>
+        <button class="btn sec" onclick="showInstallHelp()">📲 Установить на устройство</button>
+      </div>
+    </div>`;
+  $('#crumb').textContent='Дашборд';
+};
+
+/* ---------- FUND ---------- */
+const SORT_FIELDS=[['subject','Предмет'],['authors','Авторы'],['title','Название'],['publisher','Издательство'],['year','Год'],['grade','Класс'],['umk','УМК'],['price','Цена'],['total','Кол-во'],['available','Доступно'],['sum','Сумма'],['acquiredAt','Дата поступления']];
+
+routes.fund=function(){
+  const f=ui.fund;const stats=bookStats();
+  const getters={subject:b=>b.subject,authors:b=>(b.authors||[]).join(', '),title:b=>b.title,publisher:b=>b.publisher,year:b=>b.year||0,grade:b=>b.gradeFrom||0,umk:b=>b.umk||'',price:b=>b.price||0,total:b=>stats.get(b.id).total,available:b=>stats.get(b.id).available,sum:b=>stats.get(b.id).total*(b.price||0),acquiredAt:b=>b.createdAt||''};
+  let books=state.books.slice();
+  if(f.q){const q=f.q.toLowerCase();books=books.filter(b=>[b.subject,b.title,b.publisher,b.umk,...(b.authors||[]),String(b.year),b.raw||''].join(' ').toLowerCase().includes(q));}
+  if(f.subject)books=books.filter(b=>b.subject===f.subject);
+  if(f.level)books=books.filter(b=>b.educationLevel===f.level);
+  if(f.umk)books=books.filter(b=>b.umk===f.umk);
+  if(f.publisher)books=books.filter(b=>b.publisher===f.publisher);
+  if(f.year)books=books.filter(b=>String(b.year)===f.year);
+  if(f.author){const a=f.author.toLowerCase();books=books.filter(b=>(b.authors||[]).some(x=>x.toLowerCase().includes(a)));}
+  if(f.grade){const [gf,gt]=f.grade.split('-').map(Number);books=books.filter(b=>b.gradeFrom<=(gt||gf)&&b.gradeTo>=gf);}
+  if(f.status)books=books.filter(b=>{const s=stats.get(b.id);if(f.status==='available')return s.available>0;if(f.status==='issued')return s.issued>0;if(f.status==='overdue')return s.overdue>0;if(f.status==='unused')return s.unused>0;return true;});
+  books=[...books].sort((a,b)=>{
+    for(const s of f.sort){const g=getters[s.field];if(!g)continue;const va=g(a),vb=g(b);const cmp=(typeof va==='number'&&typeof vb==='number')?va-vb:String(va??'').localeCompare(String(vb??''),'ru');if(cmp!==0)return s.dir==='desc'?-cmp:cmp;}
+    return 0;
+  });
+  const uniq=arr=>[...new Set(arr.filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'ru'));
+  const subjects=uniq(state.books.map(b=>b.subject));
+  const publishers=uniq(state.books.map(b=>b.publisher));
+  const umks=uniq(state.books.map(b=>b.umk));
+  const years=uniq(state.books.map(b=>b.year));
+  const sortOpts=s=>SORT_FIELDS.map(([v,l])=>`<option value="${v}" ${v===s?'selected':''}>${l}</option>`).join('');
+  $('#content').innerHTML=`
+    <h2>Фонд / Книги</h2>
+    <div class="toolbar">
+      <div><label>Поиск</label><input id="fq" value="${esc(f.q)}" placeholder="название, автор, инв. номер..." style="width:240px"></div>
+      <div><label>Предмет</label><select id="fsub"><option value="">все</option>${subjects.map(s=>`<option ${s===f.subject?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label>Уровень</label><select id="flvl"><option value="">все</option>${state.dictionaries.educationLevels.map(s=>`<option ${s===f.level?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label>Класс</label><select id="fgr"><option value="">все</option>${state.dictionaries.gradeRanges.map(s=>`<option ${s===f.grade?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label>УМК</label><select id="fumk"><option value="">все</option>${umks.map(s=>`<option ${s===f.umk?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label>Издательство</label><select id="fpub"><option value="">все</option>${publishers.map(s=>`<option ${s===f.publisher?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label>Год</label><select id="fyr"><option value="">все</option>${years.map(s=>`<option ${s===f.year?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+      <div><label>Статус</label><select id="fst"><option value="">все</option><option value="available" ${f.status==='available'?'selected':''}>есть в наличии</option><option value="issued" ${f.status==='issued'?'selected':''}>выдан</option><option value="overdue" ${f.status==='overdue'?'selected':''}>просрочен</option><option value="unused" ${f.status==='unused'?'selected':''}>неиспользуемый</option></select></div>
+      <div><label>Автор</label><input id="fau" value="${esc(f.author)}" placeholder="фамилия" style="width:130px"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;align-items:flex-end">
+        <div><label>Сортировка (до 3 полей)</label>
+          <div class="row">
+            ${f.sort.map((s,i)=>`<span class="row" style="gap:4px"><select data-sort-field="${i}">${sortOpts(s.field)}</select><select data-sort-dir="${i}"><option value="asc" ${s.dir==='asc'?'selected':''}>↑</option><option value="desc" ${s.dir==='desc'?'selected':''}>↓</option></select></span>`).join('')}
+            <button class="btn sm sec" onclick="addSort()">+ поле</button>
+            <button class="btn sm sec" onclick="saveSortPreset()">Сохранить набор</button>
+            <button class="btn sm sec" onclick="loadSortPreset()">Загрузить</button>
+          </div>
+        </div>
+        <div style="margin-left:auto" class="row">
+          ${canEdit()?`<button class="btn sm" onclick="navigate('acquisition')">➕ Новая книга</button>`:''}
+          ${canEdit()?`<button class="btn sm sec" onclick="bulkAction('export')">Экспорт выбранных</button>`:''}
+        </div>
+      </div>
+      <div style="max-height:60vh;overflow:auto">
+      <table>
+        <thead><tr><th style="width:28px"><input type="checkbox" id="selAll"></th><th>Предмет</th><th>Авторы</th><th>Название</th><th>Кл.</th><th>Изд-во</th><th>Год</th><th>УМК</th><th class="right">Цена</th><th class="right">Кол-во</th><th class="right">Доступно</th><th class="right">Сумма</th><th>Статус</th></tr></thead>
+        <tbody>${books.map(b=>{
+          const s=stats.get(b.id);
+          const grade=b.gradeFrom===b.gradeTo?b.gradeFrom:`${b.gradeFrom}-${b.gradeTo}`;
+          let st='<span class="tag t-ok">в наличии</span>';
+          if(s.overdue>0)st=`<span class="tag t-dan">просрочен (${s.overdue})</span>`;
+          else if(s.issued>0)st=`<span class="tag t-warn">выдан (${s.issued})</span>`;
+          if(s.total===0)st='<span class="tag t-mut">нет экземпляров</span>';
+          return `<tr data-book="${b.id}">
+            <td><input type="checkbox" class="rowsel" data-id="${b.id}" ${f.selected.has(b.id)?'checked':''}></td>
+            <td>${esc(b.subject||'')}</td>
+            <td>${esc((b.authors||[]).join(', '))}</td>
+            <td><a href="#" onclick="openBookCard('${b.id}');return false">${esc(b.title||'')}</a></td>
+            <td>${grade??''}</td>
+            <td>${esc(b.publisher||'')}</td>
+            <td>${b.year||''}</td>
+            <td>${esc(b.umk||'')}</td>
+            <td class="right">${money(b.price)}</td>
+            <td class="right">${s.total}</td>
+            <td class="right">${s.available}</td>
+            <td class="right">${money(s.total*(b.price||0))}</td>
+            <td>${st}</td></tr>`;
+        }).join('')||'<tr><td colspan="13" class="muted">Ничего не найдено</td></tr>'}</tbody>
+      </table>
+      </div>
+      <div class="pager">Всего книг: ${books.length}</div>
+    </div>
+    ${canEdit()?`<div class="card">
+      <h3>Массовые операции</h3>
+      <div class="row">
+        <button class="btn sm sec" onclick="bulkAction('subject')">Изменить предмет</button>
+        <button class="btn sm sec" onclick="bulkAction('umk')">Изменить УМК</button>
+        <button class="btn sm sec" onclick="bulkAction('grade')">Изменить класс</button>
+        <button class="btn sm dan" onclick="bulkAction('writeoff')">Списать</button>
+        <button class="btn sm sec" onclick="bulkAction('transfer')">Передать в др. ОУ</button>
+      </div>
+    </div>`:''}`;
+  $('#fq').addEventListener('input',e=>{f.q=e.target.value;routes.fund();});
+  $('#fsub').addEventListener('change',e=>{f.subject=e.target.value;routes.fund();});
+  $('#flvl').addEventListener('change',e=>{f.level=e.target.value;routes.fund();});
+  $('#fgr').addEventListener('change',e=>{f.grade=e.target.value;routes.fund();});
+  $('#fumk').addEventListener('change',e=>{f.umk=e.target.value;routes.fund();});
+  $('#fpub').addEventListener('change',e=>{f.publisher=e.target.value;routes.fund();});
+  $('#fyr').addEventListener('change',e=>{f.year=e.target.value;routes.fund();});
+  $('#fst').addEventListener('change',e=>{f.status=e.target.value;routes.fund();});
+  $('#fau').addEventListener('input',e=>{f.author=e.target.value;routes.fund();});
+  $$('[data-sort-field]').forEach(s=>s.addEventListener('change',e=>{f.sort[+s.dataset.sortField].field=e.target.value;routes.fund();}));
+  $$('[data-sort-dir]').forEach(s=>s.addEventListener('change',e=>{f.sort[+s.dataset.sortDir].dir=e.target.value;routes.fund();}));
+  $$('.rowsel').forEach(c=>c.addEventListener('change',e=>{if(e.target.checked)f.selected.add(e.target.dataset.id);else f.selected.delete(e.target.dataset.id);}));
+  const sa=$('#selAll');if(sa)sa.addEventListener('change',e=>{if(e.target.checked)books.forEach(b=>f.selected.add(b.id));else f.selected.clear();routes.fund();});
+  $('#crumb').textContent='Фонд / Книги';
+};
+function addSort(){if(ui.fund.sort.length<3){ui.fund.sort.push({field:'title',dir:'asc'});routes.fund();}}
+function saveSortPreset(){localStorage.setItem('slib_sort_preset',JSON.stringify(ui.fund.sort));toast('Набор сортировки сохранён','ok');}
+function loadSortPreset(){const s=localStorage.getItem('slib_sort_preset');if(!s){toast('Нет сохранённого набора','warn');return;}ui.fund.sort=JSON.parse(s);routes.fund();}
+function statusTag(s){
+  const m={available:['t-ok','в наличии'],issued:['t-warn','выдан'],overdue:['t-dan','просрочен'],writtenoff:['t-mut','списан'],transferred:['t-info','передан'],lost:['t-dan','утрачен'],damaged:['t-warn','повреждён']};
+  const [c,l]=m[s]||['t-mut',s];return `<span class="tag ${c}">${l}</span>`;
+}
+function openBookCard(id){
+  const b=getBook(id);if(!b)return;
+  const copies=state.copies.filter(c=>c.bookId===id);
+  const loans=state.loans.filter(l=>copies.some(c=>c.id===l.copyId));
+  const stats=bookStats().get(id);
+  const activeLoans=loans.filter(l=>l.status==='active');
+  modal('Карточка книги',`
+    <h3>${esc(b.title||'')}</h3>
+    <div class="muted">${esc((b.authors||[]).join(', '))} • ${esc(b.subject||'')} • ${b.gradeFrom===b.gradeTo?b.gradeFrom:`${b.gradeFrom}-${b.gradeTo}`} класс • ${esc(b.publisher||'')} • ${b.year||''}</div>
+    ${b.raw?`<div class="muted" style="margin-top:4px">Библиография: ${esc(b.raw)}</div>`:''}
+    <div class="grid g4" style="margin:12px 0">
+      <div class="stat"><div class="v">${stats.total}</div><div class="l">Экземпляров</div></div>
+      <div class="stat ok"><div class="v">${stats.available}</div><div class="l">Доступно</div></div>
+      <div class="stat warn"><div class="v">${stats.issued}</div><div class="l">Выдано</div></div>
+      <div class="stat dan"><div class="v">${stats.overdue}</div><div class="l">Просрочено</div></div>
+    </div>
+    <h3>Экземпляры</h3>
+    <table><thead><tr><th>Инв. номер</th><th>Статус</th><th>Неисп.</th><th>Дата поступления</th><th>Действия</th></tr></thead>
+    <tbody>${copies.map(c=>`<tr><td>${esc(c.inv)}</td><td>${statusTag(c.status)}</td><td>${c.unused?'да':'—'}</td><td>${fmtDate(c.acquiredAt)}</td><td>${canEdit()?`<button class="btn sm sec" onclick="toggleUnused('${c.id}')">${c.unused?'снять неисп.':'неисп.'}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">нет</td></tr>'}</tbody></table>
+    <h3>История выдач (${loans.length})</h3>
+    <table><thead><tr><th>Читатель</th><th>Выдано</th><th>Срок</th><th>Возвращено</th><th>Статус</th></tr></thead>
+    <tbody>${loans.slice(0,100).map(l=>{const u=getUser(l.borrowerId);return `<tr><td>${esc(u?u.fullName:'—')}</td><td>${fmtDate(l.issuedAt)}</td><td>${fmtDate(l.dueAt)}</td><td>${l.returnedAt?fmtDate(l.returnedAt):'—'}</td><td>${l.status==='active'?(l.dueAt<today()?'<span class="tag t-dan">просрочена</span>':'<span class="tag t-warn">выдана</span>'):'<span class="tag t-ok">возвращена</span>'}</td></tr>`;}).join('')||'<tr><td colspan="5" class="muted">нет</td></tr>'}</tbody></table>
+    <div class="row" style="margin-top:12px">
+      ${canEdit()&&activeLoans.length===0?`<button class="btn dan" onclick="deleteBook('${id}')">Удалить книгу</button>`:''}
+      ${canEdit()&&activeLoans.length>0?`<span class="muted">Удаление запрещено: есть активные выдачи</span>`:''}
+    </div>`);
+}
+function toggleUnused(cid){const c=getCopy(cid);if(!c)return;c.unused=!c.unused;audit('изменение признака неиспользования','copy',!c.unused,c.unused);saveState();openBookCard(c.bookId);}
+function deleteBook(id){const copies=state.copies.filter(c=>c.bookId===id);state.books=state.books.filter(b=>b.id!==id);state.copies=state.copies.filter(c=>c.bookId!==id);audit('удаление книги',id,null,copies.length+' экз.');saveState();closeModal();routes.fund();toast('Книга удалена','ok');}
+
+function bulkAction(kind){
+  const ids=[...ui.fund.selected];
+  if(!ids.length){toast('Выберите книги','warn');return;}
+  const books=state.books.filter(b=>ids.includes(b.id));
+  if(kind==='subject'){const v=prompt('Новый предмет:');if(!v)return;books.forEach(b=>b.subject=v);audit('массовое изменение предмета',ids.join(','),null,v);}
+  else if(kind==='umk'){const v=prompt('Новый УМК:');if(!v)return;books.forEach(b=>b.umk=v);audit('массовое изменение УМК',ids.join(','),null,v);}
+  else if(kind==='grade'){const v=prompt('Новый класс (например 5-6):');if(!v)return;const m=v.match(/(\d+)\s*[-–]\s*(\d+)/);const gf=m?+m[1]:parseInt(v),gt=m?+m[2]:gf;books.forEach(b=>{b.gradeFrom=gf;b.gradeTo=gt;});audit('массовое изменение класса',ids.join(','),null,v);}
+  else if(kind==='writeoff'){const reason=prompt('Причина списания:','ветхий');if(!reason)return;let cnt=0;for(const b of books){state.copies.filter(c=>c.bookId===b.id&&c.status==='available').forEach(c=>{c.status='writtenoff';cnt++;});}audit('массовое списание',ids.join(','),null,reason+' ('+cnt+' экз.)');toast('Списано экземпляров: '+cnt,'ok');}
+  else if(kind==='transfer'){const rec=prompt('Получатель / ОУ:');if(!rec)return;const base=prompt('Основание:','');let cnt=0;for(const b of books){state.copies.filter(c=>c.bookId===b.id&&c.status==='available').forEach(c=>{c.status='transferred';state.transfers.push({id:uid(),copyId:c.id,date:today(),recipient:rec,basis:base||''});cnt++;});}audit('массовая передача',ids.join(','),null,rec+' ('+cnt+' экз.)');toast('Передано экземпляров: '+cnt,'ok');}
+  else if(kind==='export'){
+    const rows=books.map(b=>{const s=bookStats().get(b.id);return {'Предмет':b.subject,'Авторы':(b.authors||[]).join(', '),'Название':b.title,'Класс':b.gradeFrom===b.gradeTo?b.gradeFrom:`${b.gradeFrom}-${b.gradeTo}`,'Издательство':b.publisher,'Год':b.year,'Кол-во':s.total,'Цена':b.price,'Сумма':s.total*b.price,'Неиспользуемые':s.unused,'Передано':s.transferred};});
+    const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Фонд');XLSX.writeFile(wb,'fund_selected.xlsx');return;
+  }
+  saveState();routes.fund();
+}
+
+/* ---------- ACQUISITION ---------- */
+routes.acquisition=function(){
+  $('#content').innerHTML=`
+    <h2>Поступление новых книг</h2>
+    <div class="card">
+      <h3>1. Библиографические данные</h3>
+      <div class="grid g3">
+        <div class="field"><label>Предмет *</label><input id="a_sub"></div>
+        <div class="field"><label>Авторы (через запятую)</label><input id="a_auth" placeholder="Иванов А.Б., Петров В.Г."></div>
+        <div class="field"><label>Название *</label><input id="a_title"></div>
+        <div class="field"><label>Издательство</label><input id="a_pub"></div>
+        <div class="field"><label>Год издания</label><input id="a_year" type="number" value="${new Date().getFullYear()}"></div>
+        <div class="field"><label>Класс / диапазон</label><select id="a_grade">${state.dictionaries.gradeRanges.map(g=>`<option>${g}</option>`).join('')}</select></div>
+        <div class="field"><label>Уровень образования</label><select id="a_level">${state.dictionaries.educationLevels.map(g=>`<option>${g}</option>`).join('')}</select></div>
+        <div class="field"><label>УМК</label><input id="a_umk" list="umkList"><datalist id="umkList">${state.dictionaries.umk.map(u=>`<option value="${esc(u)}">`).join('')}</datalist></div>
+        <div class="field"><label>Цена, руб.</label><input id="a_price" type="number" step="0.01" value="0"></div>
+      </div>
+      <div class="field"><label>Примечание</label><textarea id="a_note" rows="2" style="width:100%"></textarea></div>
+    </div>
+    <div class="card">
+      <h3>2. Количество и инвентарные номера</h3>
+      <div class="grid g3">
+        <div class="field"><label>Количество экземпляров *</label><input id="a_qty" type="number" min="1" value="1"></div>
+        <div class="field"><label>Дата поступления</label><input id="a_date" type="date" value="${today()}"></div>
+        <div class="field"><label>Инвентарные номера (авто, если пусто)</label><input id="a_inv" placeholder="1000-1004 или 1000,1001"></div>
+      </div>
+      <div class="muted">Примеры: <code>1000-1004</code>, <code>INV-1, INV-2</code>.</div>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="submitAcquisition()">✅ Подтвердить поступление</button>
+      <button class="btn sec" onclick="navigate('fund')">Отмена</button>
+    </div>`;
+  $('#crumb').textContent='Поступление';
+};
+function submitAcquisition(){
+  const subject=$('#a_sub').value.trim(),title=$('#a_title').value.trim();
+  if(!subject||!title){toast('Заполните предмет и название','dan');return;}
+  const qty=parseInt($('#a_qty').value)||0;
+  if(qty<1){toast('Количество должно быть ≥ 1','dan');return;}
+  const gradeStr=$('#a_grade').value;const m=gradeStr.match(/(\d+)\s*[-–]\s*(\d+)/);
+  const gf=m?+m[1]:parseInt(gradeStr),gt=m?+m[2]:gf;
+  const level=$('#a_level').value;
+  const authors=$('#a_auth').value.split(/[,;]/).map(s=>s.trim()).filter(Boolean);
+  const data={subject,authors,title,publisher:$('#a_pub').value.trim(),year:parseInt($('#a_year').value)||null,gradeFrom:gf,gradeTo:gt,educationLevel:level,umk:$('#a_umk').value.trim(),price:parseFloat($('#a_price').value)||0,note:$('#a_note').value.trim(),acquiredAt:$('#a_date').value||today(),invList:$('#a_inv').value.trim(),raw:(authors.length?authors.join(', ')+'. ':'')+title,qty};
+  const {book,copies}=createBookWithCopies(data);
+  if(!state.dictionaries.subjects.includes(subject))state.dictionaries.subjects.push(subject);
+  if(data.publisher&&!state.dictionaries.publishers.includes(data.publisher))state.dictionaries.publishers.push(data.publisher);
+  if(data.umk&&!state.dictionaries.umk.includes(data.umk))state.dictionaries.umk.push(data.umk);
+  saveState();
+  toast(`Создано: книга + ${copies.length} экз.`,'ok');
+  navigate('fund');
+}
+
+/* ---------- ISSUE / RETURN ---------- */
+let issueCart=[];           // массив copyId, «корзина» выдачи
+let issueBorrowerId=null;   // id выбранного читателя
+
+routes.issue=function(){
+  recomputeOverdue();
+  const t=today();
+  $('#content').innerHTML=`
+    <h2>Выдача / Возврат</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>📤 Массовая выдача</h3>
+        <div class="field">
+          <label>Читатель (ученик или учитель)</label>
+          <input id="is_search" placeholder="ФИО или класс" oninput="renderIssueResults()">
+          <div id="is_results" class="card" style="margin-top:6px;max-height:160px;overflow:auto"></div>
+        </div>
+        <div class="field">
+          <label>Поиск книги для добавления в корзину</label>
+          <input id="ic_search" placeholder="название, автор или предмет" oninput="renderCopyResults()">
+          <div id="ic_results" class="card" style="margin-top:6px;max-height:220px;overflow:auto"></div>
+        </div>
+        <div class="field">
+          <label>Срок возврата (для всех книг в корзине)</label>
+          <input id="is_due" type="date" value="${addDays(t,state.settings.studentLoanDays)}">
+        </div>
+        <div class="field">
+          <label>Комментарий</label>
+          <input id="is_comment">
+        </div>
+        <div class="card" style="background:#f8fafc;padding:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <b>🛒 К выдачи</b>
+            <span id="cart_count" class="tag t-info">0 экз.</span>
+          </div>
+          <div id="issue_cart"></div>
+        </div>
+        <button class="btn ok" id="issue_btn" onclick="doIssue()" disabled>Выдать</button>
+        <button class="btn sec" onclick="clearCart()">Очистить</button>
+      </div>
+      <div class="card">
+        <h3>📥 Возврат</h3>
+        <input id="ret_search" placeholder="поиск: читатель, книга, инв. номер" oninput="renderReturnResults()" style="width:100%">
+        <div id="ret_results" style="margin-top:8px;max-height:520px;overflow:auto"></div>
+      </div>
+    </div>`;
+  renderIssueResults();
+  renderCopyResults();
+  renderCart();
+  renderReturnResults();
+  $('#crumb').textContent='Выдача / Возврат';
+};
+
+function renderIssueResults(){
+  const q=($('#is_search')?.value||'').toLowerCase();
+  const list=state.users.filter(u=>u.active&&(u.role==='student'||u.role==='teacher')&&
+    (!q||u.fullName.toLowerCase().includes(q)||(getClass(u.classId)?.name||'').includes(q))).slice(0,40);
+  $('#is_results').innerHTML=list.map(u=>{
+    const cls=u.classId?getClass(u.classId):null;
+    const sel=issueBorrowerId===u.id;
+    return `<div style="padding:6px 8px;cursor:pointer;border-bottom:1px solid var(--bd);${sel?'background:#dbeafe':''}" onclick="pickBorrower('${u.id}')">
+      <b>${esc(u.fullName)}</b> <span class="tag ${u.role==='teacher'?'t-warn':'t-mut'}">${u.role}</span>
+      ${cls?`<span class="muted"> • ${esc(cls.name)}${esc(cls.letter||'')}</span>`:''}
+      ${sel?'<span class="tag t-ok" style="margin-left:6px">✓ выбран</span>':''}
+    </div>`;
+  }).join('')||'<div class="muted">не найдено</div>';
+}
+
+function pickBorrower(id){
+  issueBorrowerId=id;
+  const u=getUser(id);
+  if(!u)return;
+  $('#is_search').value=u.fullName;
+  const days=u.role==='teacher'?state.settings.teacherLoanDays:state.settings.studentLoanDays;
+  $('#is_due').value=addDays(today(),days);
+  renderIssueResults();
+  renderCart();
+}
+
+function renderCopyResults(){
+  const q=($('#ic_search')?.value||'').toLowerCase();
+  const books=state.books.map(b=>{
+    const available=state.copies.filter(c=>c.bookId===b.id&&c.status==='available'&&!issueCart.includes(c.id)).length;
+    return {b,available};
+  }).filter(x=>x.available>0).filter(x=>!q||
+    (x.b.title||'').toLowerCase().includes(q)||
+    (x.b.authors||[]).join(' ').toLowerCase().includes(q)||
+    (x.b.subject||'').toLowerCase().includes(q)||
+    (x.b.raw||'').toLowerCase().includes(q)
+  ).slice(0,40);
+  $('#ic_results').innerHTML=books.map(({b,available})=>`
+    <div style="padding:6px 8px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div style="flex:1;min-width:0">
+        <b>${esc(b.title||'')}</b><br>
+        <span class="muted">${esc((b.authors||[]).join(', '))}${b.subject?' • '+esc(b.subject):''}</span>
+      </div>
+      <div style="text-align:right">
+        <div class="muted" style="margin-bottom:4px">доступно: <b>${available}</b></div>
+        <button class="btn sm" onclick="promptAddBook('${b.id}',${available})">+ Добавить</button>
+      </div>
+    </div>
+  `).join('')||'<div class="muted">не найдено</div>';
+}
+
+function promptAddBook(bookId,max){
+  const b=getBook(bookId);
+  if(!b)return;
+  const qty=prompt(`«${b.title}»\nСколько экземпляров выдать? (1-${max})`,'1');
+  if(qty===null)return;
+  const n=parseInt(qty);
+  if(isNaN(n)||n<1||n>max){toast('Некорректное количество (1-'+max+')','dan');return;}
+  addBookToCart(bookId,n);
+}
+
+function addBookToCart(bookId,qty){
+  const available=state.copies.filter(c=>c.bookId===bookId&&c.status==='available'&&!issueCart.includes(c.id));
+  const toAdd=available.slice(0,qty);
+  if(toAdd.length===0){toast('Нет доступных экземпляров','dan');return;}
+  issueCart.push(...toAdd.map(c=>c.id));
+  toast(`Добавлено: ${toAdd.length} экз.`,'ok');
+  renderCart();
+  renderCopyResults();
+}
+
+function removeFromCart(copyId){
+  issueCart=issueCart.filter(id=>id!==copyId);
+  renderCart();
+  renderCopyResults();
+}
+
+function removeBookFromCart(bookId){
+  issueCart=issueCart.filter(id=>{const c=getCopy(id);return c&&c.bookId!==bookId;});
+  renderCart();
+  renderCopyResults();
+}
+
+function clearCart(){
+  if(issueCart.length===0)return;
+  if(!confirm('Очистить корзину?'))return;
+  issueCart=[];
+  renderCart();
+  renderCopyResults();
+}
+
+function renderCart(){
+  const btn=$('#issue_btn');
+  const cnt=$('#cart_count');
+  if(cnt)cnt.textContent=issueCart.length+' экз.';
+  if(btn){
+    btn.textContent=issueCart.length>0?`Выдать (${issueCart.length} экз.)`:'Выдать';
+    btn.disabled=issueCart.length===0||!issueBorrowerId;
+  }
+  if(!issueCart.length){
+    $('#issue_cart').innerHTML='<div class="muted">Добавьте книги из списка выше</div>';
+    return;
+  }
+  const groups=new Map();
+  for(const copyId of issueCart){
+    const c=getCopy(copyId);
+    if(!c)continue;
+    if(!groups.has(c.bookId))groups.set(c.bookId,[]);
+    groups.get(c.bookId).push(c);
+  }
+  let html='';
+  for(const [bookId,copies] of groups){
+    const b=getBook(bookId);
+    html+=`
+      <div style="padding:8px 0;border-bottom:1px solid var(--bd)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div style="flex:1;min-width:0">
+            <b>${esc(b?.title||'')}</b>
+            <span class="tag t-info" style="margin-left:6px">×${copies.length}</span>
+          </div>
+          <button class="btn sm dan" onclick="removeBookFromCart('${bookId}')">Убрать</button>
+        </div>
+        <div style="margin-top:6px">
+          ${copies.map(c=>`<span class="chip">${esc(c.inv)} <a href="#" onclick="removeFromCart('${c.id}');return false" style="color:var(--dan);text-decoration:none;font-weight:bold">×</a></span>`).join(' ')}
+        </div>
+      </div>
+    `;
+  }
+  html+=`<div style="margin-top:8px;font-weight:600;text-align:right">Итого: ${issueCart.length} экз.</div>`;
+  $('#issue_cart').innerHTML=html;
+}
+
+function doIssue(){
+  if(!issueBorrowerId){toast('Выберите читателя','dan');return;}
+  if(!issueCart.length){toast('Добавьте книги для выдачи','dan');return;}
+  const u=getUser(issueBorrowerId);
+  if(!u){toast('Читатель не найден','dan');return;}
+  const due=$('#is_due').value||addDays(today(),u.role==='teacher'?state.settings.teacherLoanDays:state.settings.studentLoanDays);
+  const comment=$('#is_comment').value.trim();
+  const borrowerType=u.role==='teacher'?'teacher':'student';
+  let issued=0,skipped=0;
+  for(const copyId of issueCart){
+    const c=getCopy(copyId);
+    if(!c||c.status!=='available'){skipped++;continue;}
+    state.loans.push({
+      id:uid(),copyId:c.id,borrowerId:u.id,borrowerType,
+      issuedAt:today(),dueAt:due,returnedAt:null,status:'active',
+      issuedBy:currentUser.id,comment,renewals:0
+    });
+    c.status='issued';
+    issued++;
+  }
+  audit('массовая выдача книг',`${issued} экз. → ${u.fullName}`,null,`срок ${fmtDate(due)}`);
+  saveState();
+  toast(`Выдано: ${issued} экз. для ${u.fullName}${skipped?` (пропущено ${skipped})`:''}`,'ok');
+  issueCart=[];
+  issueBorrowerId=null;
+  $('#is_search').value='';
+  $('#ic_search').value='';
+  $('#is_comment').value='';
+  renderIssueResults();
+  renderCopyResults();
+  renderCart();
+  renderReturnResults();
+}
+
+function renderReturnResults(){
+  const q=($('#ret_search')?.value||'').toLowerCase();
+  const t=today();
+  const list=state.loans.filter(l=>l.status==='active').filter(l=>{
+    if(!q)return true;
+    const c=getCopy(l.copyId),b=c&&getBook(c.bookId),u=getUser(l.borrowerId);
+    return [u?.fullName,b?.title,c?.inv].join(' ').toLowerCase().includes(q);
+  }).slice(0,60);
+  const borrowerCounts=new Map();
+  for(const l of list)borrowerCounts.set(l.borrowerId,(borrowerCounts.get(l.borrowerId)||0)+1);
+  const seenBorrowers=new Set();
+  $('#ret_results').innerHTML=list.map(l=>{
+    const c=getCopy(l.copyId),b=c&&getBook(c.bookId),u=getUser(l.borrowerId);
+    const overdue=l.dueAt<t;
+    const cnt=borrowerCounts.get(l.borrowerId)||0;
+    const showAll=cnt>1&&!seenBorrowers.has(l.borrowerId);
+    if(showAll)seenBorrowers.add(l.borrowerId);
+    return `<div style="padding:8px;border-bottom:1px solid var(--bd)">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="flex:1;min-width:0">
+          <b>${esc(b?.title||'—')}</b><br>
+          <span class="muted">${esc(u?.fullName||'—')} • инв. ${esc(c?.inv||'')} • срок ${fmtDate(l.dueAt)}</span>
+          ${overdue?`<span class="tag t-dan">просрочка ${daysBetween(l.dueAt,t)} дн.</span>`:''}
+          ${showAll?`<button class="btn sm sec" style="margin-left:6px" onclick="returnAllToBorrower('${l.borrowerId}')">Вернуть все (${cnt})</button>`:''}
+        </div>
+        <div class="row">
+          <button class="btn sm ok" onclick="doReturn('${l.id}','returned')">Возврат</button>
+          <button class="btn sm sec" onclick="doRenew('${l.id}')">Продлить</button>
+          <button class="btn sm dan" onclick="doReturn('${l.id}','lost')">Утеря</button>
+          <button class="btn sm sec" onclick="doReturn('${l.id}','damaged')">Поврежд.</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('')||'<div class="muted">нет активных выдач</div>';
+}
+
+function returnAllToBorrower(borrowerId){
+  const loans=state.loans.filter(l=>l.status==='active'&&l.borrowerId===borrowerId);
+  if(!loans.length){toast('Нет активных выдач','warn');return;}
+  const u=getUser(borrowerId);
+  if(!confirm(`Вернуть все книги (${loans.length} шт.) для ${u.fullName}?`))return;
+  let returned=0;
+  for(const l of loans){
+    const c=getCopy(l.copyId);
+    l.status='returned';l.returnedAt=today();l.returnedCondition='returned';
+    if(c)c.status='available';
+    returned++;
+  }
+  audit('массовый возврат книг',`${u.fullName}: ${returned} экз.`,null,'возвращено '+today());
+  saveState();
+  toast(`Возвращено: ${returned} экз.`,'ok');
+  renderReturnResults();
+}
+
+function doReturn(loanId,kind){
+  const l=state.loans.find(x=>x.id===loanId);if(!l)return;
+  const c=getCopy(l.copyId);
+  l.status='returned';l.returnedAt=today();l.returnedCondition=kind;
+  if(c){if(kind==='lost')c.status='lost';else if(kind==='damaged')c.status='damaged';else c.status='available';}
+  audit('возврат книги',c?.inv||'',kind,'возвращено '+today());
+  saveState();toast('Возврат зафиксирован','ok');renderReturnResults();
+}
+
+function doRenew(loanId){
+  const l=state.loans.find(x=>x.id===loanId);if(!l)return;
+  if((l.renewals||0)>=state.settings.maxRenewals){toast('Лимит продлений исчерпан','dan');return;}
+  const days=l.borrowerType==='teacher'?state.settings.teacherLoanDays:state.settings.studentLoanDays;
+  l.dueAt=addDays(l.dueAt,days);l.renewals=(l.renewals||0)+1;
+  audit('продление выдачи',loanId,fmtDate(l.dueAt),'продлено до '+fmtDate(l.dueAt));
+  saveState();toast('Срок продлён до '+fmtDate(l.dueAt),'ok');renderReturnResults();
+}
+
+/* ---------- READERS ---------- */
+routes.readers=function(){
+  $('#content').innerHTML=`<h2>Читатели</h2>
+    <div class="toolbar"><input id="rd_q" placeholder="поиск по ФИО" oninput="renderReaders()" style="width:260px">${canEdit()?`<button class="btn sm" onclick="openUserForm()">➕ Добавить</button>`:''}</div>
+    <div class="card"><div id="readers_tbl"></div></div>`;
+  renderReaders();
+  $('#crumb').textContent='Читатели';
+};
+function renderReaders(){
+  const q=($('#rd_q')?.value||'').toLowerCase();
+  const list=state.users.filter(u=>!q||u.fullName.toLowerCase().includes(q));
+  $('#readers_tbl').innerHTML=`<table><thead><tr><th>ФИО</th><th>Роль</th><th>Логин</th><th>Класс</th><th>Email</th><th>Телефон</th><th>Активен</th><th>Выдач</th><th></th></tr></thead><tbody>${list.map(u=>{const loans=state.loans.filter(l=>l.borrowerId===u.id).length;const cls=u.classId?getClass(u.classId):null;return `<tr><td><b>${esc(u.fullName)}</b></td><td><span class="tag t-info">${esc(u.role)}</span></td><td>${esc(u.login)}</td><td>${cls?esc(cls.name)+(cls.letter||''):'—'}</td><td>${esc(u.email||'')}</td><td>${esc(u.phone||'')}</td><td>${u.active?'да':'нет'}</td><td>${loans}</td><td>${canEdit()?`<button class="btn sm sec" onclick="openUserForm('${u.id}')">✏️</button><button class="btn sm sec" onclick="viewUserLoans('${u.id}')">📖</button>`:''}</td></tr>`;}).join('')||'<tr><td colspan="9" class="muted">нет</td></tr>'}</tbody></table>`;
+}
+function openUserForm(id){
+  const u=id?getUser(id):{fullName:'',role:'student',login:'',email:'',phone:'',classId:null,active:true};
+  modal(id?'Редактирование читателя':'Новый читатель',`
+    <div class="grid g2">
+      <div class="field"><label>ФИО *</label><input id="u_fn" value="${esc(u.fullName)}"></div>
+      <div class="field"><label>Роль</label><select id="u_role">${['student','teacher','librarian','observer','admin'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></div>
+      <div class="field"><label>Логин *</label><input id="u_login" value="${esc(u.login)}"></div>
+      <div class="field"><label>Пароль ${id?'(оставьте пустым, чтобы не менять)':''}</label><input id="u_pw" type="password"></div>
+      <div class="field"><label>Email</label><input id="u_email" value="${esc(u.email||'')}"></div>
+      <div class="field"><label>Телефон</label><input id="u_phone" value="${esc(u.phone||'')}"></div>
+      <div class="field"><label>Класс (для ученика)</label><select id="u_cls"><option value="">—</option>${state.classes.map(c=>`<option value="${c.id}" ${c.id===u.classId?'selected':''}>${esc(c.name)}${esc(c.letter||'')}</option>`).join('')}</select></div>
+      <div class="field"><label>Активен</label><select id="u_act"><option value="1" ${u.active?'selected':''}>да</option><option value="0" ${!u.active?'selected':''}>нет</option></select></div>
+    </div>
+    <button class="btn" onclick="saveUser('${id||''}')">Сохранить</button>`);
+}
+async function saveUser(id){
+  const fn=$('#u_fn').value.trim(),login=$('#u_login').value.trim();
+  if(!fn||!login){toast('Заполните ФИО и логин','dan');return;}
+  const data={fullName:fn,role:$('#u_role').value,login,email:$('#u_email').value.trim(),phone:$('#u_phone').value.trim(),classId:$('#u_cls').value||null,active:$('#u_act').value==='1'};
+  const pw=$('#u_pw').value;
+  if(id){const u=getUser(id);Object.assign(u,data);if(pw)u.passwordHash=await sha256(pw);audit('изменение пользователя',login,null,JSON.stringify(data));}
+  else{if(state.users.some(x=>x.login===login)){toast('Логин занят','dan');return;}const u=Object.assign({id:uid()},data,{passwordHash:await sha256(pw||'1234')});state.users.push(u);audit('создание пользователя',login,null,u.id);}
+  saveState();closeModal();routes.readers();toast('Сохранено','ok');
+}
+function viewUserLoans(uid_){
+  const u=getUser(uid_);const loans=state.loans.filter(l=>l.borrowerId===uid_);
+  modal('Выдачи: '+u.fullName,`<table><thead><tr><th>Книга</th><th>Инв.</th><th>Выдано</th><th>Срок</th><th>Возврат</th><th>Статус</th></tr></thead><tbody>${loans.map(l=>{const c=getCopy(l.copyId),b=c&&getBook(c.bookId);return `<tr><td>${esc(b?.title||'')}</td><td>${esc(c?.inv||'')}</td><td>${fmtDate(l.issuedAt)}</td><td>${fmtDate(l.dueAt)}</td><td>${l.returnedAt?fmtDate(l.returnedAt):'—'}</td><td>${l.status==='active'?(l.dueAt<today()?'<span class="tag t-dan">просрочена</span>':'<span class="tag t-warn">выдана</span>'):'<span class="tag t-ok">возвращена</span>'}</td></tr>`;}).join('')||'<tr><td colspan="6" class="muted">нет</td></tr>'}</tbody></table>`);
+}
+
+/* ---------- OVERDUE ---------- */
+routes.overdue=function(){
+  recomputeOverdue();generateNotifications();
+  const t=today();const f=ui.overdue;
+  let loans=state.loans.filter(l=>l.status==='active'&&l.dueAt<t);
+  if(f.classId)loans=loans.filter(l=>{const u=getUser(l.borrowerId);return u&&u.classId===f.classId;});
+  if(f.bookId)loans=loans.filter(l=>{const c=getCopy(l.copyId);return c&&c.bookId===f.bookId;});
+  if(f.minDays)loans=loans.filter(l=>daysBetween(l.dueAt,t)>=+f.minDays);
+  const notifs=state.notifications.slice(0,200);
+  $('#content').innerHTML=`
+    <h2>Просрочки</h2>
+    <div class="toolbar">
+      <div><label>Класс</label><select id="ov_cls"><option value="">все</option>${state.classes.map(c=>`<option value="${c.id}" ${c.id===f.classId?'selected':''}>${esc(c.name)}${esc(c.letter||'')}</option>`).join('')}</select></div>
+      <div><label>Книга</label><select id="ov_bk" style="max-width:300px"><option value="">все</option>${state.books.map(b=>`<option value="${b.id}" ${b.id===f.bookId?'selected':''}>${esc(b.title)}</option>`).join('')}</select></div>
+      <div><label>Дней просрочки ≥</label><input id="ov_d" type="number" value="${esc(f.minDays)}" style="width:80px"></div>
+      <button class="btn sm sec" onclick="exportOverdue()">Экспорт .xlsx</button>
+    </div>
+    <div class="card">
+      <h3>Просроченные выдачи (${loans.length})</h3>
+      <div style="max-height:50vh;overflow:auto">
+      <table><thead><tr><th>Читатель</th><th>Класс</th><th>Книга</th><th>Инв.</th><th>Срок</th><th>Просрочка</th><th>Действия</th></tr></thead>
+      <tbody>${loans.map(l=>{const u=getUser(l.borrowerId),c=getCopy(l.copyId),b=c&&getBook(c.bookId),cls=u&&getClass(u.classId);return `<tr><td>${esc(u?.fullName||'')}</td><td>${cls?esc(cls.name)+(cls.letter||''):'—'}</td><td>${esc(b?.title||'')}</td><td>${esc(c?.inv||'')}</td><td>${fmtDate(l.dueAt)}</td><td><span class="tag t-dan">${daysBetween(l.dueAt,t)} дн.</span></td><td>${canEdit()?`<button class="btn sm ok" onclick="doReturn('${l.id}','returned');navigate('overdue')">Возврат</button><button class="btn sm sec" onclick="mailtoNotify('${l.id}')">✉️</button>`:''}</td></tr>`;}).join('')||'<tr><td colspan="7" class="muted">просрочек нет</td></tr>'}</tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Журнал уведомлений</h3>
+      <div style="max-height:300px;overflow:auto">
+      <table><thead><tr><th>Дата</th><th>Тип</th><th>Получатель</th><th>Канал</th><th>Статус</th><th>Книга / читатель</th></tr></thead>
+      <tbody>${notifs.map(n=>{const l=state.loans.find(x=>x.id===n.loanId);const c=l&&getCopy(l.copyId),b=c&&getBook(c.bookId),u=l&&getUser(l.borrowerId);const types={due_in_3:'за 3 дня',due_today:'в день срока',overdue:'просрочка'};return `<tr><td>${fmtDate(n.date)}</td><td>${types[n.type]||n.type}</td><td>${esc(n.recipient)}</td><td>${esc(n.channel)}</td><td>${esc(n.status)}</td><td>${esc(b?.title||'')} → ${esc(u?.fullName||'')}</td></tr>`;}).join('')||'<tr><td colspan="6" class="muted">нет</td></tr>'}</tbody></table>
+      </div>
+    </div>`;
+  $('#ov_cls').addEventListener('change',e=>{f.classId=e.target.value;routes.overdue();});
+  $('#ov_bk').addEventListener('change',e=>{f.bookId=e.target.value;routes.overdue();});
+  $('#ov_d').addEventListener('input',e=>{f.minDays=e.target.value;routes.overdue();});
+  $('#crumb').textContent='Просрочки';
+};
+function exportOverdue(){
+  const t=today();
+  const rows=state.loans.filter(l=>l.status==='active'&&l.dueAt<t).map(l=>{const u=getUser(l.borrowerId),c=getCopy(l.copyId),b=c&&getBook(c.bookId),cls=u&&getClass(u.classId);return {'Читатель':u?.fullName||'','Класс':cls?cls.name+(cls.letter||''):'','Книга':b?.title||'','Инв':c?.inv||'','Срок':fmtDate(l.dueAt),'Дней_просрочки':daysBetween(l.dueAt,t)};});
+  const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Просрочки');XLSX.writeFile(wb,'overdue.xlsx');
+}
+function mailtoNotify(loanId){
+  const l=state.loans.find(x=>x.id===loanId);if(!l)return;
+  const u=getUser(l.borrowerId),c=getCopy(l.copyId),b=c&&getBook(c.bookId);
+  const subj=encodeURIComponent('Напоминание о возврате книги');
+  const body=encodeURIComponent(`Уважаемый(ая) ${u?.fullName||''}! Просим вернуть книгу «${b?.title||''}» (инв. ${c?.inv||''}), срок возврата истёк ${fmtDate(l.dueAt)}.`);
+  window.location.href=`mailto:${encodeURIComponent(u?.email||'')}?subject=${subj}&body=${body}`;
+}
+
+/* ---------- ANALYTICS: CLASSES ---------- */
+routes.analytics_classes=function(){
+  const a=ui.analytics;const t=today();
+  const from=a.from||'2000-01-01',to=a.to||t;
+  const subjects=[...new Set(state.books.map(b=>b.subject).filter(Boolean))];
+  const loansInPeriod=state.loans.filter(l=>l.issuedAt>=from&&l.issuedAt<=to);
+  const rows=state.classes.map(cls=>{
+    const students=state.users.filter(u=>u.classId===cls.id&&u.role==='student');
+    const studentIds=new Set(students.map(s=>s.id));
+    const clsLoans=loansInPeriod.filter(l=>studentIds.has(l.borrowerId));
+    const overdue=clsLoans.filter(l=>l.dueAt<t&&l.status==='active').length;
+    const activeBySubject={};
+    clsLoans.filter(l=>l.status==='active').forEach(l=>{const c=getCopy(l.copyId),b=c&&getBook(c.bookId);if(!b)return;if(!activeBySubject[b.subject])activeBySubject[b.subject]=new Set();activeBySubject[b.subject].add(l.borrowerId);});
+    const coverage=subjects.map(s=>{const covered=activeBySubject[s]?activeBySubject[s].size:0;const pct=students.length?Math.round(covered/students.length*100):0;return {subject:s,covered,total:students.length,pct};}).filter(x=>x.total>0);
+    return {cls,students:students.length,loans:clsLoans.length,overdue,coverage};
+  });
+  $('#content').innerHTML=`
+    <h2>Аналитика: классы и авторы</h2>
+    <div class="card">
+      <div class="row">
+        <div><label>Период с</label><input id="an_from" type="date" value="${a.from}"></div>
+        <div><label>по</label><input id="an_to" type="date" value="${a.to}"></div>
+        <div><label>Предмет</label><select id="an_sub"><option value="">все</option>${subjects.map(s=>`<option ${s===a.subject?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+        <div><label>УМК</label><select id="an_umk"><option value="">все</option>${state.dictionaries.umk.map(s=>`<option ${s===a.umk?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+        <button class="btn sm sec" onclick="exportAnalyticsClasses()">Экспорт .xlsx</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>По классам</h3>
+      <table><thead><tr><th>Класс</th><th class="right">Учеников</th><th class="right">Выдач ученикам</th><th class="right">Просрочек</th><th>Покрытие по предметам</th></tr></thead>
+      <tbody>${rows.map(r=>{const clsLabel=(r.cls.name||'')+(r.cls.letter||'');return `<tr><td><b>${esc(clsLabel)}</b></td><td class="right">${r.students}</td><td class="right">${r.loans}</td><td class="right">${r.overdue?`<span class="tag t-dan">${r.overdue}</span>`:'0'}</td><td>${r.coverage.slice(0,8).map(c=>`<span class="chip">${esc(c.subject)}: ${c.covered}/${c.total} <div class="bar" style="width:60px;display:inline-block;vertical-align:middle"><div style="width:${c.pct}%"></div></div></span>`).join('')||'<span class="muted">—</span>'}</td></tr>`;}).join('')||'<tr><td colspan="5" class="muted">нет классов</td></tr>'}</tbody></table>
+    </div>`;
+  $('#an_from').addEventListener('change',e=>{a.from=e.target.value;routes.analytics_classes();});
+  $('#an_to').addEventListener('change',e=>{a.to=e.target.value;routes.analytics_classes();});
+  $('#an_sub').addEventListener('change',e=>{a.subject=e.target.value;routes.analytics_classes();});
+  $('#an_umk').addEventListener('change',e=>{a.umk=e.target.value;routes.analytics_classes();});
+  $('#crumb').textContent='Аналитика: классы';
+};
+function exportAnalyticsClasses(){
+  const t=today();
+  const rows=state.classes.map(cls=>{const students=state.users.filter(u=>u.classId===cls.id&&u.role==='student');const ids=new Set(students.map(s=>s.id));const loans=state.loans.filter(l=>ids.has(l.borrowerId));return {'Класс':(cls.name||'')+(cls.letter||''),'Учеников':students.length,'Выдач':loans.length,'Просрочек':loans.filter(l=>l.dueAt<t&&l.status==='active').length};});
+  const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Классы');XLSX.writeFile(wb,'analytics_classes.xlsx');
+}
+
+/* ---------- ANALYTICS: AUTHORS ---------- */
+routes.analytics_authors=function(){
+  const a=ui.analytics;const t=today();
+  const from=a.from||'2000-01-01',to=a.to||t;
+  const loans=state.loans.filter(l=>l.issuedAt>=from&&l.issuedAt<=to);
+  const map=new Map();
+  for(const b of state.books){
+    const auths=b.authors&&b.authors.length?b.authors:['(без автора)'];
+    for(const au of auths){
+      if(!map.has(au))map.set(au,{author:au,books:0,copies:0,studentLoans:0,teacherLoans:0,overdue:0});
+      const m=map.get(au);m.books++;m.copies+=state.copies.filter(c=>c.bookId===b.id).length;
+    }
+  }
+  for(const l of loans){
+    const c=getCopy(l.copyId),b=c&&getBook(c.bookId);if(!b)continue;
+    const auths=b.authors&&b.authors.length?b.authors:['(без автора)'];
+    for(const au of auths){const m=map.get(au);if(!m)continue;if(l.borrowerType==='teacher')m.teacherLoans++;else m.studentLoans++;if(l.status==='active'&&l.dueAt<t)m.overdue++;}
+  }
+  const list=[...map.values()].sort((x,y)=>(y.studentLoans+y.teacherLoans)-(x.studentLoans+x.teacherLoans));
+  $('#content').innerHTML=`
+    <h2>Аналитика: авторы</h2>
+    <div class="card">
+      <div class="row">
+        <div><label>Период с</label><input id="aa_from" type="date" value="${a.from}"></div>
+        <div><label>по</label><input id="aa_to" type="date" value="${a.to}"></div>
+        <button class="btn sm sec" onclick="exportAnalyticsAuthors()">Экспорт .xlsx</button>
+      </div>
+    </div>
+    <div class="card">
+      <table><thead><tr><th>Автор</th><th class="right">Книг</th><th class="right">Экземпляров</th><th class="right">Выдач ученикам</th><th class="right">Выдач учителям</th><th class="right">Просрочек</th><th class="right">Популярность</th></tr></thead>
+      <tbody>${list.map(m=>`<tr><td><b>${esc(m.author)}</b></td><td class="right">${m.books}</td><td class="right">${m.copies}</td><td class="right">${m.studentLoans}</td><td class="right">${m.teacherLoans}</td><td class="right">${m.overdue?`<span class="tag t-dan">${m.overdue}</span>`:'0'}</td><td class="right">${m.studentLoans+m.teacherLoans}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">нет данных</td></tr>'}</tbody></table>
+    </div>`;
+  $('#aa_from').addEventListener('change',e=>{a.from=e.target.value;routes.analytics_authors();});
+  $('#aa_to').addEventListener('change',e=>{a.to=e.target.value;routes.analytics_authors();});
+  $('#crumb').textContent='Аналитика: авторы';
+};
+function exportAnalyticsAuthors(){
+  const t=today();const map=new Map();
+  for(const b of state.books){
+    const auths=b.authors&&b.authors.length?b.authors:['(без автора)'];
+    for(const au of auths){if(!map.has(au))map.set(au,{'Автор':au,'Книг':0,'Экземпляров':0,'Ученикам':0,'Учителям':0,'Просрочек':0});const m=map.get(au);m['Книг']++;m['Экземпляров']+=state.copies.filter(c=>c.bookId===b.id).length;}
+  }
+  for(const l of state.loans){
+    const c=getCopy(l.copyId),b=c&&getBook(c.bookId);if(!b)continue;
+    const auths=b.authors&&b.authors.length?b.authors:['(без автора)'];
+    for(const au of auths){const m=map.get(au);if(!m)continue;if(l.borrowerType==='teacher')m['Учителям']++;else m['Ученикам']++;if(l.status==='active'&&l.dueAt<t)m['Просрочек']++;}
+  }
+  const ws=XLSX.utils.json_to_sheet([...map.values()]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Авторы');XLSX.writeFile(wb,'analytics_authors.xlsx');
+}
+
+/* ---------- ANALYTICS: POPULARITY ---------- */
+routes.analytics_popularity=function(){
+  const p=ui.popularity;const t=today();
+  const from=p.from||'2000-01-01',to=p.to||t;
+  const loans=state.loans.filter(l=>l.issuedAt>=from&&l.issuedAt<=to);
+  const stats=bookStats();
+  const byBook=new Map();
+  for(const l of loans){
+    const c=getCopy(l.copyId);if(!c)continue;
+    const key=c.bookId;
+    if(!byBook.has(key))byBook.set(key,{student:0,teacher:0,overdue:0,readers:new Set()});
+    const m=byBook.get(key);
+    if(l.borrowerType==='teacher')m.teacher++;else m.student++;
+    if(l.status==='active'&&l.dueAt<t)m.overdue++;
+    m.readers.add(l.borrowerId);
+  }
+  const list=[...byBook.entries()].map(([id,m])=>{const b=getBook(id);const s=stats.get(id)||{total:0};return {b,id,student:m.student,teacher:m.teacher,overdue:m.overdue,readers:m.readers.size,total:m.student+m.teacher,turnover:s.total?(m.student+m.teacher)/s.total:0};}).filter(x=>x.b).sort((x,y)=>y.total-x.total);
+  const totalStudent=loans.filter(l=>l.borrowerType==='student').length;
+  const totalTeacher=loans.filter(l=>l.borrowerType==='teacher').length;
+  const overdueCount=loans.filter(l=>l.status==='active'&&l.dueAt<t).length;
+  $('#content').innerHTML=`
+    <h2>Общая аналитика популярности</h2>
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="stat"><div class="v">${totalStudent}</div><div class="l">Выдач ученикам</div></div>
+      <div class="stat"><div class="v">${totalTeacher}</div><div class="l">Выдач учителям</div></div>
+      <div class="stat"><div class="v">${totalStudent+totalTeacher}</div><div class="l">Всего выдач</div></div>
+      <div class="stat dan"><div class="v">${overdueCount}</div><div class="l">Просрочек</div></div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div><label>Период с</label><input id="po_from" type="date" value="${p.from}"></div>
+        <div><label>по</label><input id="po_to" type="date" value="${p.to}"></div>
+        <button class="btn sm sec" onclick="exportPopularity()">Экспорт .xlsx</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Топ книг (ученические выдачи)</h3>
+      <table><thead><tr><th>Книга</th><th>Авторы</th><th class="right">Ученикам</th><th class="right">Учителям</th><th class="right">Уникальных читателей</th><th class="right">Оборот</th><th class="right">Просрочек</th></tr></thead>
+      <tbody>${list.slice(0,50).map(x=>`<tr><td><b>${esc(x.b.title)}</b></td><td>${esc((x.b.authors||[]).join(', '))}</td><td class="right">${x.student}</td><td class="right">${x.teacher}</td><td class="right">${x.readers}</td><td class="right">${x.turnover.toFixed(2)}</td><td class="right">${x.overdue?`<span class="tag t-dan">${x.overdue}</span>`:'0'}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">нет данных</td></tr>'}</tbody></table>
+      <div class="muted" style="margin-top:8px">Учительские выдачи показаны отдельной колонкой и не смешиваются с ученическими.</div>
+    </div>`;
+  $('#po_from').addEventListener('change',e=>{p.from=e.target.value;routes.analytics_popularity();});
+  $('#po_to').addEventListener('change',e=>{p.to=e.target.value;routes.analytics_popularity();});
+  $('#crumb').textContent='Аналитика: популярность';
+};
+function exportPopularity(){
+  const t=today();const from=ui.popularity.from||'2000-01-01',to=ui.popularity.to||t;
+  const loans=state.loans.filter(l=>l.issuedAt>=from&&l.issuedAt<=to);
+  const stats=bookStats();const byBook=new Map();
+  for(const l of loans){const c=getCopy(l.copyId);if(!c)continue;if(!byBook.has(c.bookId))byBook.set(c.bookId,{s:0,t:0,r:new Set()});const m=byBook.get(c.bookId);if(l.borrowerType==='teacher')m.t++;else m.s++;m.r.add(l.borrowerId);}
+  const rows=[...byBook.entries()].map(([id,m])=>{const b=getBook(id),st=stats.get(id)||{total:0};return {'Книга':b?.title||'','Авторы':(b?.authors||[]).join(', '),'Ученикам':m.s,'Учителям':m.t,'Читателей':m.r.size,'Оборот':st.total?((m.s+m.t)/st.total).toFixed(2):0};});
+  const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Популярность');XLSX.writeFile(wb,'popularity.xlsx');
+}
+
+/* ============================================================= */
+/* ================= ИМПОРТ / ЭКСПОРТ ========================== */
+/* ============================================================= */
+
+routes.importexport=function(){
+  $('#content').innerHTML=`
+    <h2>Импорт / Экспорт</h2>
+    <div class="card">
+      <h3>Импорт Excel (.xls, .xlsx)</h3>
+      <div class="row">
+        <input type="file" id="imp_file" accept=".xls,.xlsx">
+        <button class="btn" onclick="runExcelImport()">Импортировать</button>
+      </div>
+      <div class="muted" style="margin-top:8px">
+        <b>Автоопределение формата:</b><br>
+        • <b>Картотека художественной литературы</b> — колонки «Номер записи», «Инвентарный номер», «ФИО ученика, учителя», «Автор, заглавие...» (одна строка = один экземпляр, несколько выдач через запятую)<br>
+        • <b>База данных ОЦ (учебники)</b> — колонки «Предмет», «Авторы, наименование учебника», «Кол-во», «Цена», «Сумма»
+      </div>
+      <div id="imp_preview"></div>
+    </div>
+    <div class="card">
+      <h3>Экспорт Excel</h3>
+      <div class="row">
+        <button class="btn sec" onclick="exportCatalogXlsx()">Каталог фонда</button>
+        <button class="btn sec" onclick="exportKartotekaFormat()">Картотека художественной литературы</button>
+        <button class="btn sec" onclick="exportSourceFormat()">Исходный формат «МАОУ ОЦ» (учебники)</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Формат SLIBX (полный снимок)</h3>
+      <div class="row">
+        <button class="btn ok" onclick="exportSlibx()">💾 Экспорт .slibx</button>
+        <input type="file" id="slibx_file" accept=".slibx">
+        <button class="btn" onclick="importSlibx()">Импорт .slibx</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Журнал импортов</h3>
+      <table><thead><tr><th>Дата</th><th>Файл</th><th>Пользователь</th><th>Результат</th></tr></thead>
+      <tbody>${(state.importJobs||[]).slice(0,20).map(j=>`<tr><td>${fmtDate(j.date)}</td><td>${esc(j.file)}</td><td>${esc(j.user)}</td><td>${esc(j.result)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">нет</td></tr>'}</tbody></table>
+    </div>`;
+  $('#crumb').textContent='Импорт / Экспорт';
+};
+
+/* --- Определение формата --- */
+function detectFileFormat(wb){
+  for(const sheetName of wb.SheetNames){
+    const ws=wb.Sheets[sheetName];
+    const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}).slice(0,20);
+    for(const row of rows){
+      const joined=row.map(x=>String(x||'').toLowerCase()).join('|');
+      if(joined.includes('номер записи')&&joined.includes('инвентарный номер'))return 'kartoteka';
+      if(joined.includes('предмет')&&joined.includes('авторы, наименование учебника'))return 'oc';
+    }
+  }
+  return 'unknown';
+}
+
+/* --- Разбор списков --- */
+function splitListComma(s){
+  if(!s)return [];
+  return String(s).split(',').map(x=>x.trim()).filter(x=>x);
+}
+function splitDatesList(s){
+  if(!s)return [];
+  return String(s)
+    .replace(/(\d{2}\.\d{2}\.\d{4})\.\s+(?=\d{2}\.)/g,'$1, ')
+    .split(',')
+    .map(x=>x.trim())
+    .filter(x=>x);
+}
+function splitDaysList(s,expectedCount){
+  if(!s)return [];
+  let parts=String(s).split(',').map(x=>x.trim()).filter(x=>x);
+  if(parts.length<expectedCount&&parts.length===1&&/^\d+\.\d+$/.test(parts[0])){
+    const [a,b]=parts[0].split('.');
+    return [a,b];
+  }
+  return parts;
+}
+
+/* --- Парсер библиографии Картотеки --- */
+function parseKartotekaBib(raw){
+  raw=String(raw||'').trim();
+  if(!raw)return {authors:[],title:'',year:null,publisher:''};
+  const qMatch=raw.match(/["«]([^"»]+)["»]/);
+  let title=qMatch?qMatch[1].trim():'';
+  let authors=[];
+  const beforeQuote=qMatch?raw.slice(0,qMatch.index):'';
+  if(beforeQuote.trim())authors=beforeQuote.split(',').map(s=>s.trim().replace(/[.:]+$/,'')).filter(Boolean);
+  const yearMatches=raw.match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/g);
+  const year=yearMatches?parseInt(yearMatches[yearMatches.length-1]):null;
+  let publisher='';
+  if(qMatch){
+    const afterQuote=raw.slice(qMatch.index+qMatch[0].length);
+    publisher=afterQuote.replace(/^[,;:\s]+/,'').replace(/[,\s]*\d{4}.*$/,'').trim().replace(/[,\s]+$/,'');
+  }
+  return {authors,title,year,publisher};
+}
+
+/* --- Парсер строк Картотеки --- */
+function parseKartotekaRows(rows){
+  const errors=[];
+  let headerIdx=-1;
+  for(let i=0;i<Math.min(rows.length,20);i++){
+    const r=rows[i].map(x=>String(x||'').trim());
+    if(r[1]==='Номер записи'&&r[2]==='Инвентарный номер'){headerIdx=i;break;}
+  }
+  if(headerIdx<0)return {items:[],errors:[{row:0,msg:'Заголовок не найден'}]};
+  const items=[];
+  for(let i=headerIdx+1;i<rows.length;i++){
+    const r=rows[i].map(x=>String(x||'').trim());
+    if(!r.some(x=>x))continue;
+    const inv=r[2];
+    if(!inv){errors.push({row:i+1,msg:'пустой инвентарный номер'});continue;}
+    items.push({
+      row:i+1,
+      createdAt:parseDateAny(r[0]),
+      recordNumber:r[1],
+      inv,
+      borrowers:splitListComma(r[3]),
+      classes:splitListComma(r[4]),
+      bibRaw:r[5],
+      issueDates:splitDatesList(r[6]),
+      daysList:splitDaysList(r[7],Math.max(splitListComma(r[3]).length,1)),
+      status:r[8],
+      returnDates:splitDatesList(r[12])
+    });
+  }
+  return {items,errors};
+}
+
+/* --- Предпросмотр Картотеки --- */
+function showKartotekaPreview(parsed,fileName){
+  const {items,errors}=parsed;
+  const uniqueBooks=new Set(items.map(x=>x.recordNumber||('_'+x.inv)));
+  let totalLoans=0;
+  const userNames=new Set();
+  for(const it of items){
+    const len=Math.max(it.borrowers.length,it.issueDates.length);
+    totalLoans+=len;
+    for(const n of it.borrowers){if(n&&!state.users.some(u=>u.fullName===n))userNames.add(n);}
+  }
+  const newUsers=userNames.size;
+  $('#imp_preview').innerHTML=`
+    <div class="card" style="margin-top:12px">
+      <h3>Предпросмотр: Картотека художественной литературы</h3>
+      <div class="grid g4">
+        <div class="stat"><div class="v">${items.length}</div><div class="l">Записей (экземпляров)</div></div>
+        <div class="stat"><div class="v">${uniqueBooks.size}</div><div class="l">Уникальных книг</div></div>
+        <div class="stat"><div class="v">${totalLoans}</div><div class="l">Записей о выдаче</div></div>
+        <div class="stat"><div class="v">${newUsers}</div><div class="l">Новых читателей</div></div>
+      </div>
+      ${errors.length?`<h3>Предупреждения</h3><table><thead><tr><th>Строка</th><th>Причина</th></tr></thead><tbody>${errors.slice(0,50).map(e=>`<tr><td>${e.row}</td><td>${esc(e.msg)}</td></tr>`).join('')}</tbody></table>`:''}
+      <h3>Первые записи</h3>
+      <table><thead><tr><th>Стр.</th><th>Запись</th><th>Инв.</th><th>Читатели</th><th>Библиография</th></tr></thead>
+      <tbody>${items.slice(0,20).map(x=>`<tr><td>${x.row}</td><td>${esc(x.recordNumber)}</td><td>${esc(x.inv)}</td><td>${esc(x.borrowers.slice(0,3).join(', '))}${x.borrowers.length>3?'…':''}</td><td>${esc(x.bibRaw.slice(0,100))}${x.bibRaw.length>100?'…':''}</td></tr>`).join('')}</tbody></table>
+      <div class="row" style="margin-top:12px">
+        <label>Режим:</label>
+        <select id="imp_mode">
+          <option value="add">Добавить (пропускать существующие книги по Номеру записи, экземпляры по Инв. номеру)</option>
+          <option value="replace">Заменить все данные (книги, экземпляры, выдачи)</option>
+        </select>
+        <button class="btn ok" onclick="applyKartotekaImport()">Применить импорт</button>
+      </div>
+    </div>`;
+  window._pendingImport={type:'kartoteka',items,fileName};
+}
+
+/* --- Применение импорта Картотеки --- */
+async function applyKartotekaImport(){
+  const pending=window._pendingImport;
+  if(!pending||pending.type!=='kartoteka'){toast('Нет данных','dan');return;}
+  const mode=$('#imp_mode').value;
+  if(mode==='replace'){
+    if(!confirm('Заменить все данные? Все книги, экземпляры и выдачи будут удалены.'))return;
+    state.books=[];state.copies=[];state.loans=[];
+  }
+  const {items,fileName}=pending;
+  const defaultPassHash=await sha256('1234');
+  let newBooks=0,newCopies=0,newLoans=0,newUsers=0;
+  const booksByRecNum=new Map();
+  for(const b of state.books)if(b.recordNumber)booksByRecNum.set(String(b.recordNumber),b);
+
+  const findOrCreateUser=(fullName,isTeacher)=>{
+    let u=state.users.find(x=>x.fullName===fullName);
+    if(u)return u;
+    const login=generateLogin(fullName);
+    u={id:uid(),fullName,role:isTeacher?'teacher':'student',login,email:'',phone:'',classId:null,active:true,passwordHash:defaultPassHash};
+    state.users.push(u);newUsers++;return u;
+  };
+  const findOrCreateClass=(className)=>{
+    const m=className.match(/^(\d+)\s*[-–]?\s*([а-яА-Я])?$/);
+    if(!m)return null;
+    const name=m[1],letter=m[2]?m[2].toUpperCase():'';
+    let cls=state.classes.find(c=>c.name===name&&(c.letter||'').toUpperCase()===letter);
+    if(!cls){
+      const n=parseInt(name);
+      cls={id:uid(),name,letter,level:n<=4?'начальное':n<=9?'основное':'среднее',academicYear:state.settings.academicYear,students:0};
+      state.classes.push(cls);
+    }
+    return cls;
+  };
+
+  for(const it of items){
+    const recKey=it.recordNumber?String(it.recordNumber):('_'+it.inv);
+    let book=booksByRecNum.get(recKey);
+    if(!book){
+      const pb=parseKartotekaBib(it.bibRaw);
+      book={
+        id:uid(),
+        recordNumber:it.recordNumber||null,
+        raw:it.bibRaw,
+        title:pb.title||it.bibRaw.slice(0,100),
+        authors:pb.authors,
+        publisher:pb.publisher,
+        year:pb.year,
+        subject:'Художественная литература',
+        gradeFrom:null,gradeTo:null,
+        educationLevel:'основное',
+        umk:'',price:0,note:'',
+        source:'kartoteka',
+        createdAt:it.createdAt||today()
+      };
+      state.books.push(book);
+      booksByRecNum.set(recKey,book);
+      newBooks++;
+    }
+    let copy=state.copies.find(c=>c.inv===it.inv&&c.bookId===book.id);
+    if(!copy){
+      copy=state.copies.find(c=>c.inv===it.inv);
+      if(copy)continue;
+      copy={id:uid(),bookId:book.id,inv:it.inv,status:'available',acquiredAt:it.createdAt||today(),price:0,unused:false,transferId:null};
+      state.copies.push(copy);
+      newCopies++;
+    }
+    const maxLen=Math.max(it.borrowers.length,it.issueDates.length);
+    for(let k=0;k<maxLen;k++){
+      const borrowerName=it.borrowers[k]||'';
+      const className=it.classes[k]||'';
+      const issueDateStr=it.issueDates[k]||'';
+      const daysStr=it.daysList[k]||'';
+      const returnDateStr=it.returnDates[k]||'';
+      if(!borrowerName)continue;
+      const issueDate=parseDateAny(issueDateStr);
+      if(!issueDate)continue;
+      const isTeacher=/учител|психолог|библиотекарь|завуч|директор|педагог/i.test(className);
+      const user=findOrCreateUser(borrowerName,isTeacher);
+      if(!isTeacher&&className){const cls=findOrCreateClass(className);if(cls&&!user.classId)user.classId=cls.id;}
+      const days=parseFloat((daysStr||'14').replace(',','.'))||14;
+      const dueDate=addDays(issueDate,Math.round(days));
+      const returnDate=parseDateAny(returnDateStr);
+      const existing=state.loans.find(l=>l.copyId===copy.id&&l.borrowerId===user.id&&l.issuedAt===issueDate);
+      if(existing)continue;
+      state.loans.push({
+        id:uid(),copyId:copy.id,borrowerId:user.id,
+        borrowerType:isTeacher?'teacher':'student',
+        issuedAt:issueDate,dueAt:dueDate,returnedAt:returnDate||null,
+        status:returnDate?'returned':'active',
+        issuedBy:currentUser.id,comment:'',renewals:0
+      });
+      newLoans++;
+    }
+    const copyLoans=state.loans.filter(l=>l.copyId===copy.id).sort((a,b)=>(a.issuedAt||'').localeCompare(b.issuedAt||''));
+    if(copyLoans.length>0){
+      const last=copyLoans[copyLoans.length-1];
+      if(last.status==='active')copy.status=last.dueAt<today()?'overdue':'issued';
+      else copy.status='available';
+    }
+  }
+  state.importJobs.unshift({id:uid(),date:today(),file:fileName,user:currentUser.fullName,
+    result:`Картотека: книг +${newBooks}, экз. +${newCopies}, выдач +${newLoans}, читателей +${newUsers}`});
+  audit('импорт Картотеки',fileName,null,`книг ${newBooks}, экз ${newCopies}, выдач ${newLoans}`);
+  saveState();
+  toast(`Импорт: книг ${newBooks}, экз. ${newCopies}, выдач ${newLoans}`,'ok');
+  window._pendingImport=null;
+  $('#imp_preview').innerHTML='';
+  navigate('fund');
+}
+
+/* --- Главный вход импорта --- */
+async function runExcelImport(){
+  const file=$('#imp_file').files[0];
+  if(!file){toast('Выберите файл','dan');return;}
+  try{
+    const buf=await file.arrayBuffer();
+    const wb=XLSX.read(buf,{type:'array'});
+    const format=detectFileFormat(wb);
+    if(format==='kartoteka'){
+      const sheetName=wb.SheetNames.find(n=>/ответы на форму/i.test(n))||wb.SheetNames[0];
+      const ws=wb.Sheets[sheetName];
+      const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});
+      const parsed=parseKartotekaRows(rows);
+      showKartotekaPreview(parsed,file.name);
+    }else if(format==='oc'){
+      const sheetName=wb.SheetNames.find(n=>/ОЦ/i.test(n))||wb.SheetNames[0];
+      const ws=wb.Sheets[sheetName];
+      const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});
+      const parsed=parseExcelRows(rows);
+      showImportPreview(parsed,file.name);
+    }else{
+      toast('Не удалось определить формат файла. Ожидается «Картотека художественной литературы» или «База данных ОЦ».','dan');
+    }
+  }catch(e){console.error(e);toast('Ошибка чтения файла: '+e.message,'dan');}
+}
+
+/* --- Старый парсер ОЦ (учебники) --- */
+function parseNumber(s){if(s===null||s===undefined||s==='')return 0;const n=parseFloat(String(s).replace(/\s/g,'').replace(',','.').replace(/[^\d.\-]/g,''));return isNaN(n)?0:n;}
+function parseGrade(s){s=String(s||'').trim();const m=s.match(/(\d+)\s*[-–—]\s*(\d+)/);if(m)return {from:+m[1],to:+m[2]};const n=parseInt(s);if(!isNaN(n))return {from:n,to:n};return {from:null,to:null};}
+function parseAuthorsTitle(raw){const parts=String(raw||'').split(',').map(s=>s.trim()).filter(Boolean);const authors=[],rest=[];for(const p of parts){if(/[А-ЯЁ]\./.test(p)&&p.split(/\s+/).length<=4)authors.push(p);else rest.push(p);}return {authors,title:rest.join(', ')||String(raw||'').trim()};}
+function parseExcelRows(rows){
+  const items=[],errors=[];let level=null,umk=null,headerFound=false;
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i].map(x=>String(x||'').trim());
+    const joined=row.join(' ').toLowerCase();
+    if(!joined)continue;
+    if(/начальное\s+общее\s+образование/i.test(joined)){level='начальное';umk=null;continue;}
+    if(/основное\s+общее\s+образование/i.test(joined)){level='основное';umk=null;continue;}
+    if(/среднее\s+общее\s+образование/i.test(joined)){level='среднее';umk=null;continue;}
+    if(/школа\s+россии/i.test(joined)){umk='Школа России';continue;}
+    if(/^предмет/i.test(row[0])&&/автор/i.test(joined)){headerFound=true;continue;}
+    if(/педагог-библиотекарь|директор|наполняемость/i.test(joined))continue;
+    if(!headerFound)continue;
+    if(!row[0]&&!row[1])continue;
+    const subject=row[0],raw=row[1],grade=parseGrade(row[2]),publisher=row[3],year=parseInt(row[4])||null;
+    const qty=Math.round(parseNumber(row[5])),price=parseNumber(row[6]),sum=parseNumber(row[7]);
+    const unused=Math.round(parseNumber(row[8])),transferred=Math.round(parseNumber(row[9]));
+    if(!subject||!raw){errors.push({row:i+1,msg:'пустой предмет или наименование'});continue;}
+    if(!qty||qty<0){errors.push({row:i+1,msg:'некорректное количество'});continue;}
+    const calcSum=Math.round(qty*price*100)/100;
+    if(Math.abs(calcSum-sum)>0.01&&sum>0)errors.push({row:i+1,msg:`сумма ${sum} ≠ ${calcSum} (пересчитано)`});
+    const {authors,title}=parseAuthorsTitle(raw);
+    items.push({row:i+1,subject,authors,title,publisher,year,gradeFrom:grade.from,gradeTo:grade.to,educationLevel:level||(grade.from<=4?'начальное':grade.from<=9?'основное':'среднее'),umk:umk||'',price,qty,unused,transferred,raw,acquiredAt:today()});
+  }
+  return {items,errors};
+}
+
+/* --- Предпросмотр и применение ОЦ (учебники) --- */
+function showImportPreview(parsed,fileName){
+  const {items,errors}=parsed;const totalQty=items.reduce((s,x)=>s+x.qty,0);
+  $('#imp_preview').innerHTML=`
+    <div class="card" style="margin-top:12px">
+      <h3>Предпросмотр: База данных ОЦ (учебники)</h3>
+      <div class="grid g4">
+        <div class="stat"><div class="v">${items.length}</div><div class="l">Записей книг</div></div>
+        <div class="stat"><div class="v">${totalQty}</div><div class="l">Экземпляров</div></div>
+        <div class="stat dan"><div class="v">${errors.length}</div><div class="l">Предупреждений</div></div>
+      </div>
+      ${errors.length?`<h3>Предупреждения</h3><table><thead><tr><th>Строка</th><th>Причина</th></tr></thead><tbody>${errors.slice(0,100).map(e=>`<tr><td>${e.row}</td><td>${esc(e.msg)}</td></tr>`).join('')}</tbody></table>`:''}
+      <div class="row" style="margin-top:12px">
+        <label>Режим:</label>
+        <select id="imp_mode"><option value="add">Добавить</option><option value="update">Обновить по ключу</option><option value="replace">Заменить фонд</option></select>
+        <button class="btn ok" onclick="applyImport()">Применить импорт</button>
+      </div>
+    </div>`;
+  window._pendingImport={type:'oc',items,fileName};
+}
+function applyImport(){
+  const pending=window._pendingImport;
+  if(!pending||pending.type!=='oc'){toast('Нет данных','dan');return;}
+  const mode=$('#imp_mode').value;const {items,fileName}=pending;
+  if(mode==='replace'){if(!confirm('Заменить весь фонд?'))return;state.books=[];state.copies=[];}
+  let createdBooks=0,createdCopies=0,updated=0;
+  const keyOf=x=>[x.subject,(x.authors||[]).join(','),x.gradeFrom+'-'+x.gradeTo,x.publisher,x.year].join('|').toLowerCase();
+  for(const it of items){
+    let existing=null;
+    if(mode==='update'){const k=keyOf(it);existing=state.books.find(b=>keyOf(b)===k);}
+    if(existing){
+      existing.price=it.price;existing.umk=it.umk||existing.umk;updated++;
+      const cur=state.copies.filter(c=>c.bookId===existing.id).length;
+      for(let i=cur;i<it.qty;i++){state.copies.push({id:uid(),bookId:existing.id,inv:nextInventory(),status:'available',acquiredAt:today(),price:it.price,unused:false,transferId:null});createdCopies++;}
+    }else{
+      const {book,copies}=createBookWithCopies(it);createdBooks++;createdCopies+=copies.length;
+      let u=it.unused||0,t=it.transferred||0;
+      for(const c of copies){if(u>0){c.unused=true;u--;}if(t>0){c.status='transferred';state.transfers.push({id:uid(),copyId:c.id,date:today(),recipient:'другое ОУ',basis:'импорт'});t--;}}
+    }
+    if(!state.dictionaries.subjects.includes(it.subject))state.dictionaries.subjects.push(it.subject);
+    if(it.publisher&&!state.dictionaries.publishers.includes(it.publisher))state.dictionaries.publishers.push(it.publisher);
+    if(it.umk&&!state.dictionaries.umk.includes(it.umk))state.dictionaries.umk.push(it.umk);
+  }
+  state.importJobs.unshift({id:uid(),date:today(),file:fileName,user:currentUser.fullName,result:`ОЦ: книг ${createdBooks}, экз. ${createdCopies}, обновлено ${updated}`});
+  audit('импорт ОЦ',fileName,null,`книг ${createdBooks}, экз ${createdCopies}`);
+  saveState();toast(`Импорт: книг ${createdBooks}, экз. ${createdCopies}`,'ok');
+  window._pendingImport=null;$('#imp_preview').innerHTML='';
+  navigate('fund');
+}
+
+/* --- Экспорт: каталог --- */
+function exportCatalogXlsx(){
+  const stats=bookStats();
+  const rows=state.books.map(b=>{
+    const s=stats.get(b.id);
+    return {
+      'Предмет':b.subject||'',
+      'Авторы':(b.authors||[]).join(', '),
+      'Название':b.title||'',
+      'Класс':b.gradeFrom===b.gradeTo?b.gradeFrom:(b.gradeFrom?`${b.gradeFrom}-${b.gradeTo}`:''),
+      'Уровень':b.educationLevel||'',
+      'УМК':b.umk||'',
+      'Издательство':b.publisher||'',
+      'Год':b.year||'',
+      'Кол-во':s.total,
+      'Доступно':s.available,
+      'Цена':b.price||0,
+      'Сумма':Math.round(s.total*(b.price||0)*100)/100,
+      'Неиспользуемые':s.unused,
+      'Передано':s.transferred
+    };
+  });
+  const ws=XLSX.utils.json_to_sheet(rows);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Каталог');
+  XLSX.writeFile(wb,'catalog.xlsx');
+}
+
+/* --- Экспорт: Картотека художественной литературы --- */
+function exportKartotekaFormat(){
+  const rows=[[
+    '', 'Номер записи', 'Инвентарный номер', 'ФИО ученика, учителя', 'Класс',
+    'Автор, заглавие, том, часть, выпуск, место, год издания',
+    'Дата выдачи', 'Кол-во дней', 'Требуемая Дата сдачи', 'Статус',
+    '=TODAY()', '0', 'Дата сдачи'
+  ]];
+  const usedRecordNums=new Set();
+  state.books.forEach(b=>{if(b.recordNumber)usedRecordNums.add(String(b.recordNumber));});
+  let nextNum=1;
+  const getRecNum=(b)=>{
+    if(b.recordNumber&&String(b.recordNumber).trim())return String(b.recordNumber).trim();
+    while(usedRecordNums.has(String(nextNum)))nextNum++;
+    usedRecordNums.add(String(nextNum));
+    b.recordNumber=String(nextNum);
+    return String(nextNum);
+  };
+  const copiesSorted=[...state.copies].sort((a,b)=>{
+    const ba=getBook(a.bookId),bb=getBook(b.bookId);
+    const na=ba?getRecNum(ba):'',nb=bb?getRecNum(bb):'';
+    if(na!==nb)return na.localeCompare(nb,'ru',{numeric:true});
+    return (a.inv||'').localeCompare(b.inv||'','ru',{numeric:true});
+  });
+  for(const c of copiesSorted){
+    const b=getBook(c.bookId);if(!b)continue;
+    const loans=state.loans.filter(l=>l.copyId===c.id).sort((a,b)=>(a.issuedAt||'').localeCompare(b.issuedAt||''));
+    const borrowers=[],classes=[],issueDates=[],daysList=[],dueDates=[],returnDates=[];
+    for(const l of loans){
+      const u=getUser(l.borrowerId);
+      borrowers.push(u?u.fullName:'');
+      if((u&&u.role==='teacher')||l.borrowerType==='teacher')classes.push('учитель');
+      else{const cls=u&&u.classId?getClass(u.classId):null;classes.push(cls?(cls.letter?`${cls.name}-${cls.letter.toLowerCase()}`:cls.name):'');}
+      issueDates.push(l.issuedAt?fmtDateDMY(l.issuedAt):'');
+      const days=(l.issuedAt&&l.dueAt)?daysBetween(l.issuedAt,l.dueAt):'';
+      daysList.push(days);
+      dueDates.push(l.dueAt?fmtDateDMY(l.dueAt):'');
+      returnDates.push(l.returnedAt?fmtDateDMY(l.returnedAt):'');
+    }
+    const bib=b.raw||((b.authors&&b.authors.length?b.authors.join(', ')+'. ':'')+(b.title||''));
+    rows.push([
+      c.acquiredAt?`${c.acquiredAt} 00:00:00.000000`:'',
+      getRecNum(b),
+      c.inv||'',
+      borrowers.join(', '),
+      classes.join(', '),
+      bib,
+      issueDates.join(', '),
+      daysList.join(', '),
+      dueDates.join(', '),
+      '',
+      '',
+      0,
+      returnDates.join(', ')
+    ]);
+  }
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  for(let r=1;r<rows.length;r++){
+    const ref=XLSX.utils.encode_cell({c:10,r});
+    ws[ref]={t:'n',f:'TODAY()'};
+  }
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Ответы на форму (1)');
+  XLSX.writeFile(wb,'Картотека_художественной_литературы_экспорт.xlsx');
+  toast('Экспорт Картотеки выполнен','ok');
+}
+
+/* --- Экспорт: исходный формат ОЦ --- */
+function exportSourceFormat(){
+  const rows=[];
+  rows.push(['База данных ОЦ на '+state.settings.academicYear+' уч. год']);
+  rows.push(['МАОУ "Образовательный центр"']);
+  rows.push([]);
+  const levels=[['начальное','Начальное общее образование'],['основное','Основное общее образование'],['среднее','СРЕДНЕЕ ОБЩЕЕ ОБРАЗОВАНИЕ']];
+  for(const [lvl,title] of levels){
+    rows.push([title]);
+    const booksLvl=state.books.filter(b=>b.educationLevel===lvl);
+    if(!booksLvl.length)continue;
+    const umks=[...new Set(booksLvl.map(b=>b.umk).filter(Boolean))];
+    if(!umks.length)umks.push('');
+    for(const umk of umks){
+      if(umk)rows.push([umk]);
+      rows.push(['Предмет','Авторы, наименование учебника','Класс','Издательство','Год издания','Кол-во','Цена, руб.','Сумма, руб.','Неиспольз. учебники','Переданы в др. ОУ']);
+      for(const b of booksLvl.filter(x=>(x.umk||'')===umk)){
+        const copies=state.copies.filter(c=>c.bookId===b.id);
+        const total=copies.length;
+        const unused=copies.filter(c=>c.unused).length;
+        const transferred=copies.filter(c=>c.status==='transferred').length;
+        const grade=b.gradeFrom===b.gradeTo?String(b.gradeFrom):`${b.gradeFrom}-${b.gradeTo}`;
+        const bib=(b.authors&&b.authors.length?b.authors.join(', ')+'. ':'')+b.title;
+        rows.push([b.subject,bib,grade,b.publisher||'',b.year||'',total,Math.round((b.price||0)*100)/100,Math.round(total*(b.price||0)*100)/100,unused,transferred]);
+      }
+    }
+  }
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'МАОУ "ОЦ"');
+  XLSX.writeFile(wb,'База_данных_ОЦ_экспорт.xlsx');
+}
+
+/* --- SLIBX --- */
+async function exportSlibx(){
+  if(typeof JSZip==='undefined'){toast('JSZip не загружен','dan');return;}
+  const zip=new JSZip();
+  const manifest={format:'SLIBX',version:'1.0',created_at:new Date().toISOString(),app_version:'1.0.0',academic_year:state.settings.academicYear,encoding:'UTF-8',checksum_algorithm:'SHA-256'};
+  const schema={entities:['books','copies','users','classes','loans','transfers','dictionaries','audit']};
+  const data={books:state.books,copies:state.copies,users:state.users,classes:state.classes,loans:state.loans,transfers:state.transfers,dictionaries:state.dictionaries,audit:state.audit};
+  const checksums={};
+  zip.file('manifest.json',JSON.stringify(manifest,null,2));
+  zip.file('schema.json',JSON.stringify(schema,null,2));
+  for(const [k,v] of Object.entries(data)){const str=JSON.stringify(v,null,2);zip.file(`data/${k}.json`,str);checksums[`data/${k}.json`]=await sha256(str);}
+  zip.file('checksums.sha256',Object.entries(checksums).map(([k,v])=>`${v}  ${k}`).join('\n'));
+  const blob=await zip.generateAsync({type:'blob'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='library.slibx';a.click();
+  URL.revokeObjectURL(url);
+  toast('Экспорт .slibx выполнен','ok');
+}
+async function importSlibx(){
+  const file=$('#slibx_file').files[0];
+  if(!file){toast('Выберите файл','dan');return;}
+  if(typeof JSZip==='undefined'){toast('JSZip не загружен','dan');return;}
+  try{
+    const zip=await JSZip.loadAsync(file);
+    const manifest=JSON.parse(await zip.file('manifest.json').async('string'));
+    if(manifest.format!=='SLIBX'){toast('Неверный формат','dan');return;}
+    if(!manifest.version.startsWith('1.')){toast('Несовместимая версия: '+manifest.version,'dan');return;}
+    const data={};
+    for(const k of ['books','copies','users','classes','loans','transfers','dictionaries','audit']){
+      const f=zip.file(`data/${k}.json`);
+      if(!f){toast('Отсутствует data/'+k+'.json','dan');return;}
+      data[k]=JSON.parse(await f.async('string'));
+    }
+    const chkFile=zip.file('checksums.sha256');
+    if(chkFile){
+      const lines=(await chkFile.async('string')).split('\n').filter(Boolean);
+      for(const line of lines){
+        const [hash,path]=line.split(/\s+/);
+        const f=zip.file(path);if(!f){toast('Отсутствует файл '+path,'dan');return;}
+        const h=await sha256(await f.async('string'));
+        if(h!==hash){toast('Контрольная сумма не совпала: '+path,'dan');return;}
+      }
+    }
+    if(!confirm(`Импортировать ${data.books.length} книг, ${data.copies.length} экз., ${data.loans.length} выдач?`))return;
+    state.books=data.books;state.copies=data.copies;state.users=data.users;state.classes=data.classes;
+    state.loans=data.loans;state.transfers=data.transfers;state.dictionaries=data.dictionaries;state.audit=data.audit;
+    saveState();toast('Импорт .slibx выполнен','ok');navigate('dashboard');
+  }catch(e){console.error(e);toast('Ошибка импорта: '+e.message,'dan');}
+}
+
+/* ---------- ADMIN ---------- */
+routes.admin=function(){
+  const s=state.settings;
+  $('#content').innerHTML=`
+    <h2>Администрирование</h2>
+    <div class="card">
+      <h3>Настройки</h3>
+      <div class="grid g3">
+        <div class="field"><label>Учебный год</label><input id="s_ay" value="${esc(s.academicYear)}"></div>
+        <div class="field"><label>Срок выдачи ученику (дней)</label><input id="s_sd" type="number" value="${s.studentLoanDays}"></div>
+        <div class="field"><label>Срок выдачи учителю (дней)</label><input id="s_td" type="number" value="${s.teacherLoanDays}"></div>
+        <div class="field"><label>Окончание учебного года</label><input id="s_ey" type="date" value="${s.schoolYearEnd}"></div>
+        <div class="field"><label>Макс. продлений</label><input id="s_mr" type="number" value="${s.maxRenewals}"></div>
+        <div class="field"><label>Email библиотекаря</label><input id="s_em" value="${esc(s.librarianEmail||'')}"></div>
+      </div>
+      <button class="btn" onclick="saveSettings()">Сохранить настройки</button>
+    </div>
+    <div class="card">
+      <h3>Справочники</h3>
+      <div class="grid g2">
+        <div><label>Предметы</label><textarea id="d_sub" rows="4" style="width:100%">${esc(state.dictionaries.subjects.join('\n'))}</textarea></div>
+        <div><label>Издательства</label><textarea id="d_pub" rows="4" style="width:100%">${esc(state.dictionaries.publishers.join('\n'))}</textarea></div>
+        <div><label>УМК</label><textarea id="d_umk" rows="4" style="width:100%">${esc(state.dictionaries.umk.join('\n'))}</textarea></div>
+        <div><label>Причины списания</label><textarea id="d_wo" rows="4" style="width:100%">${esc(state.dictionaries.writeoffReasons.join('\n'))}</textarea></div>
+      </div>
+      <button class="btn" onclick="saveDicts()">Сохранить справочники</button>
+    </div>
+    <div class="card">
+      <h3>Классы</h3>
+      <table><thead><tr><th>Класс</th><th>Литера</th><th>Уровень</th><th>Учебный год</th><th>Учеников</th><th></th></tr></thead>
+      <tbody>${state.classes.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.letter||'')}</td><td>${esc(c.level||'')}</td><td>${esc(c.academicYear||'')}</td><td>${c.students||0}</td><td><button class="btn sm sec" onclick="removeClass('${c.id}')">✖</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">нет</td></tr>'}</tbody></table>
+      <div class="row" style="margin-top:8px">
+        <input id="c_name" placeholder="номер (1)" style="width:80px">
+        <input id="c_letter" placeholder="литера (А)" style="width:80px">
+        <select id="c_level">${state.dictionaries.educationLevels.map(l=>`<option>${l}</option>`).join('')}</select>
+        <input id="c_year" placeholder="уч. год" value="${esc(s.academicYear)}" style="width:120px">
+        <input id="c_students" type="number" placeholder="учеников" style="width:90px">
+        <button class="btn sm" onclick="addClass()">➕ Добавить класс</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Резервное копирование</h3>
+      <div class="row">
+        <button class="btn sec" onclick="exportBackup()">⬇️ Скачать JSON-бэкап</button>
+        <input type="file" id="backup_file" accept=".json">
+        <button class="btn" onclick="importBackup()">⬆️ Восстановить</button>
+        <button class="btn dan" onclick="resetAll()">🗑 Сбросить все данные</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Журнал аудита (последние 200)</h3>
+      <div style="max-height:300px;overflow:auto">
+      <table><thead><tr><th>Дата</th><th>Пользователь</th><th>Действие</th><th>Объект</th><th>Старое</th><th>Новое</th></tr></thead>
+      <tbody>${state.audit.slice(0,200).map(a=>`<tr><td>${new Date(a.at).toLocaleString('ru-RU')}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td><td>${esc(String(a.object||'').slice(0,40))}</td><td>${esc(String(a.oldVal||'').slice(0,40))}</td><td>${esc(String(a.newVal||'').slice(0,40))}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">пусто</td></tr>'}</tbody></table>
+      </div>
+    </div>`;
+  $('#crumb').textContent='Администрирование';
+};
+function saveSettings(){const s=state.settings;s.academicYear=$('#s_ay').value;s.studentLoanDays=parseInt($('#s_sd').value)||14;s.teacherLoanDays=parseInt($('#s_td').value)||30;s.schoolYearEnd=$('#s_ey').value;s.maxRenewals=parseInt($('#s_mr').value)||0;s.librarianEmail=$('#s_em').value.trim();audit('изменение настроек','settings',null,JSON.stringify(s));saveState();toast('Настройки сохранены','ok');}
+function saveDicts(){const toArr=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);state.dictionaries.subjects=toArr($('#d_sub').value);state.dictionaries.publishers=toArr($('#d_pub').value);state.dictionaries.umk=toArr($('#d_umk').value);state.dictionaries.writeoffReasons=toArr($('#d_wo').value);audit('изменение справочников','dictionaries',null,'');saveState();toast('Справочники сохранены','ok');}
+function addClass(){const name=$('#c_name').value.trim();if(!name){toast('Укажите номер класса','dan');return;}const cls={id:uid(),name,letter:$('#c_letter').value.trim(),level:$('#c_level').value,academicYear:$('#c_year').value,students:parseInt($('#c_students').value)||0};state.classes.push(cls);audit('создание класса',name,null,JSON.stringify(cls));saveState();routes.admin();}
+function removeClass(id){if(!confirm('Удалить класс?'))return;state.classes=state.classes.filter(c=>c.id!==id);saveState();routes.admin();}
+function exportBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='slib_backup_'+today()+'.json';a.click();URL.revokeObjectURL(url);}
+function importBackup(){const f=$('#backup_file').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data.books||!data.copies){toast('Неверный бэкап','dan');return;}if(!confirm('Восстановить из бэкапа?'))return;state=Object.assign(defaultState(),data);saveState();toast('Восстановлено','ok');navigate('dashboard');}catch(e){toast('Ошибка: '+e.message,'dan');}};r.readAsText(f);}
+function resetAll(){if(!confirm('Удалить все данные?'))return;state=defaultState();saveState();toast('Данные сброшены','ok');navigate('dashboard');}
+
+/* ---------- MY LOANS ---------- */
+routes.myloans=function(){
+  const loans=state.loans.filter(l=>l.borrowerId===currentUser.id);
+  const t=today();
+  $('#content').innerHTML=`
+    <h2>Мои выдачи</h2>
+    <div class="card">
+      <table><thead><tr><th>Книга</th><th>Инв.</th><th>Выдано</th><th>Срок</th><th>Возврат</th><th>Статус</th></tr></thead>
+      <tbody>${loans.map(l=>{const c=getCopy(l.copyId),b=c&&getBook(c.bookId);return `<tr><td>${esc(b?.title||'')}</td><td>${esc(c?.inv||'')}</td><td>${fmtDate(l.issuedAt)}</td><td>${fmtDate(l.dueAt)}</td><td>${l.returnedAt?fmtDate(l.returnedAt):'—'}</td><td>${l.status==='active'?(l.dueAt<t?'<span class="tag t-dan">просрочена</span>':'<span class="tag t-warn">выдана</span>'):'<span class="tag t-ok">возвращена</span>'}</td></tr>`;}).join('')||'<tr><td colspan="6" class="muted">нет выдач</td></tr>'}</tbody></table>
+    </div>`;
+  $('#crumb').textContent='Мои выдачи';
+};
+
+/* ============ SEED ============ */
+async function seedIfEmpty(){
+  state=await idbGet('main');
+  if(!state){
+    state=defaultState();
+    state.dictionaries.subjects=['Математика','Русский язык','Литературное чтение','Окружающий мир'];
+    state.dictionaries.publishers=['Просвещение','Дрофа','Вентана-Граф'];
+    state.dictionaries.umk=['Школа России','Перспектива'];
+    const cls1={id:uid(),name:'1',letter:'А',level:'начальное',academicYear:'2022-2023',students:25};
+    const cls5={id:uid(),name:'5',letter:'Б',level:'основное',academicYear:'2022-2023',students:22};
+    state.classes.push(cls1,cls5);
+    const hash=await sha256('1234');
+    state.users.push(
+      {id:uid(),fullName:'Администратор',role:'admin',login:'admin',email:'',phone:'',classId:null,active:true,passwordHash:hash},
+      {id:uid(),fullName:'Иванова М.П.',role:'librarian',login:'lib',email:'lib@school.ru',phone:'',classId:null,active:true,passwordHash:hash},
+      {id:uid(),fullName:'Петров А.С.',role:'teacher',login:'petrov',email:'',phone:'',classId:null,active:true,passwordHash:hash},
+      {id:uid(),fullName:'Сидоров Иван',role:'student',login:'sidorov',email:'',phone:'',classId:cls1.id,active:true,passwordHash:hash},
+      {id:uid(),fullName:'Наблюдатель',role:'observer',login:'obs',email:'',phone:'',classId:null,active:true,passwordHash:hash}
+    );
+    const b1={id:uid(),subject:'Математика',authors:['Моро М.И.','Бантова М.А.'],title:'Математика. 1 класс. В 2 частях',publisher:'Просвещение',year:2019,gradeFrom:1,gradeTo:1,educationLevel:'начальное',umk:'Школа России',price:450,note:'',raw:'Моро М.И., Бантова М.А. Математика. 1 класс',createdAt:today()};
+    const b2={id:uid(),subject:'Русский язык',authors:['Канакина В.П.'],title:'Русский язык. 1 класс',publisher:'Просвещение',year:2020,gradeFrom:1,gradeTo:1,educationLevel:'начальное',umk:'Школа России',price:420,note:'',raw:'Канакина В.П. Русский язык. 1 класс',createdAt:today()};
+    state.books.push(b1,b2);
+    for(let i=0;i<5;i++)state.copies.push({id:uid(),bookId:b1.id,inv:'INV-'+(1000+i),status:'available',acquiredAt:today(),price:450,unused:false,transferId:null});
+    for(let i=0;i<3;i++)state.copies.push({id:uid(),bookId:b2.id,inv:'INV-'+(2000+i),status:'available',acquiredAt:today(),price:420,unused:false,transferId:null});
+    const c1=state.copies[0];c1.status='issued';
+    state.loans.push({id:uid(),copyId:c1.id,borrowerId:state.users[3].id,borrowerType:'student',issuedAt:addDays(today(),-5),dueAt:addDays(today(),9),returnedAt:null,status:'active',issuedBy:state.users[1].id,comment:'',renewals:0});
+    const c2=state.copies[1];c2.status='overdue';
+    state.loans.push({id:uid(),copyId:c2.id,borrowerId:state.users[2].id,borrowerType:'teacher',issuedAt:addDays(today(),-40),dueAt:addDays(today(),-10),returnedAt:null,status:'active',issuedBy:state.users[1].id,comment:'',renewals:0});
+    saveState();
+  }
+}
+
+/* ============ INIT ============ */
+(async function init(){
+  try{
+    await openDB();
+    await seedIfEmpty();
+    setupPWA();
+    setupInstallHandler();
+    const savedUid=sessionStorage.getItem('slib_uid');
+    if(savedUid){const u=state.users.find(x=>x.id===savedUid);if(u){currentUser=u;bootApp();return;}}
+    renderLogin();
+  }catch(e){
+    console.error(e);
+    const f=document.getElementById('fatal');
+    if(f){f.style.display='block';f.textContent='Ошибка запуска: '+e.message+'\n\n'+(e.stack||'');}
+  }
+})();
+</script>
+</body>
+</html>
