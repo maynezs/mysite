@@ -76,7 +76,6 @@ kbd{font-family:var(--font-mono);font-size:10.5px;border:1px solid var(--line2);
 [data-perf=eco] .grain{display:none}
 [data-perf=eco] .topbar{backdrop-filter:none;background:var(--surface)}
 [data-perf=eco] .rise{animation:none!important}
-[data-perf=eco] .bcard:hover .cover-wrap{transform:none}
 [data-perf=eco] .bar-r,[data-perf=eco] .donut-seg,[data-perf=eco] .hbar-f{animation:none!important}
 /* sidebar */
 .sidebar{position:fixed;top:0;left:0;bottom:0;width:258px;z-index:60;display:flex;flex-direction:column;background:linear-gradient(168deg,var(--sb1),var(--sb2));color:var(--sb-text);border-right:1px solid var(--sb-line);transition:transform .3s cubic-bezier(.3,.8,.3,1)}
@@ -579,7 +578,7 @@ textarea.input{height:auto;min-height:62px;padding:8px 10px;resize:vertical;line
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
 .kpi{padding:11px 13px;position:relative;overflow:hidden}
 .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc)}
-.kpi b{font-family:var(--font-serif);font-size:24px;font-weight:700;display:block;line-height:1.1}
+.kpi b{font-family:var(--font-serif);font-size:24px;font-weight:700;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi span{font-size:10.5px;color:var(--muted)}
 .kpi .ks{font-size:9.5px;color:var(--faint);display:block}
 .hbar-row{display:grid;grid-template-columns:132px 1fr 70px;gap:9px;align-items:center;padding:3px 0;font-size:11.5px}
@@ -1286,7 +1285,7 @@ function seed(){
   const dict={classes:['1-а','2-а','3-а','4-а','4-в','5-а','5-б','6-а','6-б','7-а','7-б','8-а','8-б','9-а','9-в','10-а','11-а',...SERVICE],
     subjects:Object.keys(SUBJ),umk:['—','Школа России','Перспектива','Школа 2100','УМК Полякова В. В.']};
   const audit=[{id:uid(),ts:NOW-9*D,userId:'u1',userName:'Соловьёва Е. В.',action:'batch',details:'Комплект К-0001: 10 экз. «Алгебра. 7 класс» → Игнатова Л. П. (7-а), 365 дн.'},
-    {id:uid(),ts:NOW-6*D,userId:'u1',userName:'Соловьёва Е. В.',action:'import',details:'Импорт картотеки: 45 экземпляров, 38 выдач'},
+    {id:uid(),ts:NOW-6*D,userId:'u1',userName:'Соловьёва Е. В.',action:'import',details:'Импорт картотеки: 55 экземпляров, 38 выдач'},
     {id:uid(),ts:NOW-1*D,userId:'u1',userName:'Соловьёва Е. В.',action:'return',details:'Возврат инв. 10243 ← Крылова Анна (4-а)'}];
   return {v:6,books,copies,loans,batches,readers,users,session:'u1',dict,audit,notifications:[],notifKeys:[],
     security:{...SEC_DEFAULTS},
@@ -1302,20 +1301,22 @@ function normalize(s){
   (s.users||[]).forEach(u=>{if(u.pass===undefined)u.pass=null;if(u.failed==null)u.failed=0;if(u.lockUntil==null)u.lockUntil=0});
   if(!s.batches)s.batches=[];if(!s.readers)s.readers=[];
   if(!s.inv)s.inv={active:false,started:null,scanned:[],unknown:[],history:[]};
+  if(!s.prefs)s.prefs={};
   if(!s.prefs.rules)s.prefs.rules={studentLimit:5,daysStudent:14,daysTeacher:365,notifyEvery:7};
   if(!s.prefs.perf)s.prefs.perf='auto';
   if(!s.prefs.density)s.prefs.density='comfort';
+  if(!s.prefs.mode)s.prefs.mode='table';
+  if(!s.savedViews)s.savedViews=[];
+  if(!s.notifications)s.notifications=[];
+  if(!s.notifKeys)s.notifKeys=[];
+  if(!s.backups)s.backups=[];
   return s;
-}
-function migrate(o){
-  o.v=6;normalize(o);
-  return o;
 }
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===6&&Array.isArray(s.copies))return normalize(s)}catch(e){}
   for(const k of ['shkolbib.v5','shkolbib.v4']){
     try{const o=JSON.parse(localStorage.getItem(k));
-      if(o&&Array.isArray(o.copies)){migrate(o);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return o}}catch(e){}
+      if(o&&Array.isArray(o.copies)){o.v=6;normalize(o);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return o}}catch(e){}
   }
   fresh=true;const s=seed();
   try{const o=JSON.parse(localStorage.getItem('shkolbib.v5'));if(o?.prefs?.theme)s.prefs.theme=o.prefs.theme}catch(e){}
@@ -1323,7 +1324,7 @@ function load(){
   return s;
 }
 let S=load();
-/* ---- storage: debounced + idle, quota-aware ---- */
+/* ---- storage ---- */
 let saveTimer=0,saveState='ok',saveAt=Date.now(),quotaWarned=false;
 function paintSaveChip(){
   const el=$('#save-chip');if(!el)return;
@@ -1334,7 +1335,6 @@ function paintSaveChip(){
 }
 function writeNow(){
   saveTimer=0;
-  const t0=performance.now();
   try{localStorage.setItem(KEY,JSON.stringify(S));saveState='ok';saveAt=Date.now()}
   catch(e){
     try{const slim={...S,audit:S.audit.slice(0,200)};localStorage.setItem(KEY,JSON.stringify(slim));saveState='ok';saveAt=Date.now();
@@ -1343,7 +1343,6 @@ function writeNow(){
       if(!quotaWarned){quotaWarned=true;toast('Не удалось сохранить в браузер: хранилище переполнено. Данные в памяти — скачайте .slibx и удалите старые копии.',{type:'danger',ic:'alert',timeout:12000})}}
   }
   paintSaveChip();
-  if(performance.now()-t0>120&&S.prefs.perf==='auto')applyPerf();
 }
 function save(){
   saveState='busy';paintSaveChip();
@@ -1419,7 +1418,6 @@ function sortedCat(mode){
   }
   I.sorted[mode]=arr;return arr;
 }
-/* derived (O(1)) */
 const bookById=id=>index().book.get(id);
 const copyById=id=>index().copy.get(id);
 const userById=id=>S.users.find(u=>u.id===id);
@@ -1455,16 +1453,17 @@ const passPill=u=>u.pass?'<span class="pill" style="--pc:var(--ok)">задан</
 function snapshotCore(){return deepClone({books:S.books,copies:S.copies,loans:S.loans,batches:S.batches,readers:S.readers,users:S.users,dict:S.dict,notifications:S.notifications,notifKeys:S.notifKeys,savedViews:S.savedViews,inv:S.inv,security:S.security})}
 function restoreCore(s){Object.assign(S,deepClone(s));normalize(S);if(!userById(S.session))S.session=S.users[0]?.id;invalidate();save()}
 /* ========== PERF ========== */
+const rowH=()=>S.prefs.density==='compact'?46:56;
+const mobRowH=()=>S.prefs.density==='compact'?76:88;
+const isNarrow=()=>window.innerWidth<820;
+const effRowH=()=>isNarrow()?mobRowH():rowH();
 function ecoActive(){const p=S.prefs.perf;return p==='eco'||(p==='auto'&&(S.copies.length>600||S.loans.length>2500))}
 function applyPerf(){
   const eco=ecoActive();
   document.documentElement.dataset.perf=eco?'eco':'full';
-  document.documentElement.style.setProperty('--rh',(S.prefs.density==='compact'?46:56)+'px');
-  const b=$('#btn-eco');if(b){b.classList.toggle('on',eco);b.title='Эко-режим: '+(eco?'включён':'выключен')+' (нажмите для переключения)'}
+  document.documentElement.style.setProperty('--rh',effRowH()+'px');
+  const b=$('#btn-eco');if(b){b.classList.toggle('on',eco);b.title='Эко-режим: '+(eco?'включён':'выключен')}
 }
-const rowH=()=>S.prefs.density==='compact'?46:56;
-const mobRowH=()=>S.prefs.density==='compact'?76:88;
-const isNarrow=()=>window.innerWidth<820;
 /* ========== AUDIT / NOTIF ========== */
 const AUD={'create-book':['book','--ok'],'edit-book':['pen','--info'],'delete-book':['trash','--danger'],'create-copy':['plus','--ok'],'edit-copy':['pen','--info'],'delete-copy':['trash','--danger'],status:['refresh','--violet'],issue:['swap','--info'],batch:['box','--violet'],'batch-return':['box','--ok'],return:['check','--ok'],renew:['clock','--warn'],loss:['alert','--magenta'],damage:['alert','--warn'],import:['upload','--teal'],export:['download','--teal'],'slibx-export':['zip','--teal'],'slibx-import':['zip','--teal'],backup:['db','--violet'],restore:['undo','--violet'],user:['user','--blue'],login:['key','--ok'],'login-fail':['alert','--danger'],lock:['lock','--slate'],unlock:['unlock','--ok'],password:['shield','--violet'],dict:['bookmark','--slate'],notif:['bell','--warn'],inv:['scan','--teal'],print:['print','--slate'],reset:['refresh','--danger'],reader:['users','--ok'],policy:['shield','--info']};
 const SEC_ACTIONS=['password','login','login-fail','lock','unlock','user','policy'];
@@ -1551,7 +1550,7 @@ function toast(msg,opt={}){
   el._dismiss=dismiss;box.appendChild(el);
 }
 function guardEdit(){if(!can('edit')){toast('Недостаточно прав: роль «'+ROLES[curUser().role].label+'» не может изменять данные.',{type:'warn',ic:'shield'});return false}return true}
-let confirmCb=null,mClear=null;
+let confirmCb=null,mClear=null,batchList=null;
 const lockUpdate=()=>document.body.classList.toggle('lock',U.locked||$('#modal-root').classList.contains('open')||$('#drawer').classList.contains('open')||$('#sidebar').classList.contains('open'));
 function openModal(html,cls){
   clearTimeout(mClear);const r=$('#modal-root');
@@ -1559,7 +1558,11 @@ function openModal(html,cls){
   r.classList.add('open');lockUpdate();
   const f=$('[autofocus]',r)||$('input:not([type=hidden]),select,textarea',r);if(f)setTimeout(()=>f.focus(),50);
 }
-function closeModal(){const r=$('#modal-root');if(!r.classList.contains('open'))return;r.classList.remove('open');lockUpdate();mClear=setTimeout(()=>{r.innerHTML=''},200)}
+function closeModal(){
+  const r=$('#modal-root');if(!r.classList.contains('open'))return;
+  if(batchList){batchList.destroy();batchList=null}
+  r.classList.remove('open');lockUpdate();mClear=setTimeout(()=>{r.innerHTML=''},200);
+}
 function openConfirm(o){confirmCb=o.onOk;
   openModal('<div class="confirm-body"><div class="confirm-ic" style="--cc:var('+(o.color||'--danger')+')">'+icon(o.icon||'alert','lg')+'</div><h3>'+o.title+'</h3><p>'+o.text+'</p></div><div class="m-foot" style="border:none;justify-content:center;padding-top:10px"><button class="btn ghost" data-action="close-modal">Отмена</button><button class="btn '+(o.danger?'dsolid':'primary')+'" data-action="confirm-ok">'+(o.label||'Подтвердить')+'</button></div>','narrow')}
 function openDrawer(id){U.drawer=id;renderDrawer();$('#drawer').classList.add('open');$('#dr-scrim').classList.add('open');lockUpdate()}
@@ -1627,7 +1630,7 @@ class VList{
     U.lists.push(this);
   }
   calcCols(){if(!this.opt.cardW)return 1;const w=this.scroll.clientWidth-24;return Math.max(1,Math.floor((w+12)/(this.opt.cardW+12)))}
-  get rowH(){return this.opt.cardW?this.opt.cardH:(isNarrow()?mobRowH():rowH())}
+  get rowH(){return this.opt.cardW?this.opt.cardH:effRowH()}
   applyHeight(){const rows=Math.ceil(this.items.length/this.cols);this.space.style.height=(rows*this.rowH)+'px';
     this.countEl.textContent=this.items.length?this.opt.countText(this.items.length):''}
   setItems(items,keepScroll){
@@ -1643,7 +1646,7 @@ class VList{
     const st=this.scroll.scrollTop;
     const over=this.opt.over??4;
     const first=Math.max(0,Math.floor(st/rh)-over);
-    const vis=Math.ceil((this.viewH||this.scroll.clientHeight)/rh)+over*2+1;
+    const vis=Math.ceil((this.viewH||this.scroll.clientHeight||400)/rh)+over*2+1;
     const last=Math.min(rows,first+vis);
     if(!force&&first===this.start&&last===this.end)return;
     this.start=first;this.end=last;
@@ -1660,7 +1663,7 @@ class VList{
   }
   destroy(){this.destroyed=true;this.ro.disconnect();cancelAnimationFrame(this.raf);const i=U.lists.indexOf(this);if(i>=0)U.lists.splice(i,1)}
 }
-function killLists(){U.lists.slice().forEach(l=>l.destroy());U.lists.length=0}
+function killLists(){U.lists.slice().forEach(l=>l.destroy());U.lists.length=0;batchList=null}
 /* ========== PRINT ========== */
 function printDoc(title,meta,tableHTML,note){
   $('#print-root').innerHTML='<div class="pr-h"><h1>'+esc(title)+'</h1><div>МАОУ «Образовательный центр»<br>Школьная библиотека<br>'+fmtFull(Date.now())+'</div></div>'
@@ -1688,7 +1691,7 @@ function printReader(name){
       return[i+1,c?c.inv:'—',b?b.title:'—',fmtD(l.issued),fmtD(l.due),l.returned?fmtD(l.returned):'—',CST[loanStatus(l)].n]})));
 }
 function printDebtors(){
-  const rows=overdueAll().sort((a,b)=>a.due-b.due).slice(0,1500).map((l,i)=>{const c=copyById(l.copyId),b=c&&bookById(c.bookId);
+  const rows=overdueAll().slice().sort((a,b)=>a.due-b.due).slice(0,1500).map((l,i)=>{const c=copyById(l.copyId),b=c&&bookById(c.bookId);
     return[i+1,l.name,l.cls,b?b.title:'—',c?c.inv:'—',fmtD(l.due),Math.round((today()-l.due)/D)]});
   printDoc('Список задолженностей','Просроченных выдач: '+overdueAll().length+' на '+fmtFull(Date.now()),prTable(['№','Читатель','Класс','Книга','Инв. №','Срок','Дней просрочки'],rows));
 }
@@ -1783,7 +1786,7 @@ function openIssue(pre={}){
   const names=index().names.slice(0,2000);
   openModal('<div class="m-head"><div><h3>Выдача экземпляра</h3><p>Для комплекта на класс используйте «Комплект»</p></div><button class="btn ghost ibtn sm" data-action="close-modal">'+icon('x','sm')+'</button></div>'
   +'<form id="form-issue" novalidate><div class="m-body"><div class="fgrid">'
-  +'<div class="field full combo"><label>Экземпляр (в наличии) <em>*</em></label><div class="combo-box">'+icon('search','sm')+'<input class="input combo-input" id="cb-copy" autocomplete="off" placeholder="Инв. №, заглавие, автор…" value="'+(pc?esc(pc.inv+' · '+bookById(pc.bookId).title):'')+'"'+(!pc?' autofocus':'')+'></div><input type="hidden" id="issue-copy" value="'+(pc?pc.id:'')+'"><div class="combo-list" id="cl-copy"></div><div class="ferr" id="err-copy"></div></div>'
+  +'<div class="field full combo"><label>Экземпляр (в наличии) <em>*</em></label><div class="combo-box">'+icon('search','sm')+'<input class="input combo-input" id="cb-copy" autocomplete="off" placeholder="Инв. №, заглавие, автор…" value="'+(pc?esc(pc.inv+' · '+(bookById(pc.bookId)?.title||'')):'')+'"'+(!pc?' autofocus':'')+'></div><input type="hidden" id="issue-copy" value="'+(pc?pc.id:'')+'"><div class="combo-list" id="cl-copy"></div><div class="ferr" id="err-copy"></div></div>'
   +'<div class="field"><label>ФИО читателя <em>*</em></label><input class="input" id="is-name" list="dl-names" placeholder="Фамилия Имя"'+(pc?' autofocus':'')+'><datalist id="dl-names">'+names.map(n=>'<option>'+esc(n)+'</option>').join('')+'</datalist><div class="ferr" id="err-name">Укажите ФИО</div></div>'
   +'<div class="field"><label>Класс / роль <em>*</em></label><input class="input" id="is-cls" list="dl-cls" placeholder="9-а или учитель"><datalist id="dl-cls">'+S.dict.classes.map(c=>'<option>'+esc(c)+'</option>').join('')+'</datalist><div class="fhint" id="is-type-hint"></div><div class="ferr" id="err-cls">Укажите класс</div></div>'
   +'<div class="field"><label>Дата выдачи</label><input class="input" id="is-date" type="date" value="'+isoDate(Date.now())+'" max="'+isoDate(Date.now())+'"></div>'
@@ -1917,7 +1920,7 @@ async function submitBatch(){
   const batch={id:'bt'+uid(),no,name:b.name,cls:b.cls,type,issued,days:b.days,due,note:b.note,createdAt:Date.now()};
   const created=[],short=[];const I=index();
   for(const l of b.lines){
-    const av=I.availList.get(l.bookId)||[];
+    const av=(I.availList.get(l.bookId)||[]).slice();
     const take=av.slice(0,l.qty);
     if(take.length<l.qty)short.push((bookById(l.bookId)?.title||'')+' ('+(l.qty-take.length)+')');
     for(const c of take){
@@ -1925,6 +1928,7 @@ async function submitBatch(){
       const loan={id:'l'+uid(),copyId:c.id,name:b.name,cls:b.cls,type,issued,days:b.days,due,returned:null,order,batchId:batch.id,outcome:null,note:b.note};
       S.loans.push(loan);created.push(loan.id);
       hist.push(loan);I.active.set(c.id,loan);I.status.set(c.id,'issued');
+      const list=I.availList.get(c.bookId);if(list){const at=list.indexOf(c);if(at>=0)list.splice(at,1)}
     }
     if(created.length%300===0){busySet(created.length/Math.max(1,total),'Выдано '+created.length);await nextTick()}
   }
@@ -1936,7 +1940,6 @@ async function submitBatch(){
     undo:()=>{const set=new Set(created);S.loans=S.loans.filter(l=>!set.has(l.id));S.batches=S.batches.filter(x=>x.id!==batch.id);invalidate();refresh();toast('Выдача комплекта отменена',{type:'info',ic:'undo',timeout:2600})}});
   openBatchDetail(batch.id);
 }
-let batchList=null;
 function openBatchDetail(id){
   const b=batchById(id);if(!b)return;const ls=batchLoans(id),state=batchState(b),ed=can('edit');
   openModal('<div class="m-head"><div><h3>Комплект '+esc(b.no)+'</h3><p>'+esc(b.name)+' · '+esc(b.cls)+' · выдан '+fmtD(b.issued)+' · до '+fmtD(b.due)+'</p></div><button class="btn ghost ibtn sm" data-action="close-modal">'+icon('x','sm')+'</button></div>'
@@ -2054,17 +2057,19 @@ function bulkDelete(){
   if(!ok.length){toast('Все выбранные экземпляры на руках',{type:'warn'});return}
   openConfirm({title:'Удалить '+ok.length+' '+plural(ok.length,'экземпляр','экземпляра','экземпляров')+'?',danger:true,label:'Удалить',
     text:'Вместе с экземплярами удаляются их истории выдач.'+(skip.length?' '+skip.length+' на руках останутся.':'')+' Действие можно отменить.',
-    async onOk(){
+    onOk(){
       busyStart('Удаление');
-      const ids=new Set(ok.map(c=>c.id));
-      const cap=ok.map(c=>({c,idx:S.copies.findIndex(x=>x.id===c.id),ls:loansCopy(c.id).slice()})).sort((a,b)=>a.idx-b.idx);
-      const loanIds=new Set();cap.forEach(x=>x.ls.forEach(l=>loanIds.add(l.id)));
-      cap.slice().sort((a,b)=>b.idx-a.idx).forEach(x=>S.copies.splice(x.idx,1));
-      S.loans=S.loans.filter(l=>!loanIds.has(l.id));
-      U.catalog.sel.clear();invalidate();
-      audit('delete-copy','Массовое удаление: '+cap.length+' экз.');refresh();busyEnd();
-      toast('Удалено: <b>'+cap.length+'</b>'+(skip.length?' · пропущено '+skip.length:''),{type:'danger',ic:'trash',timeout:7000,
-        undo:()=>{cap.forEach(x=>{S.copies.splice(Math.min(x.idx,S.copies.length),0,x.c);S.loans.push(...x.ls)});invalidate();refresh();toast('Восстановлено',{type:'info',ic:'undo',timeout:2400})}})}});
+      setTimeout(()=>{
+        const cap=ok.map(c=>({c,idx:S.copies.findIndex(x=>x.id===c.id),ls:loansCopy(c.id).slice()})).sort((a,b)=>a.idx-b.idx);
+        const loanIds=new Set();cap.forEach(x=>x.ls.forEach(l=>loanIds.add(l.id)));
+        cap.slice().sort((a,b)=>b.idx-a.idx).forEach(x=>S.copies.splice(x.idx,1));
+        S.loans=S.loans.filter(l=>!loanIds.has(l.id));
+        U.catalog.sel.clear();invalidate();
+        audit('delete-copy','Массовое удаление: '+cap.length+' экз.');refresh();busyEnd();
+        toast('Удалено: <b>'+cap.length+'</b>'+(skip.length?' · пропущено '+skip.length:''),{type:'danger',ic:'trash',timeout:7000,
+          undo:()=>{cap.forEach(x=>{S.copies.splice(Math.min(x.idx,S.copies.length),0,x.c);S.loans.push(...x.ls)});invalidate();refresh();toast('Восстановлено',{type:'info',ic:'undo',timeout:2400})}});
+      },30);
+    }});
 }
 function bulkStatus(){
   if(!guardEdit())return;
@@ -2120,8 +2125,7 @@ async function parseRowsChunked(aoa,onProgress){
     const tsRaw=cell(0);
     const entry={rowNum:rn,inv,recordNo:String(cell(1)).trim(),ts:typeof tsRaw==='number'?fmtTsMicro(serialToMs(tsRaw)):String(tsRaw).trim()||fmtTsMicro(Date.now()),
       raw,rawRow:Array.from({length:14},(_,i)=>String(cell(i)??'')),bookFields:parseBiblio(raw),loans,base};
-    if(seen.has(inv)){entry.dupOf=seen.get(inv).rowNum}
-    else seen.set(inv,entry);
+    if(seen.has(inv))entry.dupOf=seen.get(inv).rowNum;else seen.set(inv,entry);
     out.entries.push(entry);
     if(r%400===399){onProgress&&onProgress(r/aoa.length,'Разобрано строк: '+r);await nextTick()}
   }
@@ -2154,35 +2158,29 @@ async function applyPlanChunked(plan,mode){
   if(mode==='replace'){books=[];copies=[];loans=[]}
   else{books=S.books.slice();copies=S.copies.slice();loans=S.loans.slice()}
   const rawMap=new Map();for(const b of books)if(!rawMap.has(b.raw))rawMap.set(b.raw,b);
-  const invMap=new Map();for(const c of copies)invMap.set(c.inv,c);
-  const keepLoans=mode==='replace'?null:new Map();
+  const invIdx=new Map();for(let i=0;i<copies.length;i++)invIdx.set(copies[i].inv,i);
+  const replacedIds=new Set(),newLoans=[];
   let added=0,updated=0,loanN=0;
   for(let i=0;i<plan.entries.length;i++){
     if(xlCancelled)throw new Error('cancelled');
     const e=plan.entries[i];
     let book=rawMap.get(e.raw);
     if(!book){book={id:'b'+uid(),...e.bookFields,subject:'Художественная литература',grade:'',umk:'—',price:0,note:'',raw:e.raw,rawDirty:false,autoParsed:true,createdAt:Date.now()};books.push(book);rawMap.set(e.raw,book)}
-    let copy=invMap.get(e.inv);
-    if(copy){
-      if(mode!=='replace'){copy={...copy};const at=copies.indexOf(invMap.get(e.inv));copies[at]=copy}
-      Object.assign(copy,{bookId:book.id,recordNo:e.recordNo,ts:e.ts,rawRow:e.rawRow,status:e.base});
-      if(keepLoans)keepLoans.set(copy.id,true);
-      updated++;
-    }else{copy={id:'c'+uid(),inv:e.inv,recordNo:e.recordNo,bookId:book.id,status:e.base,ts:e.ts,rawRow:e.rawRow,order:copies.length};copies.push(copy);invMap.set(e.inv,copy);added++}
-    for(let k=0;k<e.loans.length;k++){loans.push({id:'l'+uid(),copyId:copy.id,...e.loans[k],order:k,batchId:null});loanN++}
-    if(i%300===299){busySet(i/plan.entries.length,'Экземпляров: '+i);await nextTick()}
+    let copy;const at=invIdx.get(e.inv);
+    if(at!=null){
+      copy={...copies[at],bookId:book.id,recordNo:e.recordNo,ts:e.ts,rawRow:e.rawRow,status:e.base};
+      copies[at]=copy;replacedIds.add(copy.id);updated++;
+    }else{
+      copy={id:'c'+uid(),inv:e.inv,recordNo:e.recordNo,bookId:book.id,status:e.base,ts:e.ts,rawRow:e.rawRow,order:copies.length};
+      invIdx.set(e.inv,copies.length);copies.push(copy);added++;
+    }
+    for(let k=0;k<e.loans.length;k++){newLoans.push({id:'l'+uid(),copyId:copy.id,...e.loans[k],order:k,batchId:null});loanN++}
+    if(i%300===299){busySet(i/plan.entries.length,'Экземпляров: '+(i+1));await nextTick()}
   }
-  if(keepLoans)loans=loans.filter(l=>!keepLoans.has(l.copyId)||l._new);
-  if(mode!=='replace'){
-    const replaced=new Set(plan.entries.filter(e=>e.update).map(e=>e.inv));
-    const oldIds=new Set();
-    for(const c of S.copies)if(replaced.has(c.inv))oldIds.add(c.id);
-    const newLoans=loans.filter(l=>!S.loans.some(x=>x.id===l.id));
-    loans=S.loans.filter(l=>!oldIds.has(l.copyId)).concat(newLoans);
-  }
+  if(replacedIds.size)loans=loans.filter(l=>!replacedIds.has(l.copyId));
+  loans=loans.concat(newLoans);
   S.books=books;S.copies=copies;S.loans=loans;
-  U.catalog.sel.clear();invalidate();
-  readersSync();
+  U.catalog.sel.clear();invalidate();readersSync();
   return{snap,added,updated,loanN};
 }
 function readersSync(){
@@ -2283,7 +2281,7 @@ async function exportSheets(fname,sheets){
   const blob=xlsxWrite(sheets.map(s=>({name:s.name,rows:s.aoa,cols:(s.aoa[0]||[]).map(()=>24)})));
   downloadBlob(fname,blob);busyEnd();return true;
 }
-async function exportSample(){
+function exportSample(){
   const rows=DEMO_AOA();for(let r=2;r<=rows.length;r++){rows[r-1][8]={f:'G'+r+'+H'+r};rows[r-1][10]={f:'TODAY()'}}
   downloadBlob('obrazets-kartoteki.xlsx',xlsxWrite([{name:SHEET,rows,cols:XW}]));
   audit('export','Скачан образец картотеки A–N');save();toast('Образец скачан — его можно импортировать обратно',{ic:'download'});
@@ -2374,16 +2372,17 @@ async function slibxImportFile(file){
       if(users&&users.length)S.users=users;if(classes)S.dict=classes;if(aud)S.audit=aud.concat(S.audit).slice(0,1200);
       normalize(S);if(!userById(S.session))S.session=S.users.find(u=>u.role==='admin')?.id||S.users[0].id;
     }else{
-      const bIds=new Set(S.books.map(b=>b.id));books.forEach(b=>{if(bIds.has(b.id))Object.assign(S.books.find(x=>x.id===b.id),b);else S.books.push(b)});
+      const bById=new Map(S.books.map(b=>[b.id,b]));
+      books.forEach(b=>{const ex=bById.get(b.id);if(ex)Object.assign(ex,b);else{S.books.push(b);bById.set(b.id,b)}});
       const byId=new Map(S.copies.map(c=>[c.id,c])),byInv=new Map(S.copies.map(c=>[c.inv,c]));
       copies.forEach(c=>{const ex=byId.get(c.id)||byInv.get(c.inv);
         if(ex){if(ex.id!==c.id||ex.inv!==c.inv){rep.conflicts.push('Конфликт UUID/инв. '+c.inv+' — обновлён существующий');Object.assign(ex,{...c,id:ex.id})}else Object.assign(ex,c)}
         else{S.copies.push(c);byId.set(c.id,c);byInv.set(c.inv,c)}});
-      const lIds=new Set(S.loans.map(l=>l.id)),cIds=new Set(S.copies.map(c=>c.id));
+      const lById=new Map(S.loans.map(l=>[l.id,l])),cIds=new Set(S.copies.map(c=>c.id));
       loans.forEach(l=>{if(!cIds.has(l.copyId)){rep.conflicts.push('Выдача '+l.id+' пропущена: нет экземпляра');return}
-        if(lIds.has(l.id))Object.assign(S.loans.find(x=>x.id===l.id),l);else S.loans.push(l)});
-      batches.forEach(b=>{if(!S.batches.some(x=>x.id===b.id))S.batches.push(b)});
-      readers.forEach(r=>{if(!S.readers.some(x=>norm(x.name)===norm(r.name)))S.readers.push(r)});
+        const ex=lById.get(l.id);if(ex)Object.assign(ex,l);else{S.loans.push(l);lById.set(l.id,l)}});
+      const btIds=new Set(S.batches.map(b=>b.id));batches.forEach(b=>{if(!btIds.has(b.id)){S.batches.push(b);btIds.add(b.id)}});
+      const rNames=new Set(S.readers.map(x=>norm(x.name)));readers.forEach(r=>{if(!rNames.has(norm(r.name))){S.readers.push(r);rNames.add(norm(r.name))}});
       if(users)users.forEach(u=>{const ex=userById(u.id);if(ex){const keep=ex.pass;Object.assign(ex,u);if(!u.pass)ex.pass=keep}else S.users.push(u)});
       if(classes)['classes','subjects','umk'].forEach(k=>(classes[k]||[]).forEach(v=>{if(!S.dict[k].includes(v))S.dict[k].push(v)}));
       normalize(S);
@@ -2475,7 +2474,6 @@ function viewsRow(){
 }
 let catVL=null;
 function vCatalog(){
-  const I=index();
   const pubs=[...new Set(S.books.map(b=>b.publisher).filter(Boolean))].sort(COL.compare).slice(0,300);
   const grades=[...new Set(S.books.map(b=>b.grade).filter(Boolean))].sort(COLN.compare);
   return'<header class="vhead rise"><div><div class="eyebrow">'+icon('books','xs')+'Фонд · '+S.books.length+' записей · '+S.copies.length+' экземпляров</div><h1>Каталог фонда</h1><p>Виртуальный список: в DOM только видимые строки, поэтому 3 000+ экземпляров прокручиваются плавно. Поиск, фильтры и сортировка работают по индексу.</p></div>'
@@ -2555,7 +2553,7 @@ function catBuild(){
   syncSelAll();bulkRender();
 }
 function catRefresh(keepScroll){
-  if(!catVL){catBuild();return}
+  if(!catVL||catVL.destroyed){catBuild();return}
   const list=catList();U.catalog.vis=list;
   const rc=$('#res-count');if(rc)rc.innerHTML='Найдено <b>'+list.length+'</b> из '+S.copies.length+' экземпляров';
   catVL.setItems(list,keepScroll);syncSelAll();bulkRender();
@@ -2574,7 +2572,7 @@ function bulkRender(){
 }
 function toggleSel(id,on){
   if(on)U.catalog.sel.add(id);else U.catalog.sel.delete(id);
-  const el=catVL?.port.querySelector('[data-id="'+id+'"]');
+  const el=catVL&&!catVL.destroyed?catVL.port.querySelector('[data-id="'+id+'"]'):null;
   if(el)el.classList.toggle('sel',on);
   syncSelAll();bulkRender();
 }
@@ -2587,7 +2585,7 @@ function lnList(){
   else if(c.tab==='soon')list=I.activeArr.filter(l=>{const d=daysLeft(l);return d>=0&&d<=3});
   else if(c.tab==='returned')list=S.loans.filter(l=>l.returned);
   else list=S.loans;
-  let out=list;
+  let out;
   if(c.type!=='all'||nq){
     out=[];
     for(const l of list){
@@ -2643,7 +2641,7 @@ function lnBuild(){
     if(!S.batches.length){host.className='card';host.innerHTML=emptyBlock('Комплектов пока нет','Выдайте учебники на класс одной операцией.','<button class="btn amber" data-action="open-batch">'+icon('box','sm')+'Выдать комплект</button>');return}
     host.className='';
     batchVL=new VList(host,{gt:'gt-loan',height:'clamp(320px,62vh,800px)',over:4,
-      head:'<span>Комплект / книга</span><span>Получатель</span><span>Выдан</span><span class="c-days">Дней</span><span>Срок</span><span style="text-align:right">Действия</span>',
+      head:'<span>Комплект</span><span>Получатель</span><span>Выдан</span><span class="c-days">Дней</span><span>Срок</span><span style="text-align:right">Действия</span>',
       countText:n=>n+' '+plural(n,'комплект','комплекта','комплектов'),
       render:b=>{const st=batchState(b);
         if(isNarrow())return'<div class="g-row'+(st.st==='overdue'?' over':'')+'" data-action="open-batch-detail" data-id="'+b.id+'"><div class="g-mob"><span class="fic" style="--fc:var(--violet)">'+icon('box','sm')+'</span>'
@@ -2776,7 +2774,7 @@ function nfBuild(){
   notifVL=new VList(host,{gt:'gt-notif',height:'clamp(300px,60vh,720px)',over:5,
     head:'<span>Когда</span><span>Вид</span><span>Событие</span><span>Срок</span><span></span>',
     countText:n=>n+' '+plural(n,'уведомление','уведомления','уведомлений'),
-    render:n=>{const l=S.loans.find(x=>x.id===n.loanId),c=l&&copyById(l.copyId),k=NKIND[n.kind];
+    render:n=>{const l=S.loans.find(x=>x.id===n.loanId),c=l&&copyById(l.copyId),k=NKIND[n.kind]||NKIND.overN;
       const pill='<span class="pill'+(n.kind.startsWith('over')?' hot':'')+'" style="--pc:var('+k.c+')">'+k.n+'</span>';
       if(isNarrow())return'<div class="g-row" data-action="'+(c?'open-copy':'')+'" data-id="'+(c?c.id:'')+'" style="'+(n.read?'opacity:.62':'')+'"><div class="g-mob"><span class="fic" style="--fc:var('+k.c+')">'+icon('bell','sm')+'</span>'
         +'<div class="gm-main"><b>'+esc(n.text.slice(0,60))+'</b><span class="gm-sub">'+relTime(n.ts)+' · срок '+fmtD(n.due)+'</span><div class="gm-row">'+pill+'</div></div></div></div>';
@@ -2797,15 +2795,15 @@ function anRange(){const a=U.an,t=today();
 function anData(){
   const{from,to}=anRange(),a=U.an,I=index(),t=today();
   const clsF=a.cls!=='all'?norm(a.cls):null,subjF=a.subject!=='all'?a.subject:null;
-  const loans=[],byClass=new Map(),byAuthor=new Map(),byBook=new Map();
+  const loans=[],byClass=new Map(),byAuthor=new Map(),byBook=new Map(),clsCopyIds=new Set();
   let students=0,teachers=0,overAct=0,late=0;
   for(const l of S.loans){
     if(l.issued<from||l.issued>to)continue;
     if(clsF&&norm(l.cls)!==clsF)continue;
     const c=I.copy.get(l.copyId),b=c&&I.book.get(c.bookId);
     if(subjF&&(!b||b.subject!==subjF))continue;
-    loans.push(l);
-    l.type==='teacher'?teachers++:students++;
+    loans.push(l);clsCopyIds.add(l.copyId);
+    if(l.type==='teacher')teachers++;else students++;
     const isOver=(!l.returned&&t>l.due)||(l.returned&&l.returned>l.due);
     if(!l.returned&&t>l.due)overAct++;
     if(l.returned&&l.returned>l.due)late++;
@@ -2818,22 +2816,27 @@ function anData(){
       l.type==='teacher'?be.t++:be.s++;if(isOver)be.over++;
     }
   }
-  const copies=S.copies.filter(c=>{const b=I.book.get(c.bookId);
-    if(subjF&&(!b||b.subject!==subjF))return false;
-    if(clsF&&!S.loans.some(l=>l.copyId===c.id&&norm(l.cls)===clsF))return false;return true});
-  const avail=copies.reduce((a,c)=>a+(I.status.get(c.id)==='available'?1:0),0);
+  const copies=[];let avail=0;
+  for(const c of S.copies){
+    const b=I.book.get(c.bookId);
+    if(subjF&&(!b||b.subject!==subjF))continue;
+    if(clsF&&!clsCopyIds.has(c.id))continue;
+    copies.push(c);if(I.status.get(c.id)==='available')avail++;
+  }
+  const copiesByBook=new Map();for(const c of S.copies)copiesByBook.set(c.bookId,(copiesByBook.get(c.bookId)||0)+1);
   const classRows=[...byClass].map(([k,v])=>({cls:k,...v,total:v.s+v.t})).sort((a,b)=>b.total-a.total).slice(0,10);
   const authorRows=[...byAuthor].map(([k,v])=>({author:k,...v,total:v.s+v.t})).sort((a,b)=>b.total-a.total).slice(0,8);
-  const copiesByBook=new Map();for(const c of S.copies)copiesByBook.set(c.bookId,(copiesByBook.get(c.bookId)||0)+1);
   const bookRows=[...byBook.values()].map(e=>{const n=copiesByBook.get(e.b.id)||0,total=e.s+e.t;
     const av=(I.availList.get(e.b.id)||[]).length;
     return{...e,total,copies:n,avail:av,turn:n?total/n:0,share:total?Math.round(e.over/total*100):0}}).sort((a,b)=>b.total-a.total).slice(0,12);
   return{loans,students,teachers,copies,avail,overAct,late,
-    share:loans.length?Math.round((overAct+late)/loans.length*100):0,turn:copies.length?loans.length/copies.length:0,
+    share:loans.length?Math.round((overAct+late)/loans.length*100):0,
+    turn:copies.length?loans.length/copies.length:0,
     classRows,authorRows,bookRows,from,to,batches:S.batches.filter(b=>b.issued>=from&&b.issued<=to)};
 }
 function vAnalytics(){
   const d=anData(),clsList=[...new Set(S.loans.map(l=>l.cls))].sort(COLN.compare).slice(0,200);
+  const total=d.loans.length;
   const kpi=(c,v,l,s)=>'<div class="kpi card" style="--kc:var('+c+')"><b>'+v+'</b><span>'+l+'</span><span class="ks">'+s+'</span></div>';
   const maxC=Math.max(1,...d.classRows.map(r=>r.total)),maxA=Math.max(1,...d.authorRows.map(r=>r.total));
   const hues=['--g-lit','--g-lang','--g-math','--g-hist','--g-sci','--g-poet','--g-prim','--g-fairy'];
@@ -2843,9 +2846,10 @@ function vAnalytics(){
   +(U.an.preset==='custom'?'<input class="input" id="an-from" type="date" style="width:145px;height:36px" value="'+(U.an.from?isoDate(U.an.from):'')+'"><span class="faint">—</span><input class="input" id="an-to" type="date" style="width:145px;height:36px" value="'+(U.an.to?isoDate(U.an.to):'')+'">':'')
   +'<select class="select" id="an-class"><option value="all">Все классы/роли</option>'+clsList.map(c=>'<option'+(U.an.cls===c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'
   +'<select class="select" id="an-subject"><option value="all">Все предметы</option>'+S.dict.subjects.map(s=>'<option'+(U.an.subject===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>'
-  +'<div class="kpis rise" style="--d:80ms">'+kpi('--info',d.loans.length,'Выдач за период','комплектов: '+d.batches.length)
-  +kpi('--ok',d.students.length,'Ученикам','доля '+Math.round(d.students.length/Math.max(1,d.loans.length)*100)+'%')
-  +kpi('--amber',d.teachers.length,'Учителям/сотр.','по колонке E')
+  +'<div class="kpis rise" style="--d:80ms">'
+  +kpi('--info',total,'Выдач за период','комплектов: '+d.batches.length)
+  +kpi('--ok',d.students,'Ученикам','доля '+(total?Math.round(d.students/total*100):0)+'%')
+  +kpi('--amber',d.teachers,'Учителям/сотр.','доля '+(total?Math.round(d.teachers/total*100):0)+'% · по колонке E')
   +kpi('--danger',d.overAct,'Просрочено сейчас','поздних возвратов: '+d.late)
   +kpi('--teal',d.turn.toFixed(2),'Оборот экземпляра','доступно '+d.avail+' из '+d.copies.length+' · просрочки '+d.share+'%')+'</div>'
   +'<div class="g2e rise" style="--d:120ms"><div class="panel chart-panel"><h2>Выдачи по классам</h2><div class="psub">Топ-10 · просрочки подписаны справа</div>'
@@ -2853,25 +2857,25 @@ function vAnalytics(){
   +(d.classRows.length?d.classRows.map((r,i)=>'<div class="hbar-row"><span class="hl">'+esc(r.cls)+'</span><div class="hbar-track">'
     +'<div class="hbar-f" style="width:'+(r.s/maxC*100)+'%;background:var(--green);--d:'+(i*40)+'ms" data-tip="'+esc(r.cls)+': ученики '+r.s+'"></div>'
     +'<div class="hbar-f" style="width:'+(r.t/maxC*100)+'%;background:var(--brass);--d:'+(i*40+60)+'ms" data-tip="'+esc(r.cls)+': учителя '+r.t+'"></div></div>'
-    +'<span class="hv">'+r.total+(r.over?' <span style="color:var(--danger)">·'+r.over+'</span>':'')+'</span></div>').join(''):'<div class="dr-note">'+icon('info','sm')+'Нет выдач в периоде</div>')
+    +'<span class="hv">'+r.total+(r.over?' <span style="color:var(--danger)">·'+r.over+'</span>':'')+'</span></div>').join(''):'<div class="dr-note">'+icon('info','sm')+'Нет выдач в выбранном периоде</div>')
   +'<div class="tip" id="tip1"></div></div>'
   +'<div class="panel chart-panel"><h2>Топ авторов</h2><div class="psub">Подпись: ученики / учителя</div>'
   +(d.authorRows.length?d.authorRows.map((r,i)=>'<div class="hbar-row"><span class="hl">'+esc(r.author)+'</span><div class="hbar-track">'
     +'<div class="hbar-f" style="width:'+(r.s/maxA*100)+'%;background:var('+hues[i%8]+');--d:'+(i*40)+'ms" data-tip="'+esc(r.author)+': ученики '+r.s+'"></div>'
     +'<div class="hbar-f" style="width:'+(r.t/maxA*100)+'%;background:color-mix(in srgb,var('+hues[i%8]+') 45%,var(--brass));--d:'+(i*40+60)+'ms" data-tip="'+esc(r.author)+': учителя '+r.t+'"></div></div>'
-    +'<span class="hv">'+r.s+'/'+r.t+'</span></div>').join(''):'<div class="dr-note">'+icon('info','sm')+'Нет данных</div>')
+    +'<span class="hv">'+r.s+'/'+r.t+'</span></div>').join(''):'<div class="dr-note">'+icon('info','sm')+'Нет выдач в выбранном периоде</div>')
   +'<div class="tip" id="tip2"></div></div></div>'
-  +'<div class="panel rise" style="--d:160ms"><h2>Популярность книг</h2><div class="psub">Оборот = выдачи / экземпляры</div>'
+  +'<div class="panel rise" style="--d:160ms"><h2>Популярность книг</h2><div class="psub">Оборот = выдачи / экземпляры · зелёный — ученики, янтарный — учителя</div>'
   +(d.bookRows.length?'<div style="display:flex;flex-direction:column">'+d.bookRows.map(r=>'<div class="att-row" data-action="an-book" data-id="'+r.b.id+'" style="cursor:pointer">'+mini(r.b)
     +'<div class="att-main"><b>'+esc(r.b.title)+'</b><span>'+esc(r.b.author)+' · экз. '+r.copies+' / дост. '+r.avail+' · оборот '+r.turn.toFixed(2)+'</span></div>'
     +'<div class="mini-split" style="width:80px"><i style="width:'+(r.s/Math.max(1,r.total)*100)+'%;background:var(--green)"></i><i style="width:'+(r.t/Math.max(1,r.total)*100)+'%;background:var(--brass)"></i></div>'
     +'<span class="num-td">'+r.s+'/'+r.t+'</span>'
-    +(r.over?'<span class="pill hot" style="--pc:var(--danger)">'+r.over+' · '+r.share+'%</span>':'<span class="pill" style="--pc:var(--ok)">0%</span>')+'</div>').join('')+'</div>':'<div class="dr-note">'+icon('info','sm')+'Нет выдач в периоде</div>')+'</div>';
+    +(r.over?'<span class="pill hot" style="--pc:var(--danger)">'+r.over+' · '+r.share+'%</span>':'<span class="pill" style="--pc:var(--ok)">0%</span>')+'</div>').join('')+'</div>':'<div class="dr-note">'+icon('info','sm')+'Нет выдач в выбранном периоде</div>')+'</div>';
 }
 async function exportReport(){
   const d=anData();
   await exportSheets('otchet-biblioteki-'+isoDate(Date.now())+'.xlsx',[
-    {name:'Сводка',aoa:[['Показатель','Значение'],['Период',d.from===0?'всё время':fmtD(d.from)+' — '+fmtD(d.to)],['Выдач всего',d.loans.length],['Ученикам',d.students.length],['Учителям',d.teachers.length],['Комплектов',d.batches.length],['Просрочено сейчас',d.overAct],['Поздних возвратов',d.late],['Доля просрочек %',d.share],['Экземпляров',d.copies.length],['Доступно',d.avail],['Оборот',d.turn.toFixed(2)]]},
+    {name:'Сводка',aoa:[['Показатель','Значение'],['Период',d.from===0?'всё время':fmtD(d.from)+' — '+fmtD(d.to)],['Выдач всего',d.loans.length],['Ученикам',d.students],['Учителям',d.teachers],['Комплектов',d.batches.length],['Просрочено сейчас',d.overAct],['Поздних возвратов',d.late],['Доля просрочек %',d.share],['Экземпляров',d.copies.length],['Доступно',d.avail],['Оборот',d.turn.toFixed(2)]]},
     {name:'По классам',aoa:[['Класс/роль','Ученики','Учителя','Всего','Просрочки'],...d.classRows.map(r=>[r.cls,r.s,r.t,r.total,r.over])]},
     {name:'По авторам',aoa:[['Автор','Ученики','Учителя','Всего'],...d.authorRows.map(r=>[r.author,r.s,r.t,r.total])]},
     {name:'Топ книг',aoa:[['Автор','Заглавие','Ученики','Учителя','Всего','Экз.','Доступно','Оборот','Просрочки','%'],...d.bookRows.map(r=>[r.b.author,r.b.title,r.s,r.t,r.total,r.copies,r.avail,r.turn.toFixed(2),r.over,r.share])]},
@@ -3013,7 +3017,7 @@ function adminDict(){
   +'<button class="btn primary sm" data-action="save-rules">'+icon('check','xs')+'Сохранить правила</button></div></div>'
   +'<div class="panel rise" style="--d:160ms"><h2>Интерфейс и производительность</h2><div class="psub">Виртуализация списков включена всегда. Эко-режим отключает тяжёлую графику (размытые пятна, зерно, blur шапки, анимации входа).</div>'
   +'<div class="fgrid"><div class="field"><label>Режим графики</label><select class="select" id="perf-mode" style="max-width:none;width:100%">'+[['auto','Авто (по объёму данных)'],['full','Полная графика'],['eco','Эко — максимум скорости']].map(o=>'<option value="'+o[0]+'"'+(S.prefs.perf===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><div class="fhint">Сейчас активен: '+(ecoActive()?'эко':'полный')+' · записей: '+S.copies.length+' экз. / '+S.loans.length+' выдач</div></div>'
-  +'<div class="field"><label>Плотность строк</label><select class="select" id="density-mode" style="max-width:none;width:100%">'+[['comfort','Просторно (56 px)'],['compact','Плотно (46 px)']].map(o=>'<option value="'+o[0]+'"'+(S.prefs.density===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><div class="fhint">Влияет на число строк в окне и скорость отрисовки</div></div></div>'
+  +'<div class="field"><label>Плотность строк</label><select class="select" id="density-mode" style="max-width:none;width:100%">'+[['comfort','Просторно'],['compact','Плотно']].map(o=>'<option value="'+o[0]+'"'+(S.prefs.density===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><div class="fhint">Высота строки сейчас: '+effRowH()+' px</div></div></div>'
   +'<div class="pw-note">'+icon('leaf','sm')+'<span>Каталог, выдачи, читатели, уведомления и аудит отрисовывают только видимое окно (~30–40 строк вместо тысяч). Обложки в списках — лёгкие CSS-корешки; полная SVG-обложка строится только в карточке экземпляра.</span></div></div>';
 }
 function adminAudit(){
@@ -3330,7 +3334,6 @@ function vDashboard(){
   let st=0;for(const l of I.activeArr)if(l.type==='student')st++;
   const te=act-st;
   const base=new Date();base.setDate(1);base.setHours(0,0,0,0);
-  const series=[],spI=[],spO=[],spC=[],spU=[];
   const months=[];
   for(let i=7;i>=0;i--){const d=new Date(base);d.setMonth(d.getMonth()-i);const e=new Date(d);e.setMonth(e.getMonth()+1);months.push([d.getTime(),e.getTime(),MS[d.getMonth()],i===0])}
   const mAgg=months.map(()=>({s:0,t:0,o:0,n:0,u:new Set()}));
@@ -3338,11 +3341,13 @@ function vDashboard(){
     for(let i=0;i<8;i++){if(l.issued>=months[i][0]&&l.issued<months[i][1]){const a=mAgg[i];l.type==='teacher'?a.t++:a.s++;a.n++;a.u.add(norm(l.name));
       if((l.returned&&l.returned>l.due)||(!l.returned&&I.t>l.due))a.o++;break}}
   }
-  months.forEach((m,i)=>{series.push({label:m[2],s:mAgg[i].s,t:mAgg[i].t,cur:m[3]});spI.push(mAgg[i].n);spO.push(mAgg[i].o);spC.push(S.copies.length-(7-i));spU.push(mAgg[i].u.size)});
+  const series=[],spI=[],spO=[],spC=[],spU=[];
+  months.forEach((m,i)=>{series.push({label:m[2],s:mAgg[i].s,t:mAgg[i].t,cur:m[3]});spI.push(mAgg[i].n);spO.push(mAgg[i].o);spC.push(Math.max(0,S.copies.length-(7-i)));spU.push(mAgg[i].u.size)});
   const attention=I.activeArr.map(l=>({l,d:daysLeft(l)})).filter(x=>x.d<=3).sort((a,b)=>a.d-b.d).slice(0,6);
   const stat=(hue,ic,lbl,num,sub,spark,action,extra='')=>'<button class="stat card '+extra+'" style="--sc:var('+hue+')" '+action+'><div class="s-top"><span class="s-lbl">'+lbl+'</span><span class="s-ic">'+icon(ic,'sm')+'</span></div><div class="num" data-count="'+num+'">0</div><div class="s-sub">'+sub+'</div>'+sparkSVG(spark,hue)+'<span class="go">'+icon('arrow-r','sm')+'</span></button>';
-  const sc={due3:0,due0:0,over1:0,overN:0};for(const n of S.notifications)if(!n.read)sc[n.kind]++;
+  const sc={due3:0,due0:0,over1:0,overN:0};for(const n of S.notifications)if(!n.read&&sc[n.kind]!=null)sc[n.kind]++;
   const openB=S.batches.reduce((a,b)=>a+(batchState(b).n?1:0),0);
+  let availTotal=0;I.availList.forEach(v=>availTotal+=v.length);
   const wn=S.prefs.wn?'<div class="whatsnew card rise" style="--d:120ms"><h2 class="serif" style="font-size:16px;display:flex;align-items:center;gap:9px">'+icon('spark','sm')+'Что нового<button class="panel-link" data-action="wn-hide">скрыть</button></h2>'
   +'<div class="wn-grid">'
   +[['leaf','Скорость на 3 000+ книг','Виртуальные списки, индексы вместо переборов, лёгкие обложки в строках — плавная прокрутка колесом'],
@@ -3366,7 +3371,7 @@ function vDashboard(){
   +'<button class="btn '+(un?'amber':'ghost')+' sm" data-action="nav" data-section="notif" style="margin-top:auto">'+icon('bell','xs')+(un?'Непрочитанных: '+un:'Журнал уведомлений')+'</button></div></section>'
   +securityCard()+wn
   +'<section class="stats rise" style="--d:150ms">'
-  +stat('--green','books','Экземпляры фонда',S.copies.length,'записей: <b>'+S.books.length+'</b> · доступно '+[...I.availList.values()].reduce((a,x)=>a+x.length,0),spC,'data-action="nav" data-section="catalog"')
+  +stat('--green','books','Экземпляры фонда',S.copies.length,'записей: <b>'+S.books.length+'</b> · доступно '+availTotal,spC,'data-action="nav" data-section="catalog"')
   +stat('--info','swap','Активные выдачи',act,'ученики '+st+' · учителя '+te,spI,'data-action="nav" data-section="loans"')
   +stat('--danger','alert','Просрочено',over,over?'требуют внимания':'всё по плану',spO,'data-action="goto-loans" data-tab="overdue"',over?'alarm':'')
   +stat('--amber','box','Комплекты',S.batches.length,'активных: <b>'+openB+'</b>',spI,'data-action="goto-batches"')+'</section>'
@@ -3393,7 +3398,7 @@ function countUps(){
 /* ========== ROUTER / CHROME ========== */
 const SECTIONS={dashboard:['Обзор','Сводка дня'],catalog:['Каталог фонда','Виртуальный список экземпляров'],loans:['Выдачи','Выдачи, возвраты, комплекты'],readers:['Читатели','Формуляры и билеты'],notif:['Уведомления','Сроки и просрочки'],analytics:['Аналитика','Классы, авторы, популярность'],data:['Данные','Excel · SLIBX · инвентаризация'],admin:['Администрирование','Пользователи, пароли, аудит']};
 function renderView(animate){
-  killLists();
+  killLists();catVL=null;loanVL=null;batchVL=null;readVL=null;notifVL=null;auditVL=null;
   const v=$('#view');v.classList.toggle('no-anim',!animate);
   v.innerHTML={dashboard:vDashboard,catalog:vCatalog,loans:vLoans,readers:vReaders,notif:vNotif,analytics:vAnalytics,data:vData,admin:vAdmin}[U.section]();
   if(U.section==='catalog')catBuild();
@@ -3481,9 +3486,9 @@ function paletteRender(){
 }
 const closePalette=()=>{$('.gsearch').classList.remove('open');$('#gs-input').setAttribute('aria-expanded','false')};
 function paletteMove(d){const it=$$('.gs-item',$('#gs-drop'));if(!it.length)return;U.pIdx=(U.pIdx+d+it.length)%it.length;it.forEach(x=>x.classList.remove('act'));it[U.pIdx].classList.add('act');it[U.pIdx].scrollIntoView({block:'nearest'})}
-/* ========== DRAG (math-based) ========== */
+/* ========== DRAG ========== */
 function startDrag(e,grip){
-  const list=catVL;if(!list)return;
+  const list=catVL;if(!list||list.destroyed)return;
   const rowEl=grip.closest('.g-row');if(!rowEl)return;
   e.preventDefault();
   const id=rowEl.dataset.id,c=copyById(id);if(!c)return;
@@ -3491,10 +3496,9 @@ function startDrag(e,grip){
   const rh=list.rowH,rect=()=>list.scroll.getBoundingClientRect();
   const ghost=document.createElement('div');ghost.className='drag-ghost';ghost.textContent=c.inv+' · '+(bookById(c.bookId)?.title||'');
   document.body.appendChild(ghost);document.body.classList.add('dragging');rowEl.classList.add('drag-src');
-  let target=from;
+  let target=from,raf=false;
   const place=(x,y)=>{ghost.style.left=(x+14)+'px';ghost.style.top=(y-14)+'px'};place(e.clientX,e.clientY);
   list.drop.style.display='block';
-  let raf=false;
   const mv=ev=>{
     if(raf)return;raf=true;
     requestAnimationFrame(()=>{raf=false;
@@ -3503,8 +3507,7 @@ function startDrag(e,grip){
       if(ev.clientY<r.top+40)list.scroll.scrollTop-=16;
       else if(ev.clientY>r.bottom-40)list.scroll.scrollTop+=16;
       const idx=clamp(Math.floor((list.scroll.scrollTop+ev.clientY-r.top)/rh),0,items.length);
-      target=idx;
-      list.drop.style.top=(idx*rh)+'px';
+      target=idx;list.drop.style.top=(idx*rh)+'px';
     });
   };
   const clean=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',clean);
@@ -3523,8 +3526,7 @@ function startDrag(e,grip){
     audit('edit-copy','Изменён порядок строк картотеки');invalidate();save();
     catRefresh(true);toast('Свой порядок сохранён',{type:'info',ic:'grip',timeout:2200});
   };
-  const clean2=()=>clean();
-  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',clean2);
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',clean);
 }
 function bindDropzones(){
   [['xl-drop',f=>xlLoadFile(f)],['sx-drop',f=>slibxImportFile(f)]].forEach(([id,fn])=>{
@@ -3596,8 +3598,8 @@ document.addEventListener('click',e=>{
     case'bulk-export':exportXlsx(S.copies.filter(c=>U.catalog.sel.has(c.id)),'vybor-ekzemplyarov.xlsx');break;
     case'bulk-batch':{const books={};S.copies.forEach(c=>{if(U.catalog.sel.has(c.id)&&copyStatus(c)==='available')books[c.bookId]=(books[c.bookId]||0)+1});
       openBatch();U.batch.lines=Object.entries(books).map(([bookId,qty])=>({bookId,qty}));batchSyncCart();break}
-    case'bulk-clear':U.catalog.sel.clear();catVL&&catVL.paint(true);syncSelAll();bulkRender();break;
-    case'bulk-all':U.catalog.vis.forEach(c=>U.catalog.sel.add(c.id));catVL&&catVL.paint(true);syncSelAll();bulkRender();break;
+    case'bulk-clear':U.catalog.sel.clear();catVL&&!catVL.destroyed&&catVL.paint(true);syncSelAll();bulkRender();break;
+    case'bulk-all':U.catalog.vis.forEach(c=>U.catalog.sel.add(c.id));catVL&&!catVL.destroyed&&catVL.paint(true);syncSelAll();bulkRender();break;
     case'export-catalog':exportXlsx(catList(),'kartoteka-filtr-'+isoDate(Date.now())+'.xlsx');break;
     case'export-all-xlsx':exportXlsx(S.copies,'kartoteka-'+isoDate(Date.now())+'.xlsx');break;
     case'export-all-xls':exportXlsWarn();break;
@@ -3615,7 +3617,7 @@ document.addEventListener('click',e=>{
     case'batch-return':batchReturn(id);break;case'batch-renew':batchRenew(id);break;
     case'print-batch':printBatch(id);break;case'print-copy':printCopy(id);break;
     case'print-reader':printReader(t.dataset.name);break;case'print-debtors':printDebtors();break;
-    case'bt-qty':{const i=+t.dataset.i,l=U.batch.lines[i],av=availCopies(l.bookId).length;l.qty=clamp(l.qty+ +t.dataset.d,1,Math.max(1,av));batchSyncCart();break}
+    case'bt-qty':{const i=+t.dataset.i,l=U.batch.lines[i];if(!l)break;const av=availCopies(l.bookId).length;l.qty=clamp(l.qty+ +t.dataset.d,1,Math.max(1,av));batchSyncCart();break}
     case'bt-del':U.batch.lines.splice(+t.dataset.i,1);batchSyncCart();break;
     case'bt-days':{batchReadForm();U.batch.days=clamp(U.batch.days+ +t.dataset.d,1,3650);$('#bt-days').value=U.batch.days;break}
     case'bt-term':{batchReadForm();U.batch.days=+t.dataset.days;renderBatchModal();break}
@@ -3648,7 +3650,7 @@ document.addEventListener('click',e=>{
     case'an-book':{const c=S.copies.find(x=>x.bookId===id);if(c)openDrawer(c.id);break}
     case'an-preset':U.an.preset=t.dataset.p;if(t.dataset.p==='custom'&&U.an.from==null){U.an.from=today()-29*D;U.an.to=today()}renderView(false);break;
     case'notif-run':runNotifications(true);break;
-    case'notif-read':{const n=S.notifications.find(x=>x.id===id);if(n){n.read=true;save();notifVL&&notifVL.paint(true);updateNav()}break}
+    case'notif-read':{const n=S.notifications.find(x=>x.id===id);if(n){n.read=true;save();notifVL&&!notifVL.destroyed&&notifVL.paint(true);updateNav()}break}
     case'notif-readall':S.notifications.forEach(n=>n.read=true);save();renderView(false);toast('Все уведомления прочитаны',{type:'info',ic:'check'});break;
     case'set-nf':U.notif.filter=t.dataset.f;renderView(false);break;
     case'data-tab':U.data.tab=t.dataset.t;renderView(false);break;
@@ -3700,16 +3702,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const el=e.target;
   if(el.classList.contains('sel-box')){toggleSel(el.dataset.id,el.checked);return}
-  if(el.id==='sel-all'){U.catalog.vis.forEach(c=>el.checked?U.catalog.sel.add(c.id):U.catalog.sel.delete(c.id));catVL&&catVL.paint(true);bulkRender();return}
+  if(el.id==='sel-all'){U.catalog.vis.forEach(c=>el.checked?U.catalog.sel.add(c.id):U.catalog.sel.delete(c.id));catVL&&!catVL.destroyed&&catVL.paint(true);bulkRender();return}
   const m={'cat-status':'status','cat-cls':'cls','cat-subject':'subject','cat-publisher':'publisher','cat-sort':'sort'};
   if(m[el.id]){U.catalog[m[el.id]]=el.value;catRefresh();return}
-  if(el.id==='loan-sort'){U.loans.sort=el.value;loanVL&&loanVL.setItems(lnList());return}
-  if(el.id==='nf-kind'){U.notif.kind=el.value;notifVL&&notifVL.setItems(notifList());return}
+  if(el.id==='loan-sort'){U.loans.sort=el.value;loanVL&&!loanVL.destroyed&&loanVL.setItems(lnList());return}
+  if(el.id==='nf-kind'){U.notif.kind=el.value;notifVL&&!notifVL.destroyed&&notifVL.setItems(notifList());return}
   if(el.id==='an-class'){U.an.cls=el.value;renderView(false);return}
   if(el.id==='an-subject'){U.an.subject=el.value;renderView(false);return}
   if(el.id==='an-from'){U.an.from=el.value?d0(new Date(el.value+'T12:00:00').getTime()):null;renderView(false);return}
   if(el.id==='an-to'){U.an.to=el.value?d0(new Date(el.value+'T12:00:00').getTime()):null;renderView(false);return}
-  if(el.id==='au-type'){U.admin.auType=el.value;auditVL&&auditVL.setItems(auditList());return}
+  if(el.id==='au-type'){U.admin.auType=el.value;auditVL&&!auditVL.destroyed&&auditVL.setItems(auditList());return}
   if(el.id==='xl-skip'){U.data.xl.skip=el.checked;renderView(false);return}
   if(el.id==='xl-merge'){U.data.xl.mergeDup=el.checked;xlReparse();renderView(false);return}
   if(el.id==='perf-mode'){S.prefs.perf=el.value;save();applyPerf();renderView(false);return}
@@ -3718,15 +3720,15 @@ document.addEventListener('change',e=>{
   if(el.id==='sec-lock'){sec().autoLockMin=clamp(+el.value||0,0,120);audit('policy','Автоблокировка: '+sec().autoLockMin+' мин');save();renderView(false);return}
   if(el.id==='sec-req'){sec().requireAllPasswords=el.checked;audit('policy','Запрет входа без пароля: '+(el.checked?'вкл':'выкл'));save();renderView(false);return}
   if(el.id==='sec-hide'){sec().hideNames=el.checked;audit('policy','Скрытие имён: '+(el.checked?'вкл':'выкл'));save();renderView(false);return}
-  if(el.dataset.qty!=null){const i=+el.dataset.qty,l=U.batch.lines[i];l.qty=clamp(+el.value||1,1,Math.max(1,availCopies(l.bookId).length));batchSyncCart();return}
+  if(el.dataset.qty!=null){const i=+el.dataset.qty,l=U.batch.lines[i];if(l){l.qty=clamp(+el.value||1,1,Math.max(1,availCopies(l.bookId).length));batchSyncCart()}return}
   if(el.id==='dr-status'){const c=copyById(el.dataset.id);if(c&&guardEdit()){const old=c.status;c.status=el.value;
     audit('status','Статус инв. '+c.inv+': '+CST[old].n+' → '+CST[c.status].n);invalidate();refresh();
     toast('Статус: <b>'+CST[c.status].n+'</b>',{ic:'refresh',timeout:5000,undo:()=>{c.status=old;invalidate();refresh();toast('Статус восстановлен',{type:'info',ic:'undo',timeout:2200})}})}return}
 });
 const catQ=debounce(()=>{U.catalog.q=$('#cat-q')?.value||'';catRefresh()},130);
-const lnQ=debounce(()=>{U.loans.q=$('#loan-q')?.value||'';loanVL&&loanVL.setItems(lnList())},150);
-const rdQ=debounce(()=>{U.readers.q=$('#rd-q')?.value||'';readVL&&readVL.setItems(readersList())},150);
-const auQ=debounce(()=>{U.admin.auQ=$('#au-q')?.value||'';auditVL&&auditVL.setItems(auditList())},180);
+const lnQ=debounce(()=>{U.loans.q=$('#loan-q')?.value||'';loanVL&&!loanVL.destroyed&&loanVL.setItems(lnList())},150);
+const rdQ=debounce(()=>{U.readers.q=$('#rd-q')?.value||'';readVL&&!readVL.destroyed&&readVL.setItems(readersList())},150);
+const auQ=debounce(()=>{U.admin.auQ=$('#au-q')?.value||'';auditVL&&!auditVL.destroyed&&auditVL.setItems(auditList())},180);
 document.addEventListener('input',e=>{
   const el=e.target;
   if(el.id==='cat-q')catQ();
@@ -3785,7 +3787,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.id==='cb-copy'){
     const l=$('#cl-copy'),open=l&&l.classList.contains('open');
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)comboRenderCopy(e.target.value);comboMove(e.key==='ArrowDown'?1:-1);return}
-    if(e.key==='Enter'&&open){e.preventDefault();($('.combo-item.act',l)||$('.combo-item',l))?.click();return;}
+    if(e.key==='Enter'&&open){e.preventDefault();($('.combo-item.act',l)||$('.combo-item',l))?.click();return}
     if(e.key==='Escape'&&open){l.classList.remove('open');return}
   }
   if(e.target.id==='gs-input'){
@@ -3845,9 +3847,10 @@ window.addEventListener('scroll',()=>{U.lastAct=Date.now();if(sRaf)return;sRaf=t
 window.addEventListener('keydown',()=>{U.lastAct=Date.now()},{passive:true});
 let rsTimer=0,lastNarrow=isNarrow();
 window.addEventListener('resize',()=>{clearTimeout(rsTimer);rsTimer=setTimeout(()=>{
+  applyPerf();
   const n=isNarrow();
   if(n!==lastNarrow){lastNarrow=n;renderView(false)}
-  else U.lists.forEach(l=>{l.applyHeight();l.paint(true)});
+  else U.lists.forEach(l=>{if(!l.destroyed){l.applyHeight();l.paint(true)}});
 },180)},{passive:true});
 /* ========== INIT ========== */
 applyTheme(S.prefs.theme==='dark'?'dark':'light',false);
