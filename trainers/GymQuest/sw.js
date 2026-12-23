@@ -1,5 +1,5 @@
 /* GymQuest service worker: офлайн-оболочка + уведомления */
-const CACHE = 'gymquest-v6';
+const CACHE = 'gymquest-v7';
 const ASSETS = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
