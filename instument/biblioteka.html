@@ -106,6 +106,11 @@ kbd{font-family:var(--font-mono);font-size:10.5px;border:1px solid var(--line2);
 .savechip.err{color:#f2a49b}
 .sb-reset{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--sb-muted);padding:3px 6px;border-radius:7px}
 .sb-reset:hover{color:var(--sb-accent)}
+.sb-credit{margin-top:9px;padding-top:9px;border-top:1px solid var(--sb-line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px}
+.sb-credit>span{color:var(--sb-muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600;font-size:9px}
+.sb-credit a{display:inline-flex;align-items:center;gap:4px;color:var(--sb-accent);font-weight:600;text-decoration:none;padding:2px 4px;border-radius:6px}
+.sb-credit a:hover{text-decoration:underline}
+.sb-credit a .ic{width:12px;height:12px}
 #sb-scrim{position:fixed;inset:0;z-index:55;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .25s}
 #sb-scrim.show{opacity:1;pointer-events:auto}
 /* topbar */
@@ -196,7 +201,7 @@ kbd{font-family:var(--font-mono);font-size:10.5px;border:1px solid var(--line2);
 .tgl b{color:var(--text);font-weight:600;font-size:12.5px;display:block}
 .tgl small{display:block;font-size:10.5px;color:var(--faint)}
 /* layout */
-#view{flex:1;width:100%;max-width:1340px;margin:0 auto;padding:22px clamp(12px,2.6vw,26px) 50px;outline:none}
+#view{flex:1;width:100%;max-width:1340px;margin:0 auto;padding:22px clamp(12px,2.6vw,26px) 30px;outline:none}
 .rise{animation:rise .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--sh1)}
@@ -211,6 +216,14 @@ kbd{font-family:var(--font-mono);font-size:10.5px;border:1px solid var(--line2);
 .va{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .g2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:14px}
 .g2e{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+/* app footer */
+.app-foot{border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 55%,transparent);margin-top:6px}
+.af-inner{max-width:1340px;margin:0 auto;padding:15px clamp(12px,2.6vw,26px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
+.af-inner .af-l{display:flex;align-items:center;gap:8px;min-width:0}
+.af-inner .af-l svg{width:20px;height:20px;flex:none;color:var(--green)}
+.af-author{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-weight:600;text-decoration:none;padding:6px 12px;border:1px solid var(--line2);border-radius:99px;background:var(--surface);transition:.16s}
+.af-author:hover{border-color:var(--brass);color:var(--amber);box-shadow:0 0 0 3px var(--glow-a)}
+.af-author .ic{width:14px;height:14px}
 /* dashboard */
 .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:16px}
 .hero-left{padding:4px 2px}
@@ -659,7 +672,7 @@ textarea.input{height:auto;min-height:62px;padding:8px 10px;resize:vertical;line
   .stat .num{font-size:26px}.spark{width:56px;opacity:.6}#drawer{border-radius:0}
   .fgrid{grid-template-columns:1fr}#toasts{right:9px;left:9px;bottom:9px;width:auto}
   .m-body,.m-head,.m-foot{padding-left:14px;padding-right:14px}.dr-cover{width:100px}
-  .lock-card{padding:18px}
+  .lock-card{padding:18px}.af-inner{justify-content:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -717,6 +730,7 @@ textarea.input{height:auto;min-height:62px;padding:8px 10px;resize:vertical;line
 <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-9 6-15 16-16 0 10-5 16-13 16H4z"/><path d="M4 20c3-5 6-8 10-10"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M11 6l1-1a4 4 0 0 1 6 6l-1 1"/><path d="M13 18l-1 1a4 4 0 0 1-6-6l1-1"/></symbol>
 </svg>
 
 <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
@@ -751,6 +765,7 @@ textarea.input{height:auto;min-height:62px;padding:8px 10px;resize:vertical;line
       <span class="offchip" title="Ни CDN, ни сервера. Все данные и пароли — только в этом браузере."><svg class="ic xs"><use href="#i-wifi-off"/></svg>офлайн</span>
       <span class="savechip" id="save-chip"></span>
       <button class="sb-reset" data-action="reset-data"><svg class="ic xs"><use href="#i-refresh"/></svg>Сброс</button></div>
+    <div class="sb-credit"><span>Автор</span><a href="https://vk.ru/archigpt" target="_blank" rel="noopener noreferrer">vk.ru/archigpt<svg class="ic"><use href="#i-arrow-r"/></svg></a></div>
   </div>
 </aside>
 <div id="sb-scrim" data-action="close-sb"></div>
@@ -772,6 +787,12 @@ textarea.input{height:auto;min-height:62px;padding:8px 10px;resize:vertical;line
     <button class="btn primary" id="btn-issue-top" data-action="open-issue" title="Выдать экземпляр (N)"><svg class="ic sm"><use href="#i-swap"/></svg><span>Выдать</span></button>
   </header>
   <main id="view" tabindex="-1"></main>
+  <footer class="app-foot">
+    <div class="af-inner">
+      <span class="af-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>© 2026 Школьная библиотека · офлайн-картотека фонда</span>
+      <a class="af-author" href="https://vk.ru/archigpt" target="_blank" rel="noopener noreferrer">Автор: vk.ru/archigpt<svg class="ic"><use href="#i-arrow-r"/></svg></a>
+    </div>
+  </footer>
 </div>
 
 <div id="dr-scrim" data-action="close-drawer"></div>
@@ -3193,7 +3214,7 @@ function renderLock(){
         +(x.id===u.id?'<span style="color:var(--ok)">'+icon('check','sm')+'</span>':icon(x.pass?'lock':'unlock','xs'))+'</button>'}).join('')+'</div>':'');
   }
   $('#lock-screen').innerHTML='<div class="lock-deco" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div><div class="lock-card'+(U.lockErr?' shake':'')+'">'+brand+body
-   +'<div class="lock-foot">'+icon('shield','xs')+'<span>Пароли: '+(HAS_SUBTLE?'PBKDF2-HMAC-SHA256, 210 000 итераций':'SHA-256, 24 000 итераций')+' с индивидуальной солью. Приложение офлайн, без сервера.</span></div></div>';
+   +'<div class="lock-foot">'+icon('shield','xs')+'<span>Пароли: '+(HAS_SUBTLE?'PBKDF2-HMAC-SHA256, 210 000 итераций':'SHA-256, 24 000 итераций')+' с индивидуальной солью · Автор: <a href="https://vk.ru/archigpt" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:600;text-decoration:none">vk.ru/archigpt</a></span></div></div>';
   clearInterval(U.lockTimer);U.lockTimer=null;
   if(cool>0)U.lockTimer=setInterval(()=>{
     const left=Math.ceil((u.lockUntil-Date.now())/1000);
