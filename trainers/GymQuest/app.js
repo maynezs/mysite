@@ -20,6 +20,10 @@ const getEx=id=>EX[id]||HOME_EX[id];
 const eqOf=m=>eqById(m.eq)||HOME_EQ;
 const isHomeEx=id=>!!HOME_EX[id];
 const isBeginner=()=>!S?.tests||S.tests.level==='beginner';
+const isPush=id=>getEx(id)?.push!==undefined;
+const pushStep=()=>clamp(S?.progress?.pushStep??0,0,3);
+const pushId=()=>PUSH_IDS[pushStep()];
+const homePushId=()=>pushStep()<=1?'push_knee':'push_floor';
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}};
 
 /* ---------- icons ---------- */
@@ -76,7 +80,8 @@ const EART={
   pull:'<path d="M12 8h40" stroke-width="4"/><path d="M32 8v8" stroke-width="3.5"/><path d="M18 16h28" stroke-width="4"/><path d="m18 16-4 6M46 16l4 6" stroke-width="3.5"/><rect x="22" y="38" width="20" height="6" rx="3" fill="var(--violet)" stroke="none"/><path d="M32 44v8M20 52h24" stroke-width="3.5"/><circle cx="32" cy="30" r="4" fill="currentColor" stroke="none"/>',
   db:'<g stroke-width="3.5"><path d="M14 20v24M26 20v24M8 26v12M32 26v12M14 32h12"/></g><rect x="36" y="30" width="22" height="8" rx="4" fill="var(--lime)" stroke="none" transform="rotate(-20 47 34)"/><circle cx="38" cy="39" r="5" fill="var(--lime)" stroke="none"/><circle cx="56" cy="32" r="5" fill="var(--lime)" stroke="none"/>',
   smith:'<path d="M10 6v46M54 6v46" stroke-width="4"/><path d="M10 6h44" stroke-width="4"/><path d="M6 26h52" stroke-width="3.5"/><rect x="14" y="21" width="6" height="10" rx="2" fill="var(--blue)" stroke="none"/><rect x="44" y="21" width="6" height="10" rx="2" fill="var(--blue)" stroke="none"/><path d="M14 40h8M42 40h8" stroke-width="3.5"/><circle cx="32" cy="34" r="4" fill="currentColor" stroke="none"/><path d="M32 38v8l-5 6M32 46l5 6" stroke-width="3"/>',
-  push:'<path d="M6 46h52" stroke-width="3.5"/><circle cx="46" cy="24" r="5" fill="var(--green)" stroke="none"/><path d="M42 28 24 34l-12 4" stroke-width="4"/><path d="M24 34v10M30 32l6 12" stroke-width="3.5"/><path d="M12 38l-4 6" stroke-width="3.5"/>'
+  push:'<path d="M6 46h52" stroke-width="3.5"/><circle cx="46" cy="24" r="5" fill="var(--green)" stroke="none"/><path d="M42 28 24 34l-12 4" stroke-width="4"/><path d="M24 34v10M30 32l6 12" stroke-width="3.5"/><path d="M12 38l-4 6" stroke-width="3.5"/>',
+  pushup:'<path d="M6 46h52" stroke-width="3.5"/><circle cx="48" cy="20" r="5" fill="var(--amber)" stroke="none"/><path d="M44 24 26 32l-14 3" stroke-width="4"/><path d="M26 32v12M32 30l7 14" stroke-width="3.5"/><rect x="4" y="34" width="14" height="5" rx="2.5" fill="var(--amber)" stroke="none"/>'
 };
 const eqArt=id=>`<svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${EART[id]||EART.db}</svg>`;
 
@@ -177,6 +182,7 @@ function save(){try{if(S?.session)S.session.savedAt=Date.now();localStorage.setI
 function freshState(p){return{v:2,profile:p,tests:null,
   settings:{theme:document.documentElement.dataset.theme||'dark',sound:true,countdown:true,restOverride:0,reminders:{on:false,time:'',auto:true,guard:true,fired:{}}},
   progress:{xp:0,gems:0,gemsEarned:0,streak:0,bestStreak:0,lastWorkout:null,workouts:0,volume:0,minutes:0,sets:0,pushups:0,
+    pushStep:0,pushReps:0,
     reps:{legs:0,core:0,back:0,chest:0,biceps:0,shoulders:0},cardioMin:0,maxWeight:0,
     equipUsed:[],seasons:0,fbCount:0,freezes:0,early:false,night:false,earlyCount:0,nightCount:0,homeCount:0,
     perfect:false,noPause:false,comeback:false,pdfDone:false,backupDone:false,remindOn:false,themes:{dark:true,light:false}},
@@ -196,13 +202,22 @@ function migrate(){
   p.earlyCount??=p.early?1:0;p.nightCount??=p.night?1:0;
   ['perfect','noPause','comeback','pdfDone','backupDone','remindOn'].forEach(k=>p[k]??=false);
   p.themes||(p.themes={dark:true,light:false});
-  /* совместимость со старым плоским списком ачивок */
+  /* ступень отжиманий: новичок — самый лёгкий вариант */
+  if(p.pushStep===undefined){
+    p.pushStep=S.tests?.level==='adv'?3:S.tests?.level==='mid'?2:0;
+    p.pushReps=0;
+    if(!S.settings.pushNote){
+      S.settings.pushNote=true;
+      setTimeout(()=>toast('🤸 Отжимания смягчены: новичку — вариант «от скамьи» и меньше повторов. Ступень меняется кнопками в тренировке.','ok',6000),2100);
+    }
+  }
+  p.pushReps??=0;
   const valid=new Set();
   ACHS.forEach(a=>{if(a.chain)a.tiers.forEach((_,i)=>valid.add(a.id+':'+i));else valid.add(a.id);});
   const legacy=Object.keys(S.achievements||{}).filter(k=>!valid.has(k));
   if(legacy.length&&!S.achMigrated){
     legacy.forEach(k=>delete S.achievements[k]);
-    ACHS.forEach(a=>{ /* тихо возвращаем уже заслуженное по накопленным метрикам, без повторных наград */
+    ACHS.forEach(a=>{
       if(a.chain){const val=a.metric(S);a.tiers.forEach((t,i)=>{if(val>=t.t)S.achievements[a.id+':'+i]=Date.now();});}
       else if(a.cond(S))S.achievements[a.id]=Date.now();
     });
@@ -212,7 +227,7 @@ function migrate(){
   S.achMigrated??=true;
   let rebuilt=false;
   if(S.plan){
-    const bad=S.plan.nodes.some(n=>n.ex.some(e=>!getEx(e.id)));
+    const bad=S.plan.nodes.some(n=>n.ex.some(e=>e.id!=='push'&&!getEx(e.id)));
     if(!S.v||S.v<2||bad){
       const keep=S.plan.nodes.map(n=>({i:n.i,tpl:n.tpl,done:n.done}));
       genPlan(S.plan.season);
@@ -253,14 +268,21 @@ function roundW(w,dual,min){
   const rounded=isBeginner()?Math.floor(w/step)*step:Math.round(w/step)*step;
   return Math.max(min??(dual?2:5),rounded);
 }
+function pushRepsFor(base){
+  const pref=S.progress.pushReps;
+  if(pref)return clamp(pref,3,25);
+  return clamp(Math.round(base*(isBeginner()?.5:1)),3,20);
+}
 function buildEx(id){
+  if(id==='push')id=pushId();
   const m=EX[id],g=GOALS[S.profile.goal],a=S.plan?.adapt||{w:1,rest:0,vol:1};
   if(m.kind==='t')return{id,dur:m.dur,sets:1,reps:0,weight:0,rest:30};
   const bw=S.profile.weight;
   const sf=S.profile.sex==='f'?(m.u?.6:(m.core?.85:.8)):1;
   let weight=0;
   if(!m.bw)weight=roundW((m.coef||0)*bw*lvlF()*sf*g.wf*a.w,m.dual,m.minW);
-  const reps=g.reps+(m.rm||0);
+  let reps=g.reps+(m.rm||0);
+  if(m.push!==undefined)reps=pushRepsFor(reps);
   let sets=Math.round(g.sets*a.vol);
   if(isBeginner())sets=Math.max(3,sets-1);
   sets=clamp(sets,3,6);
@@ -313,11 +335,16 @@ function buildHomeNode(dur,focus){
   const rot=hash(dateKey()+focus)%F.list.length;
   const list=F.list.slice(rot).concat(F.list.slice(0,rot));
   let budget=dur*60;const ex=[];
-  for(const id of list){
+  for(let id of list){
     if(ex.length>=9)break;
+    if(id==='push_floor')id=homePushId();
     const m=HOME_EX[id],e={id,sets:calm?1:sets,reps:0,weight:0,rest};
     if(m.kind==='t')e.dur=Math.round(m.dur*((calm&&dur===15)?1.4:1)*i);
-    else e.reps=Math.max(4,Math.round(m.reps*i));
+    else{
+      let base=m.reps;
+      if(m.push!==undefined)base=base*(isBeginner()?.6:1);
+      e.reps=Math.max(3,Math.round(base*i));
+    }
     const cost=e.sets*((m.kind==='t'?e.dur:e.reps*3*(m.per?2:1))+e.rest)+8;
     if(ex.length>=3&&cost>budget)break;
     ex.push(e);budget-=cost;
@@ -329,11 +356,9 @@ function buildHomeNode(dur,focus){
 
 /* ---------- labels ---------- */
 function wLabel(e){const m=getEx(e.id);if(m.kind==='t')return isHomeEx(e.id)?e.dur+' с':'⏱ '+Math.round(e.dur/60)+' мин';if(m.bw||isHomeEx(e.id))return 'Вес тела';if(m.plate)return e.weight+' кг блин';if(m.dual)return e.weight+' кг ×2';return e.weight+' кг';}
-function rLabel(e){const m=getEx(e.id);if(m.kind==='t')return '';const per=m.per==='leg'?' на ногу':m.per==='arm'?' на руку':m.per==='side'?' на сторону':'';return e.reps+' повт.'+per;}
 function exFull(id){const m=getEx(id),eq=eqOf(m);return m.eq==='floor'?`${m.n} · свободная зона`:m.eq?`${m.n} · №${eq.num} ${eq.name}`:m.n;}
 function exSub(id){const m=getEx(id);if(!m.eq)return 'Дом · без оборудования';if(m.eq==='floor')return 'Свободная зона · собственный вес';const eq=eqOf(m);return `№${eq.num} · ${eq.name} — ${eq.model}`;}
 function exLoad(e){const m=getEx(e.id);return (m.bw||isHomeEx(e.id))?Math.round((m.load||.15)*S.profile.weight):e.weight;}
-function exVol(e){const m=getEx(e.id);return exLoad(e)*(m.dual?2:1)*(m.per?2:1)*e.reps;}
 
 /* ---------- streak / challenges ---------- */
 function checkStreakOnLoad(){
@@ -370,7 +395,7 @@ function chalProg(c){
 }
 function checkChalToasts(){S.challenges.forEach(c=>{if(!c.claimed&&!c.notified&&chalProg(c)>=c.t){c.notified=true;setTimeout(()=>toast(`${c.e} Челлендж выполнен! Забери награду в «Наградах»`,'ok'),1800);}});save();}
 
-/* ---------- ACHIEVEMENTS: цепочки со ступенями ---------- */
+/* ---------- achievements ---------- */
 const achKey=(a,i)=>a.chain?`${a.id}:${i}`:a.id;
 function achEarned(a){
   if(!a.chain)return S.achievements[a.id]?1:0;
@@ -466,7 +491,7 @@ function openAch(id){
     </div>`;
   }).join('');
   openModal(`<h2>${v.e} ${a.fam}: лестница наград</h2>
-    <div class="mut small" style="font-weight:800">Ступень ${Math.min(v.earned+ (v.maxed?0:1),v.total)} из ${v.total} · получено ${v.earned}/${v.total}</div>
+    <div class="mut small" style="font-weight:800">Ступень ${Math.min(v.earned+(v.maxed?0:1),v.total)} из ${v.total} · получено ${v.earned}/${v.total}</div>
     <div class="bar ladderbar"><i style="width:${v.earned/v.total*100}%"></i></div>
     <div class="ladder">${rows}</div>
     <div class="infobox mt16">🪜 Взял ступень — на карточке сразу появляется следующая. Прогресс копится сам: ${fmtN(a.metric(S))} ${a.unit} уже за тобой.</div>
@@ -595,8 +620,9 @@ function vOnboard(){
       <div class="rrow"><span>${g.icon} Цель</span><b>${g.name}</b></div>
       <div class="rrow"><span>⏱ Время</span><b>${OB.hours===0.5?'30 минут':OB.hours+' часа'} за тренировку</b></div>
       <div class="rrow"><span>😮‍💨 Отдых</span><b>2 минуты · ${g.sets} подходов × ${g.reps} повторов</b></div>
+      <div class="rrow"><span>🤸 Отжимания</span><b>лёгкая ступень · 4–6 повторов</b></div>
     </div>
-    <div class="infobox mt16">🛋️ Учтено: в зале нет скамьи для жима лёжа — жимы будут лёжа на полу, в тренажёре №7 и отжиманиями. Стартовые веса для новичка — мягкие.</div>
+    <div class="infobox mt16">🛋️ Учтено: в зале нет скамьи для жима лёжа — жимы будут лёжа на полу, в тренажёре №7 и отжиманиями. Веса и отжимания для новичка — мягкие.</div>
     <div class="warnbox mt8">⚕️ Если есть травмы или хронические болезни — сначала врач. Приложение не заменяет консультацию специалиста.</div>
     <div class="obnav"><button class="btn btn-ghost" data-action="ob-prev">${I('back')}</button><button class="btn btn-p" data-action="ob-finish">Дальше: проверка формы ${I('arrow')}</button></div>`;}
   return `<div class="ob">${dots}${body}</div>${s===0?FOOT():''}`;
@@ -628,8 +654,8 @@ function vTest(){
     <div class="center">${mascot('strong',110)}</div>
     <h1>Проверь свою форму 🧪</h1>
     <p class="sub">3 простых теста дома или в зале — и план станет точнее. Всё добровольно: пропустишь — посчитаем тебя новичком (это безопасно).</p>
-    <div class="card testcard"><div class="th"><span class="te">💪</span><div><h3>Отжимания — максимум за подход</h3><div class="small mut">Сила верха тела</div></div></div>
-      <div class="how"><b>Как проверить:</b> разомнись 3–5 минут. Упор лёжа, тело — прямая линия. Опускайся до угла 90° в локтях (грудь в кулак от пола), выжимайся без прогиба поясницы. Считай только чистые повторы до отказа. Женщинам можно с колен.</div>
+    <div class="card testcard"><div class="th"><span class="te">💪</span><div><h3>Отжимания — максимум за подход</h3><div class="small mut">Сила верха тела · можно с колен или от скамьи</div></div></div>
+      <div class="how"><b>Как проверить:</b> разомнись 3–5 минут. Упор лёжа, тело — прямая линия. Опускайся до угла 90° в локтях, выжимайся без прогиба поясницы. Считай только чистые повторы до отказа. Тяжело — делай с колен или от скамьи и укажи это число: план подстроится.</div>
       <div class="testrow"><input class="inp" id="t-push" type="number" inputmode="numeric" min="0" max="200" placeholder="0" value="${TEST.push}"><span class="chip">повторов</span></div></div>
     <div class="card testcard"><div class="th"><span class="te">🧘</span><div><h3>Планка — максимум удержания</h3><div class="small mut">Выносливость кора</div></div></div>
       <div class="how"><b>Как проверить:</b> упор на локтях и носках, тело прямое, таз не провисает и не торчит. Засеки время до потери положения. Дыши ровно! Кнопка ниже — встроенный секундомер.</div>
@@ -647,6 +673,15 @@ function vTest(){
 }
 function testRead(){['push','plank','pulse'].forEach(k=>{const el=$('#t-'+k);if(el&&(k!=='plank'||!TEST.plankRun))TEST[k]=el.value;});}
 function testBadgeRefresh(){const b=$('#t-badge');if(!b)return;const lv=testLevel();b.innerHTML=lv?`<span class="lvlbadge ${lv==='adv'?'b2':lv==='mid'?'b1':'b0'}">Твой уровень: ${LEVEL_NAMES[lv]} ${lv==='adv'?'🚀':lv==='mid'?'💪':'🌱'}</span>`:`<span class="chip">Заполни хотя бы один тест — покажу уровень</span>`;}
+/* ступень отжиманий из результата теста */
+function pushStepFromTest(push,level){
+  const f=S?.profile?.sex==='f',n=+push||0;
+  if(!n)return level==='adv'?3:level==='mid'?2:0;
+  if(n>=(f?18:25))return 3;
+  if(n>=(f?10:15))return 2;
+  if(n>=(f?5:8))return 1;
+  return 0;
+}
 
 /* ================= HOME / PATH ================= */
 function vHome(){
@@ -672,7 +707,7 @@ function vHome(){
     <div class="hero" style="--hero-acc:var(${heroAcc});--hero-acc-t:var(${heroAcc.replace('--','--acc-')})">
       <div class="hk">Тренировка ${cur.i+1} из 12 · Сезон ${S.plan.season} · пройдено ${doneCount}</div>
       <h2>${cur.t}</h2><div class="mut" style="font-weight:700">${cur.f}</div>
-      <div class="hmeta"><span class="chip">⏱ ~${cur.est} мин</span><span class="chip">🏋️ ${cur.ex.length} блоков</span><span class="chip blue">😮‍💨 отдых ${S.settings.restOverride||120} с</span><span class="chip hot">🔥 ~${cur.kcal} ккал</span>${cur.tags.map(t=>`<span class="chip lime">${t}</span>`).join('')}</div>
+      <div class="hmeta"><span class="chip">⏱ ~${cur.est} мин</span><span class="chip">🏋️ ${cur.ex.length} блоков</span><span class="chip blue">😮‍💨 отдых ${S.settings.restOverride||120} с</span><span class="chip hot">🔥 ~${cur.kcal} ккал</span><span class="chip lime">🤸 ${PUSH_SHORT[pushStep()]}</span></div>
       <button class="btn btn-p btn-big" data-action="node" data-i="${cur.i}">${I('play')} Начать тренировку</button>
     </div>`:''}
     ${daily&&!daily.claimed?`
@@ -724,7 +759,7 @@ function vHouse(){
   const todayHome=S.history.filter(x=>x.home&&x.day===dateKey()).length;
   return `<h1 style="font-size:24px">Домашний режим 🏠</h1>
     <p class="mut small" style="font-weight:700;margin-bottom:10px">Мини-сессии 5–15 минут между походами в зал. Без оборудования. Засчитываются в серию 🔥 и в лестницу домашних ачивок.</p>
-    <div class="row wrap"><span class="chip hot">🔥 Серия: ${S.progress.streak}</span><span class="chip lime">🏠 Сегодня: ${todayHome}</span><span class="chip blue">Всего дома: ${S.progress.homeCount}</span></div>
+    <div class="row wrap"><span class="chip hot">🔥 Серия: ${S.progress.streak}</span><span class="chip lime">🏠 Сегодня: ${todayHome}</span><span class="chip blue">Всего дома: ${S.progress.homeCount}</span><span class="chip amber">🤸 ${pushStep()<=1?'с колен':'от пола'}</span></div>
     <h2 class="sect">${I('timer')} Длительность</h2>
     <div class="hourgrid durgrid">${[5,10,15].map(d=>`<button class="${h.dur===d?'on':''}" data-action="house-dur" data-v="${d}">${d} мин<small>${d===5?'минимум':d===10?'золотая середина':'полный комплекс'}</small></button>`).join('')}</div>
     <h2 class="sect">🎯 Фокус</h2>
@@ -739,7 +774,7 @@ function vHouse(){
         <div class="pw">${m.kind==='t'?e.dur+' с':e.sets+'×'+e.reps+(m.per?' /стор.':'')}<small>${m.kind==='t'?'удержание':'отдых '+e.rest+' с'}</small></div>
       </div>`;}).join('')}
     <button class="btn btn-p btn-big mt16" data-action="house-start">${I('play')} Начать дома · ${h.dur} мин</button>
-    <div class="infobox mt16">🔔 Включи «Умные напоминания» в профиле — вечером приложение подскажет, если серия под угрозой, и предложит 5 минут дома.</div>
+    <div class="infobox mt16">🤸 Отжимания дома тоже по твоей ступени: сейчас «${pushStep()<=1?'с колен':'от пола'}». Изменить можно в профиле или прямо в тренировке.</div>
     ${FOOT()}`;
 }
 
@@ -761,6 +796,17 @@ function gymGrid(){
       <div class="etags">${e.muscles.map(m=>`<span class="chip">${m}</span>`).join('')}<span class="chip lime">${e.exercises.length} упр.</span></div>
     </button>`).join('')}</div>`;
 }
+function pushCards(){
+  return PUSH_IDS.map((id,i)=>{
+    const m=EX[id],cur=i===pushStep();
+    return `<button class="eqcard" style="--ec:var(${cur?'--lime':'--green'});${cur?'border-color:var(--lime);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 22%, transparent)':''}" data-action="exinfo" data-id="${id}">
+      <span class="enum">${cur?'твоя ступень':'ступень '+(i+1)}</span>
+      <div class="eart">${eqArt(i>=2?'push':'pushup')}</div>
+      <h3>${m.n}</h3><div class="emodel">${PUSH_LEVEL[i]} · ~${Math.round(m.load*100)}% массы тела</div>
+      <div class="etags">${m.m.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+    </button>`;
+  }).join('');
+}
 function vGym(){
   return `<h1 style="font-size:24px">Твой зал 🏟️</h1>
     <p class="mut small" style="font-weight:700;margin-bottom:10px">Все 10 тренажёров из твоего зала. Нажми на карточку — откроется полная инструкция.</p>
@@ -768,19 +814,9 @@ function vGym(){
     <div class="searchrow"><div class="searchbox">${I('search')}<input class="inp" id="gym-q" placeholder="Поиск: жим, спина, Смита…" value="${esc(GYM_Q)}"></div></div>
     <div class="filters">${MUSCLES.map(m=>`<button class="fchip ${GYM_F===m?'on':''}" data-action="gym-filter" data-v="${m}">${m}</button>`).join('')}</div>
     <div id="gymgrid">${gymGrid()}</div>
-    <h2 class="sect">🤸 Свободная зона · без тренажёра</h2>
-    <div class="eqgrid">
-      <button class="eqcard" style="--ec:var(--green)" data-action="exinfo" data-id="pushup0">
-        <span class="enum">база</span><div class="eart">${eqArt('push')}</div>
-        <h3>Отжимания от пола</h3><div class="emodel">Собственный вес · коврик</div>
-        <div class="etags"><span class="chip">Грудь</span><span class="chip">Трицепс</span><span class="chip">Кор</span></div>
-      </button>
-      <button class="eqcard" style="--ec:var(--amber)" data-action="exinfo" data-id="pushup">
-        <span class="enum">№6</span><div class="eart">${eqArt('bench')}</div>
-        <h3>Отжимания с упором ног</h3><div class="emodel">Скамья Oxygen Fitness</div>
-        <div class="etags"><span class="chip">Грудь</span><span class="chip">Трицепс</span></div>
-      </button>
-    </div>
+    <h2 class="sect">🤸 Лестница отжиманий <span class="chip lime">сейчас: ${PUSH_SHORT[pushStep()]}</span></h2>
+    <div class="callout">Четыре ступени от лёгкой к сложной. Приложение ставит твою автоматически, но переключить можно в любой момент — в тренировке или в профиле.</div>
+    <div class="eqgrid">${pushCards()}</div>
     <h2 class="sect">${I('info')} Сводная таблица</h2>
     <div class="tablewrap"><table class="sum"><thead><tr><th>№</th><th>Тренажёр / инвентарь</th><th>Основные мышцы</th></tr></thead>
     <tbody>${EQ.map(e=>`<tr><td>${e.num}</td><td>${e.name} · ${e.model}</td><td>${e.muscles.join(', ')}</td></tr>`).join('')}</tbody></table></div>
@@ -814,13 +850,16 @@ function openExInfo(id){
   const eq=eqOf(m);
   SND.click();
   withSesPause(inSes=>{
+    const push=m.push!==undefined&&!isHomeEx(id);
     openModal(`<h2>${m.n}</h2>
       <div class="small mut" style="font-weight:800;margin-bottom:10px">${exSub(id)}</div>
-      <div class="row wrap" style="margin-bottom:10px">${m.m.map(x=>`<span class="chip lime">${x}</span>`).join('')}</div>
+      <div class="row wrap" style="margin-bottom:10px">${m.m.map(x=>`<span class="chip lime">${x}</span>`).join('')}
+        ${push?`<span class="chip amber">ступень ${m.push+1}/4 · ${PUSH_LEVEL[m.push]}</span><span class="chip blue">~${Math.round(m.load*100)}% массы тела</span>`:''}</div>
       <p style="font-weight:800;color:var(--acc-lime);margin-bottom:10px">${m.cue||''}</p>
       <ol style="padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.55">${(m.steps||eq.steps||[]).map(s=>`<li>${s}</li>`).join('')}</ol>
       <div class="warnbox">⚠️ ${m.eq&&eqById(m.eq)?.warn?eqById(m.eq).warn:(m.eq?FLOOR_EQ.warn:HOME_EQ.warn)}</div>
-      <div class="mt16"><button class="btn btn-p btn-big" data-action="modal-close">Понятно ${I('check')}</button></div>`,
+      ${push?`<div class="mt16"><button class="btn ${m.push===pushStep()?'btn-ghost':'btn-p'} btn-big" data-action="push-set" data-v="${m.push}">${m.push===pushStep()?'✓ Это моя ступень':'Сделать моей ступенью'}</button></div>`:''}
+      <div class="mt8"><button class="btn btn-ghost btn-big" data-action="modal-close">Закрыть</button></div>`,
       {onClose:inSes?()=>resumeSession():null});
   });
 }
@@ -912,6 +951,22 @@ function remStatus(){
   if(Notification.permission==='granted')return 'Разрешение получено ✓ Напоминания приходят, пока приложение открыто или установлено как PWA.';
   return 'Нажми «Вкл» — браузер спросит разрешение на уведомления.';
 }
+function pushCard(){
+  const st=pushStep(),m=EX[PUSH_IDS[st]];
+  const reps=S.progress.pushReps||pushRepsFor(GOALS[S.profile.goal].reps+(m.rm||0));
+  return `<h2 class="sect">🤸 Отжимания · твоя ступень</h2>
+    <div class="card">
+      <div class="filters" style="margin-bottom:6px">${PUSH_IDS.map((id,i)=>`<button class="fchip ${i===st?'on':''}" data-action="push-set" data-v="${i}">${PUSH_SHORT[i]} · ${PUSH_LEVEL[i]}</button>`).join('')}</div>
+      <div class="tierdots" style="justify-content:flex-start;margin:2px 0 10px">${PUSH_IDS.map((_,i)=>`<i class="${i<st?'on':i===st?'cur':''}"></i>`).join('')}</div>
+      <div class="row wrap" style="justify-content:space-between">
+        <div><b>${m.n}</b><div class="small mut" style="font-weight:700">≈${Math.round(m.load*100)}% массы тела на руки · ${exSub(m.eq==='floor'?'pushup0':PUSH_IDS[st])}</div></div>
+        <div class="wtstepper" style="margin:0"><button class="iconbtn" data-action="push-rep" data-v="-1" aria-label="Меньше повторов">${I('minus')}</button><span class="wv">🔁 ${reps}</span><button class="iconbtn" data-action="push-rep" data-v="1" aria-label="Больше повторов">${I('plus')}</button></div>
+      </div>
+      <div class="infobox mt8">Ступень и повторы применятся ко всем будущим тренировкам — и в зале, и дома. Внутри тренировки их тоже можно менять на лету.</div>
+      <div class="row wrap mt8"><button class="btn btn-ghost btn-sm" data-action="exinfo" data-id="${PUSH_IDS[st]}">${I('info')} Техника варианта</button>
+      <button class="btn btn-ghost btn-sm" data-action="push-auto">🎯 Подобрать по уровню</button></div>
+    </div>`;
+}
 function vProfile(){
   const p=S.profile,pr=S.progress,r=S.settings.reminders,ts=achTierStats();
   return `<h1 style="font-size:24px">Профиль</h1>
@@ -925,6 +980,7 @@ function vProfile(){
       <div class="pstat"><div class="pv">${fmtN(pr.volume)}</div><div class="pk">кг поднято</div></div>
       <div class="pstat"><div class="pv">${ts.earned}</div><div class="pk">Ступеней наград</div></div>
     </div>
+    ${pushCard()}
     <h2 class="sect">${I('bell')} Умные напоминания</h2>
     <div class="card">
       <div class="remrow"><div><b>Push-уведомления</b><div class="small mut" style="font-weight:700">«Серия под угрозой!» и напоминание в твоё время</div></div>
@@ -964,7 +1020,7 @@ function vProfile(){
     <div class="small mut mt8" style="font-weight:700">Пройденные тренировки сохранятся — пересоберутся только будущие. Потеря серии никогда не сбрасывает программу.</div></div>
     <h2 class="sect">${I('timer')} Физподготовка</h2>
     <div class="card row" style="justify-content:space-between"><div><b>${S.tests?`Тесты: ${S.tests.push||'—'} отжим. · ${S.tests.plank||'—'} с планка · ${S.tests.pulse||'—'} уд/мин`:'Тесты ещё не пройдены'}</b>
-      <div class="small mut" style="font-weight:700">Уровень влияет на веса и подходы</div></div>
+      <div class="small mut" style="font-weight:700">Уровень влияет на веса, подходы и ступень отжиманий</div></div>
       <button class="btn btn-b btn-sm" data-action="prof-retest">Пройти 🧪</button></div>
     <h2 class="sect">📈 Вес тела</h2>
     <div class="card">${spark()}</div>
@@ -988,7 +1044,8 @@ function totalSets(node){return node.ex.reduce((a,e)=>a+(getEx(e.id).kind==='t'?
 function beginSession(node,{replay=false,home=false}={}){
   SES={nodeIdx:home?-1:node.i,homeNode:home?node:null,replay,ex:0,set:0,
     phase:getEx(node.ex[0].id).kind==='t'?'timed':'exercise',
-    startedAt:Date.now(),pausedTotal:0,paused:false,pausedAt:0,skips:0,pauses:0,
+    startedAt:Date.now(),pausedTotal:0,paused:false,pausedAt:0,skips:0,pauses:0,hasPush:false,
+    rp:{},varOv:{},
     doneSets:0,total:totalSets(node),volume:0,xp:0,wt:{},restEnds:0,restTotal:0,timedEnds:0,timedTotal:0,lastTick:-1,tip:rnd(REST_TIPS),savedAt:Date.now()};
   node.ex.forEach((e,idx)=>{const m=getEx(e.id);if(m.kind==='s'&&!m.bw&&!home)SES.wt[idx]=e.weight;});
   if(SES.phase==='timed'){SES.timedTotal=node.ex[0].dur*1000;SES.timedEnds=Date.now()+SES.timedTotal;}
@@ -999,7 +1056,12 @@ function startHome(){const node=buildHomeNode(S.home.dur,S.home.focus);beginSess
 function startTick(){stopTick();SES_TICK=setInterval(tick,200);}
 function stopTick(){if(SES_TICK){clearInterval(SES_TICK);SES_TICK=null;}}
 function sesNode(){return SES.homeNode||S.plan.nodes[SES.nodeIdx];}
-function sesEx(){return sesNode().ex[SES.ex];}
+function sesEx(){
+  const e=sesNode().ex[SES.ex];
+  const ov=SES.varOv&&SES.varOv[SES.ex];
+  return ov?{...e,id:ov}:e;
+}
+const sesReps=()=>SES.rp[SES.ex]??sesEx().reps;
 function elapsed(){return Date.now()-SES.startedAt-SES.pausedTotal-(SES.paused?Date.now()-SES.pausedAt:0);}
 function pauseSession(silent){
   if(!SES||SES.paused)return;
@@ -1040,21 +1102,22 @@ function updateRing(rem,total){
   fg.style.strokeDashoffset=RING_C*(1-clamp(rem/total,0,1));
   if(w)w.classList.toggle('hot',rem<=10&&SES.phase!=='timed');
 }
-function countReps(e,m){
-  const reps=e.reps*(m.per?2:1),R=S.progress.reps,tags=m.m.join(' ').toLowerCase();
-  if(/ног|ягодиц/.test(tags))R.legs+=reps;
-  if(/пресс|косы|кор/.test(tags))R.core+=reps;
-  if(/спин|поясниц|широчайш/.test(tags))R.back+=reps;
-  if(/груд/.test(tags))R.chest+=reps;
-  if(/бицепс/.test(tags))R.biceps+=reps;
-  if(/плеч/.test(tags))R.shoulders+=reps;
-  if(e.id==='pushup0'||e.id==='pushup'||e.id==='push_floor')S.progress.pushups=(S.progress.pushups||0)+reps;
+function countReps(e,m,reps){
+  const total=reps*(m.per?2:1),R=S.progress.reps,tags=m.m.join(' ').toLowerCase();
+  if(/ног|ягодиц/.test(tags))R.legs+=total;
+  if(/пресс|косы|кор/.test(tags))R.core+=total;
+  if(/спин|поясниц|широчайш/.test(tags))R.back+=total;
+  if(/груд/.test(tags))R.chest+=total;
+  if(/бицепс/.test(tags))R.biceps+=total;
+  if(/плеч/.test(tags))R.shoulders+=total;
+  if(m.push!==undefined)S.progress.pushups=(S.progress.pushups||0)+total;
 }
 function setDone(){
-  const e=sesEx(),m=getEx(e.id);
+  const e=sesEx(),m=getEx(e.id),reps=sesReps();
   const w=SES.wt[SES.ex]??e.weight;
-  SES.volume+=((m.bw||isHomeEx(e.id))?Math.round((m.load||.15)*S.profile.weight):w)*(m.dual?2:1)*(m.per?2:1)*e.reps;
-  countReps(e,m);
+  SES.volume+=((m.bw||isHomeEx(e.id))?Math.round((m.load||.15)*S.profile.weight):w)*(m.dual?2:1)*(m.per?2:1)*reps;
+  countReps(e,m,reps);
+  if(m.push!==undefined)SES.hasPush=true;
   if(!m.bw&&!isHomeEx(e.id))S.progress.maxWeight=Math.max(S.progress.maxWeight||0,w);
   SES.doneSets++;SES.xp+=10;SND.set();vib(40);
   if(SES.set+1<e.sets){SES.phase='rest';SES.restTotal=e.rest*1000;SES.restEnds=Date.now()+SES.restTotal;SES.lastTick=-1;SES.tip=rnd(REST_TIPS);}
@@ -1113,15 +1176,28 @@ function renderSesBody(){
   const accHtml=`<div class="acc" id="ses-acc"><button data-action="ses-acc">${I('info')}<span style="flex:1;text-align:left">Техника: ${m.n}</span>${I('chev','chev')}</button>
     <div class="abody"><div class="ain"><p style="font-weight:800;color:var(--acc-lime);margin-bottom:8px">${m.cue||''}</p><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>${warn?`<div class="warnbox">⚠️ ${warn}</div>`:''}</div></div></div>`;
   if(SES.phase==='exercise'){
-    const w=SES.wt[SES.ex]??e.weight;
+    const w=SES.wt[SES.ex]??e.weight,reps=sesReps();
     const perTxt=m.per==='leg'?' на каждую ногу':m.per==='arm'?' на каждую руку':m.per==='side'?' на каждую сторону':'';
     const wTxt=(m.bw||home)?'вес тела':m.plate?w+' кг блин':m.dual?w+' кг ×2':w+' кг';
-    const begHint=(!m.bw&&!home&&isBeginner())?`<div class="small mut" style="font-weight:700;margin-top:8px">🌱 Вес снижен для мягкого старта. Стало легко — отметь «Легко» после тренировки, и план прибавит.</div>`:'';
+    const pushRow=m.push!==undefined?`
+      <div class="filters" style="justify-content:center;margin:12px 0 2px;padding-bottom:4px">
+        ${(home?['push_knee','push_floor']:PUSH_IDS).map((pid,i)=>{
+          const idx=home?(pid==='push_knee'?1:2):i;
+          return `<button class="fchip ${pid===e.id?'on':''}" data-action="push-var" data-v="${idx}" data-home="${home?1:0}">${home?(pid==='push_knee'?'С колен':'От пола'):PUSH_SHORT[i]}</button>`;
+        }).join('')}
+      </div>
+      <div class="small mut" style="font-weight:800">🪜 Ступень ${m.push+1}/4 · ${PUSH_LEVEL[m.push]} · ≈${Math.round(m.load*100)}% массы тела. Меняй прямо сейчас.</div>`:'';
+    const repRow=`<div class="wtstepper"><button class="iconbtn" data-action="rp-minus" aria-label="Меньше повторов">${I('minus')}</button><span class="wv">🔁 ${reps} повт.</span><button class="iconbtn" data-action="rp-plus" aria-label="Больше повторов">${I('plus')}</button></div>`;
+    const wtRow=(!m.bw&&!home)?`<div class="wtstepper"><button class="iconbtn" data-action="wt-minus" aria-label="Легче">${I('minus')}</button><span class="wv">⚖️ ${w} кг${m.dual?' ×2':''}</span><button class="iconbtn" data-action="wt-plus" aria-label="Тяжелее">${I('plus')}</button></div>`:'';
+    const hint=m.push!==undefined
+      ?`<div class="small mut" style="font-weight:700;margin-top:8px">🌱 Не идёт? Ступень ниже или fewer повторов — это умный старт, а не откат. Ответ «Тяжело» после тренировки снизит нагрузку сам.</div>`
+      :(!m.bw&&!home&&isBeginner())?`<div class="small mut" style="font-weight:700;margin-top:8px">🌱 Вес снижен для мягкого старта. Стало легко — отметь «Легко» после тренировки, и план прибавит.</div>`:'';
     b.innerHTML=`<div class="exhead">
       ${chip}
       <h1>${m.n}</h1><div class="row wrap" style="justify-content:center">${m.m.map(x=>`<span class="chip lime">${x}</span>`).join('')}</div>
-      <div class="extarget">${e.reps}<small>повторов${perTxt} · ${wTxt}</small></div>
-      ${(!m.bw&&!home)?`<div class="wtstepper"><button class="iconbtn" data-action="wt-minus" aria-label="Легче">${I('minus')}</button><span class="wv">⚖️ ${w} кг${m.dual?' ×2':''}</span><button class="iconbtn" data-action="wt-plus" aria-label="Тяжелее">${I('plus')}</button></div>${begHint}`:''}
+      ${pushRow}
+      <div class="extarget">${reps}<small>повторов${perTxt} · ${wTxt}</small></div>
+      ${repRow}${wtRow}${hint}
       <div class="setdots">${Array.from({length:e.sets},(_,i)=>`<i class="${i<SES.set?'done':i===SES.set?'now':''}"></i>`).join('')}</div>
       <div class="small mut" style="font-weight:800">Подход ${SES.set+1} из ${e.sets} · отдых ${e.rest} с</div>
     </div>${accHtml}
@@ -1189,7 +1265,17 @@ function applyAdapt(fb){
   a.vol=(fb.mood==='tired'||fb.mood==='dead')?.85:1;
   if(a.vol<1)msg.push('следующая тренировка чуть легче');
   regenUpcoming();
-  return msg.length?'🧠 План адаптирован: '+msg.join(', ')+'.':'';
+  return msg;
+}
+function pushAdapt(fb){
+  const p=S.progress,before=pushStep();
+  if(fb.diff==='easy')p.pushStep=clamp(before+1,0,3);
+  else if(fb.diff==='hard'||fb.diff==='max')p.pushStep=clamp(before-1,0,3);
+  if(p.pushStep!==before){
+    regenUpcoming();
+    return `отжимания: ${PUSH_SHORT[p.pushStep]} (${PUSH_LEVEL[p.pushStep]})`;
+  }
+  return '';
 }
 function homeAdapt(fb){
   const a=S.home.adapt;
@@ -1206,13 +1292,22 @@ function finalize(fb){
   if(p.lastWorkout&&daysBetween(p.lastWorkout,dateKey())>=7)p.comeback=true;
   if(home){
     xp=SES.xp+20+Math.min(20,p.streak*2);gems=3;p.homeCount++;
-    if(!skipped){homeAdapt(fb);adaptMsg='🧠 Домашняя интенсивность подстроена под твои ощущения.';}
+    if(!skipped){
+      homeAdapt(fb);
+      const pm=SES.hasPush?pushAdapt(fb):'';
+      adaptMsg='🧠 Домашняя интенсивность подстроена'+(pm?` · ${pm}`:'')+'.';
+    }
   }else{
     if(!replay)S.plan.nodes[SES.nodeIdx].done=true;
     xp=SES.xp+40+Math.min(40,p.streak*2);
     if(replay)xp=Math.round(xp/2);
     gems=replay?2:5;
-    adaptMsg=skipped?'':applyAdapt(fb);
+    if(!skipped){
+      const parts=applyAdapt(fb);
+      const pm=SES.hasPush?pushAdapt(fb):'';
+      if(pm)parts.push(pm);
+      adaptMsg=parts.length?'🧠 План адаптирован: '+parts.join(', ')+'.':'';
+    }
     if((SES.skips||0)===0&&SES.doneSets>=SES.total)p.perfect=true;
     if((SES.pauses||0)===0)p.noPause=true;
     sd=!replay&&seasonDone();if(sd)p.seasons++;
@@ -1283,7 +1378,7 @@ function openPreview(i){
     <div class="row wrap" style="margin-bottom:12px"><span class="chip">⏱ ~${n.est} мин</span><span class="chip hot">🔥 ~${n.kcal} ккал</span><span class="chip blue">😮‍💨 отдых ${S.settings.restOverride||120} с</span>${n.done?'<span class="chip lime">✓ Пройдено</span>':''}</div>
     ${n.ex.map((e,idx)=>{const m=getEx(e.id);return `
       <div class="previewrow"><span class="pi">${idx+1}</span>
-        <div class="pn"><b>${m.n}</b><small>${exSub(e.id)}</small></div>
+        <div class="pn"><b>${m.n}</b><small>${exSub(e.id)}${m.push!==undefined?` · ступень ${m.push+1}/4`:''}</small></div>
         <div class="pw">${m.kind==='t'?wLabel(e):e.sets+'×'+e.reps}<small>${m.kind==='t'?'по времени':wLabel(e)+' · отдых '+e.rest+' с'}</small></div>
       </div>`;}).join('')}
     <div class="mt16">${n.done
@@ -1302,7 +1397,7 @@ function printHTML(withDiary){
       const scheme=m.kind==='t'?('⏱ '+(isHomeEx(e.id)?e.dur+' с':Math.round(e.dur/60)+' мин')):(e.sets+' × '+e.reps+(m.per==='leg'?' /нога':m.per==='arm'?' /рука':m.per==='side'?' /стор.':''));
       const weight=m.kind==='t'?'—':wLabel(e);
       const boxes=m.kind==='t'?'☐':'☐'.repeat(e.sets);
-      return `<tr><td>${i+1}</td><td><b>${esc(m.n)}</b><br><span class="small">${esc(exSub(e.id))}</span></td><td>${scheme}</td><td>${weight}</td><td>${m.kind==='t'?'—':e.rest+' с'}</td><td class="boxes">${boxes}</td><td></td></tr>`;
+      return `<tr><td>${i+1}</td><td><b>${esc(m.n)}</b><br><span class="small">${esc(exSub(e.id))}${m.push!==undefined?` · ступень ${m.push+1}/4 (${PUSH_LEVEL[m.push]})`:''}</span></td><td>${scheme}</td><td>${weight}</td><td>${m.kind==='t'?'—':e.rest+' с'}</td><td class="boxes">${boxes}</td><td></td></tr>`;
     }).join('');
     return `<section class="day"><h2>Тренировка ${idx+1} — ${esc(n.t)} ${n.done?'✓':''}</h2>
       <div class="small">${esc(n.f)} · ≈${n.est} мин · ≈${n.kcal} ккал · отдых между подходами ${rest} с</div>
@@ -1337,12 +1432,13 @@ function printHTML(withDiary){
       <span><b>Время:</b> ${p.hours===0.5?'30 мин':p.hours+' ч'}</span>
       <span><b>Уровень:</b> ${lv}</span>
       <span><b>Схема:</b> ${g.sets} подходов × ${g.reps} повторов · отдых ${rest} с</span>
+      <span><b>Отжимания:</b> ${EX[pushId()].n} (ступень ${pushStep()+1}/4)</span>
       <span><b>Сгенерировано:</b> ${now}</span>
     </div>
-    <div class="note">🛋️ В зале нет скамьи для жима лёжа — жимы лёжа на полу (floor press), в тренажёре №7 и отжимания. В Смите всегда выставляй страховочные упоры. Отмечай подходы ☐ и вписывай фактический вес. Последние 2 повтора — тяжёлые, но с чистой техникой.</div>
+    <div class="note">🛋️ В зале нет скамьи для жима лёжа — жимы лёжа на полу (floor press), в тренажёре №7 и отжимания по своей ступени. 🤸 Отжимания: от скамьи (~30% массы) → с колен (~45%) → от пола (~60%) → ноги выше (~70%); при тяжёлой технике переходи на ступень ниже. В Смите всегда выставляй страховочные упоры. Отмечай подходы ☐ и вписывай фактический вес.</div>
     ${days}
     <section class="day"><h2>🏠 Домашний режим (между тренировками)</h2>
-      <div class="small">5–15 минут без оборудования: кор/пресс, всё тело или мобилити. Засчитывается в серию и в лестницу домашних ачивок. Текущий выбор: ${HOME_FOCUS[S.home.focus].name} · ${S.home.dur} мин.</div></section>
+      <div class="small">5–15 минут без оборудования: кор/пресс, всё тело или мобилити. Отжимания — ${pushStep()<=1?'с колен':'от пола'}. Засчитывается в серию и в лестницу ачивок. Текущий выбор: ${HOME_FOCUS[S.home.focus].name} · ${S.home.dur} мин.</div></section>
     ${diary}
     <div class="foot"><span>GymQuest · печатная версия плана и дневника</span><a href="https://vk.ru/archigpt">♥ Автор: vk.ru/archigpt</a></div>
   </body></html>`;
@@ -1416,6 +1512,11 @@ addEventListener('appinstalled',()=>{DEFERRED_INSTALL=null;toast('📲 GymQuest 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){AU.unlock();if(S?.settings.reminders.on)REM.check();}});
 
 /* ================= ACTIONS ================= */
+function setPushStep(v,announce=true){
+  S.progress.pushStep=clamp(+v,0,3);
+  regenUpcoming();save();
+  if(announce)toast(`🤸 Отжимания: ${EX[pushId()].n} · ${PUSH_LEVEL[pushStep()]}`,'ok',3200);
+}
 const ACTIONS={
   nav(t){SND.click();if(!S?.plan)return;showView(t.dataset.view);},
   theme(){const cur=document.documentElement.dataset.theme,next=cur==='dark'?'light':'dark';
@@ -1426,6 +1527,21 @@ const ACTIONS={
   sound(){if(!S){AU.unlock();toast('🔊 Звук включится после создания профиля','ok');return;}S.settings.sound=!S.settings.sound;save();AU.unlock();AU.setMuted(!S.settings.sound);if(S.settings.sound)SND.click();updateChrome();toast(S.settings.sound?'🔊 Звук включён':'🔇 Звук выключен','ok',1800);},
   'snd-count'(){S.settings.countdown=S.settings.countdown===false;save();SND.click();if(S.settings.countdown)SND.tick(true);showView('profile');},
   'quote-x'(){QUOTE_HIDDEN=true;$('.quote')?.remove();SND.click();},
+  'push-set'(t){SND.set();setPushStep(t.dataset.v);closeModal();if(V==='profile'||V==='gym'||V==='house')showView(V);},
+  'push-rep'(t){const d=+t.dataset.v;const m=EX[pushId()];
+    const cur=S.progress.pushReps||pushRepsFor(GOALS[S.profile.goal].reps+(m.rm||0));
+    S.progress.pushReps=clamp(cur+d,3,25);regenUpcoming();save();SND.click();showView('profile');},
+  'push-auto'(){const lv=S.tests?.level||'beginner';S.progress.pushStep=lv==='adv'?3:lv==='mid'?2:0;S.progress.pushReps=0;regenUpcoming();save();SND.set();toast('🎯 Ступень отжиманий подобрана по твоему уровню','ok');showView('profile');},
+  'push-var'(t){
+    const home=t.dataset.home==='1',idx=+t.dataset.v;
+    const id=home?(idx<=1?'push_knee':'push_floor'):PUSH_IDS[idx];
+    SES.varOv[SES.ex]=id;delete SES.rp[SES.ex];
+    S.progress.pushStep=home?(idx<=1?Math.min(pushStep(),1):Math.max(pushStep(),2)):idx;
+    SES.hasPush=true;save();SND.set();renderSesBody();
+    toast(`🤸 Вариант: ${getEx(id).n}`,'ok',2400);
+  },
+  'rp-minus'(){const e=sesEx(),m=getEx(e.id);const v=clamp(sesReps()-1,1,50);SES.rp[SES.ex]=v;if(m.push!==undefined){S.progress.pushReps=clamp(v,3,25);}save();SND.click();renderSesBody();},
+  'rp-plus'(){const e=sesEx(),m=getEx(e.id);const v=clamp(sesReps()+1,1,50);SES.rp[SES.ex]=v;if(m.push!==undefined){S.progress.pushReps=clamp(v,3,25);}save();SND.click();renderSesBody();},
   'ob-next'(){obRead();if(OB.step===3&&!OB.goal){SND.err();return;}OB.step=Math.min(5,OB.step+1);SND.click();showView('onboarding');},
   'ob-prev'(){obRead();OB.step=Math.max(0,OB.step-1);SND.click();showView('onboarding');},
   'ob-sex'(t){obRead();OB.sex=t.dataset.v;SND.click();showView('onboarding');},
@@ -1440,13 +1556,14 @@ const ACTIONS={
       TEST_TICK=setInterval(()=>{const s=Math.round((Date.now()-TEST.plankStart)/1000);const b=$('#t-plank-btn');if(b)b.textContent='⏹ Стоп '+fmtT(s);const inp=$('#t-plank');if(inp)inp.value=s;},250);}
   },
   'test-done'(){testRead();if(TEST.plankRun){clearInterval(TEST_TICK);TEST_TICK=null;TEST.plankRun=false;TEST.plank=Math.round((Date.now()-TEST.plankStart)/1000);}
-    const lv=testLevel();const retest=!!S.plan;
-    S.tests={push:+TEST.push||0,plank:+TEST.plank||0,pulse:+TEST.pulse||0,level:lv||'beginner',date:dateKey()};
-    if(retest){regenUpcoming();save();checkAch();SND.exDone();toast('🧪 Уровень обновлён: '+LEVEL_NAMES[S.tests.level]+' — будущие тренировки пересобраны','ok');showView('profile');}
-    else{genPlan(1);save();ensureChallenges();checkAch();SND.finish();CF.rain(120);showView('home');toast('🗺️ План готов: 12 тренировок сезона! Больше подходов, отдых 2 мин 💪','achv',4500);}},
+    const lv=testLevel()||'beginner';const retest=!!S.plan;
+    S.tests={push:+TEST.push||0,plank:+TEST.plank||0,pulse:+TEST.pulse||0,level:lv,date:dateKey()};
+    S.progress.pushStep=pushStepFromTest(TEST.push,lv);
+    if(retest){regenUpcoming();save();checkAch();SND.exDone();toast(`🧪 Уровень: ${LEVEL_NAMES[lv]} · отжимания: ${PUSH_SHORT[pushStep()]}. Будущие тренировки пересобраны`,'ok',4600);showView('profile');}
+    else{genPlan(1);save();ensureChallenges();checkAch();SND.finish();CF.rain(120);showView('home');toast('🗺️ План готов: 12 тренировок! Отжимания — по лёгкой ступени, отдых 2 мин 💪','achv',4800);}},
   'test-skip'(){if(TEST_TICK){clearInterval(TEST_TICK);TEST_TICK=null;}TEST.plankRun=false;
     if(S.plan){showView('profile');return;}
-    S.tests=null;genPlan(1);save();ensureChallenges();SND.click();showView('home');toast('🌱 Считаем тебя новичком — веса щадящие. Тесты можно пройти в профиле!','ok',4200);},
+    S.tests=null;S.progress.pushStep=0;genPlan(1);save();ensureChallenges();SND.click();showView('home');toast('🌱 Считаем тебя новичком: веса щадящие, отжимания — от скамьи. Тесты можно пройти в профиле!','ok',4600);},
   node(t){openPreview(+t.dataset.i);},
   'preview-start'(t){startSession(+t.dataset.i,t.dataset.replay==='1');},
   'modal-close'(){SND.click();closeModal();},
@@ -1463,7 +1580,7 @@ const ACTIONS={
     <div class="mt16"><button class="btn btn-p btn-big" data-action="modal-close">${I('play')} Остаюсь!</button></div>
     <div class="mt8"><button class="btn btn-d btn-big" data-action="ses-quit-yes">Выйти без сохранения</button></div></div>`);},
   'ses-quit-yes'(){const wasHome=!!SES?.homeNode;stopTick();SES=null;S.session=null;save();closeModal();SND.err();showView(wasHome?'house':'home');toast('Тренировка отменена. Возвращайся скорее! 💪','warn');},
-  'ses-info'(t){const eq=t.dataset.eq;if(eq==='home'||eq==='floor')openExInfo(t.dataset.ex);else openEquip(eq);},
+  'ses-info'(t){const eq=t.dataset.eq;if(eq==='home'||eq==='floor')openExInfo(t.dataset.ex);else openExInfo(t.dataset.ex);},
   exinfo(t){openExInfo(t.dataset.id);},
   'ses-acc'(){$('#ses-acc')?.classList.toggle('open');SND.click();},
   'fb-opt'(t){fbAnswer(t.dataset.v);},
@@ -1471,7 +1588,7 @@ const ACTIONS={
   'res-home'(){SND.click();const home=RES?.home;RES=null;ACH_JUST.clear();showView(home?'house':'home');},
   'season-new'(){newSeason();},
   equip(t){openEquip(t.dataset.id);},
-  'gym-filter'(t){GYM_F=t.dataset.v;SND.click();$$('.fchip').forEach(c=>c.classList.toggle('on',c.dataset.v===GYM_F));$('#gymgrid').innerHTML=gymGrid();},
+  'gym-filter'(t){GYM_F=t.dataset.v;SND.click();$$('.filters .fchip').forEach(c=>c.classList.toggle('on',c.dataset.v===GYM_F));$('#gymgrid').innerHTML=gymGrid();},
   'ach-filter'(t){ACH_F=t.dataset.v;SND.click();$$('.filters .fchip').forEach(c=>c.classList.toggle('on',c.dataset.v===ACH_F));$('#achgrid').innerHTML=achGrid();},
   'ach-open'(t){openAch(t.dataset.id);},
   'house-dur'(t){S.home.dur=+t.dataset.v;save();SND.click();showView('house');},
@@ -1515,7 +1632,8 @@ const ACTIONS={
     <div class="mt16"><button class="btn btn-p btn-big" data-action="modal-close">Нет, я передумал</button></div>
     <div class="mt8"><button class="btn btn-d btn-big" data-action="prof-reset-yes">${I('trash')} Да, удалить всё</button></div></div>`);},
   'prof-reset-yes'(){try{localStorage.removeItem(LS);localStorage.removeItem('gymquest_v1');}catch(e){}location.reload();},
-  'resume-yes'(){closeModal();SES=S.session;const gap=Date.now()-(SES.savedAt||Date.now());SES.pausedTotal+=gap;SES.restEnds+=gap;SES.timedEnds+=gap;SES.paused=false;
+  'resume-yes'(){closeModal();SES=S.session;SES.rp||(SES.rp={});SES.varOv||(SES.varOv={});
+    const gap=Date.now()-(SES.savedAt||Date.now());SES.pausedTotal+=gap;SES.restEnds+=gap;SES.timedEnds+=gap;SES.paused=false;
     if(SES.phase==='feedback'){FB={step:0,diff:null,mood:null,rest:null};showView('session');openFeedback();stopTick();}
     else{showView('session');startTick();}SND.click();},
   'resume-no'(){S.session=null;SES=null;save();closeModal();SND.err();showView('home');}
