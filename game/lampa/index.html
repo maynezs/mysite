@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Лампа Судьбы — таро от Джинныча</title>
+<meta name="description" content="Атмосферное таро с джином, юмором и чёрным шаром 8. Вероятное будущее — не приговор.">
+<meta name="theme-color" content="#0b0716">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Лампа Судьбы">
+<link rel="manifest" id="manifestLink" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" id="appleIcon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink0:#0b0716; --ink1:#150e26; --ink2:#1e1438; --ink3:#2a1d4a;
+  --line:#3a2a63; --line2:#4d3a80;
+  --gold:#e8b34b; --gold2:#f6d789; --gold3:#c98a2e;
+  --teal:#37e0c8; --teal2:#19b8a6;
+  --magenta:#e84fa0; --violet:#8b5cf6; --ember:#ff7a45;
+  --ok:#57d98a; --warn:#f2b23e; --danger:#ff5470; --info:#5aa7ff;
+  --cream:#f3e9d6; --cream2:#cfc0a8; --mut:#9d8fb8;
+  --navh:64px; --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --disp:'Oranienbaum',Georgia,serif;
+  --body:'Manrope',system-ui,sans-serif;
+  --hand:'Caveat',cursive;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body); color:var(--cream); background:var(--ink0);
+  background-image:
+    radial-gradient(1100px 700px at 85% -10%, rgba(139,92,246,.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(55,224,200,.08), transparent 60%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(232,79,160,.09), transparent 60%);
+  background-attachment:fixed;
+  min-height:100vh; overflow-x:hidden; line-height:1.6;
+}
+::selection{background:var(--gold);color:#1c1130}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#130c22;border-left:1px solid #241740}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold3),var(--violet));border-radius:8px;border:2px solid #130c22}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--magenta))}
+*{scrollbar-width:thin;scrollbar-color:var(--gold3) #130c22}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation}
+input,select{font-family:inherit}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.aurora{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.5;will-change:transform}
+.a1{width:52vw;height:52vw;left:-14vw;top:-18vw;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 65%);animation:drift1 46s ease-in-out infinite alternate}
+.a2{width:44vw;height:44vw;right:-12vw;top:22vh;background:radial-gradient(circle,rgba(55,224,200,.22),transparent 65%);animation:drift2 58s ease-in-out infinite alternate}
+.a3{width:46vw;height:46vw;left:22vw;bottom:-24vw;background:radial-gradient(circle,rgba(232,79,160,.2),transparent 65%);animation:drift3 52s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-8vw,-6vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(-6vw,-9vh) scale(1.12)}}
+#sky{position:fixed;inset:0;z-index:1;pointer-events:none}
+.grain{position:fixed;inset:-40px;z-index:2;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#nav{position:fixed;top:0;left:0;right:0;height:calc(var(--navh) + var(--sat));padding-top:var(--sat);z-index:50;display:flex;align-items:center;gap:8px;
+  padding-left:clamp(10px,3vw,28px);padding-right:clamp(10px,3vw,28px);background:rgba(13,8,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold3) 25%,var(--violet) 55%,var(--teal2) 80%,transparent)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:1.3rem;letter-spacing:.03em;color:var(--gold2);padding:6px 4px;min-height:44px}
+.brand svg{filter:drop-shadow(0 0 8px rgba(232,179,75,.5))}
+.brand:hover{color:#fff}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links button{display:flex;align-items:center;gap:8px;padding:10px 13px;min-height:44px;border-radius:10px;color:var(--cream2);font-weight:600;font-size:.9rem;position:relative;transition:color .2s,background .2s}
+.nav-links button:hover{color:var(--gold2);background:rgba(139,92,246,.12)}
+.nav-links button.on{color:var(--gold2)}
+.nav-links button.on::after{content:'';position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--magenta));box-shadow:0 0 8px rgba(232,179,75,.7)}
+.nav-links em{font-style:normal;font-size:.68rem;background:var(--ink3);border:1px solid var(--line2);color:var(--gold2);border-radius:20px;padding:1px 7px;min-width:20px;text-align:center}
+#installBtn{display:flex;align-items:center;gap:7px;padding:9px 12px;min-height:42px;border-radius:11px;color:var(--teal);font-weight:700;font-size:.85rem;border:1px solid rgba(55,224,200,.45);background:rgba(55,224,200,.07)}
+#installBtn:hover{background:rgba(55,224,200,.15);box-shadow:0 0 14px rgba(55,224,200,.25)}
+#sndBtn{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);background:rgba(42,29,74,.5);transition:.2s}
+#sndBtn:hover{border-color:var(--gold3);box-shadow:0 0 14px rgba(232,179,75,.25)}
+#sndBtn.off{color:var(--mut)}
+@media(max-width:760px){.nav-links button span{display:none}.nav-links button{padding:10px 11px}#installBtn span{display:none}#installBtn{width:44px;justify-content:center;padding:0}.brand{font-size:1.1rem}}
+@media(max-width:400px){.brand span{display:none}}
+#app{position:relative;z-index:10;max-width:1080px;margin:0 auto;padding:calc(var(--navh) + var(--sat) + 24px) clamp(14px,3.5vw,32px) 40px;min-height:calc(100vh - 140px)}
+.view{animation:viewIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Появление: базовая видимость гарантирована, анимация только украшает */
+.rise{animation:rise .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),12)*85ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.overline{font-size:.72rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
+.overline::before{content:'';width:26px;height:1px;background:linear-gradient(90deg,var(--teal),transparent)}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.3rem,5.5vw,3.7rem);line-height:1.08;color:var(--cream);text-shadow:0 0 40px rgba(232,179,75,.25)}
+h1 .g{background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15}
+h3{font-family:var(--disp);font-weight:400;font-size:1.25rem}
+.sub{color:var(--cream2);max-width:56ch}
+.mut{color:var(--mut)}
+.hand{font-family:var(--hand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:.95rem;min-height:46px;padding:12px 24px;border-radius:14px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s,filter .18s;letter-spacing:.02em}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,var(--gold3));color:#241300;box-shadow:0 6px 24px rgba(232,179,75,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(232,179,75,.45)}
+.btn-gold::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .5s}
+.btn-gold:hover::after{left:130%}
+.btn-teal{background:linear-gradient(135deg,#6ff2dd,var(--teal) 45%,var(--teal2));color:#062a25;box-shadow:0 6px 24px rgba(55,224,200,.25)}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(55,224,200,.4)}
+.btn-ghost{border:1px solid var(--line2);color:var(--cream);background:rgba(42,29,74,.35)}
+.btn-ghost:hover{border-color:var(--gold3);color:var(--gold2);box-shadow:0 0 18px rgba(232,179,75,.15)}
+.btn-danger{border:1px solid rgba(255,84,112,.4);color:var(--danger);background:rgba(255,84,112,.07)}
+.btn-danger:hover{background:rgba(255,84,112,.16)}
+.btn[disabled]{opacity:.4;pointer-events:none;filter:saturate(.4)}
+.btn-sm{padding:8px 14px;font-size:.82rem;border-radius:10px;min-height:40px}
+.btn.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 24px rgba(232,179,75,.3)}50%{box-shadow:0 6px 40px rgba(232,179,75,.7),0 0 0 6px rgba(232,179,75,.12)}}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:20px;border:1px solid var(--line2);color:var(--cream2);background:rgba(42,29,74,.4)}
+.chip.gold{border-color:rgba(232,179,75,.5);color:var(--gold2)}
+.chip.teal{border-color:rgba(55,224,200,.45);color:var(--teal)}
+.chip.mag{border-color:rgba(232,79,160,.5);color:var(--magenta)}
+.chip.ember{border-color:rgba(255,122,69,.5);color:var(--ember)}
+.chip.ok{border-color:rgba(87,217,138,.5);color:var(--ok)}
+.chip.info{border-color:rgba(90,167,255,.5);color:var(--info)}
+.chip.bad{border-color:rgba(255,84,112,.5);color:var(--danger)}
+.iconbtn{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);color:var(--cream2);background:rgba(30,20,56,.6);transition:.2s}
+.iconbtn:hover{color:var(--gold2);border-color:var(--gold3)}
+.iconbtn.danger:hover{color:var(--danger);border-color:var(--danger)}
+.linkish{color:var(--teal);font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(55,224,200,.4);padding:8px 0;display:inline-block}
+.linkish:hover{color:#7ff2e0}
+.bubble{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(150deg,rgba(55,224,200,.09),rgba(139,92,246,.09));border:1px solid rgba(55,224,200,.28);border-radius:18px;padding:16px 18px;position:relative}
+.bubble::before{content:'';position:absolute;left:-1px;top:26px;width:3px;height:34px;border-radius:3px;background:linear-gradient(180deg,var(--teal),var(--violet));box-shadow:0 0 10px rgba(55,224,200,.6)}
+.bubble .avatar{flex:0 0 46px;filter:drop-shadow(0 4px 10px rgba(55,224,200,.3))}
+.bubble p{font-family:var(--hand);font-size:1.32rem;line-height:1.35;color:#d8f6ef}
+.bubble .who{font-family:var(--body);font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:3px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;margin-bottom:34px}
+.hero-copy{display:flex;flex-direction:column;gap:18px}
+.hero-copy .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.genie-stage{position:relative;display:grid;place-items:center}
+.genie-stage svg{width:min(360px,86%);height:auto;filter:drop-shadow(0 20px 50px rgba(55,224,200,.18))}
+.g-bob{animation:gbob 4.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes gbob{to{transform:translateY(-9px)}}
+.g-card{animation:gcard 3.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes gcard{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+.g-blink{animation:blink 4.8s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.06)}}
+.smoke-flow{stroke-dasharray:7 11;animation:smoke 1.4s linear infinite}
+@keyframes smoke{to{stroke-dashoffset:-36}}
+.tw-a{animation:tw 2.6s ease-in-out infinite}
+.tw-b{animation:tw 3.4s ease-in-out .8s infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.daily{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:.88rem}
+.daily svg{flex:none;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}
+.stat{background:linear-gradient(160deg,var(--ink2),var(--ink1));border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-family:var(--disp);font-size:1.9rem;color:var(--gold2);line-height:1.1}
+.stat span{font-size:.74rem;color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.steps-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 30px}
+.step-tile{border:1px solid var(--line);border-radius:16px;padding:18px 16px;background:linear-gradient(165deg,rgba(42,29,74,.5),rgba(21,14,38,.7));position:relative;overflow:hidden}
+.step-tile::before{content:attr(data-n);position:absolute;right:8px;top:-14px;font-family:var(--disp);font-size:4rem;color:rgba(139,92,246,.14)}
+.step-tile svg{color:var(--teal);margin-bottom:8px}
+.step-tile h3{font-size:1.05rem;margin-bottom:4px;color:var(--gold2)}
+.step-tile p{font-size:.82rem;color:var(--mut)}
+.teaser{display:flex;align-items:center;gap:16px;border:1px solid rgba(232,179,75,.35);background:linear-gradient(150deg,rgba(232,179,75,.07),rgba(139,92,246,.07));border-radius:18px;padding:16px 20px;cursor:pointer;transition:.2s}
+.teaser:hover{border-color:var(--gold);box-shadow:0 8px 30px rgba(232,179,75,.15);transform:translateY(-2px)}
+.teaser .tq{font-weight:700;color:var(--cream)}
+.teaser .td{font-size:.8rem;color:var(--mut)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.genie-stage{order:-1}.genie-stage svg{width:min(240px,64%)}.stats,.steps-strip{grid-template-columns:repeat(2,1fr)}}
+.wiz-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.lamps{display:flex;gap:8px;align-items:center}
+.lamp-dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--mut);background:var(--ink1);transition:.3s}
+.lamp-dot.done{color:#241300;background:linear-gradient(135deg,var(--gold2),var(--gold3));border-color:var(--gold);box-shadow:0 0 12px rgba(232,179,75,.5)}
+.lamp-dot.now{color:var(--gold2);border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,179,75,.15)}
+.wiz-card{background:linear-gradient(165deg,var(--ink2),var(--ink1));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,36px);position:relative;overflow:hidden}
+.wiz-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--violet),var(--magenta),var(--gold))}
+.wiz-quip{font-family:var(--hand);font-size:1.25rem;color:var(--teal);margin:6px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.opt{display:flex;gap:13px;align-items:flex-start;text-align:left;border:1px solid var(--line2);border-radius:16px;padding:15px 16px;min-height:64px;background:rgba(21,14,38,.6);transition:.18s;position:relative}
+.opt:hover{border-color:var(--gold3);transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.opt.sel{border-color:var(--gold);background:linear-gradient(150deg,rgba(232,179,75,.13),rgba(139,92,246,.1));box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(232,179,75,.2)}
+.opt.sel::after{content:'✦';position:absolute;top:8px;right:12px;color:var(--gold)}
+.opt .oi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(139,92,246,.15);color:var(--teal);border:1px solid var(--line2)}
+.opt.sel .oi{color:var(--gold2);border-color:rgba(232,179,75,.4)}
+.opt b{display:block;font-size:.95rem;color:var(--cream)}
+.opt small{color:var(--mut);font-size:.78rem;line-height:1.4;display:block;margin-top:2px}
+.field{margin-top:18px}
+.field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.inp{width:100%;max-width:420px;background:rgba(11,7,22,.7);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;color:var(--cream);font-size:1.05rem;font-weight:600;transition:.2s}
+.inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,179,75,.15)}
+.inp::placeholder{color:#6b5d8a;font-weight:400}
+.inp.err{border-color:var(--danger);animation:shakeX .4s}
+@keyframes shakeX{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.field .hint{font-size:.8rem;color:var(--mut);margin-top:7px}
+.field .hint.err-t{color:var(--danger)}
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.scroll-q{border:1px solid rgba(232,179,75,.45);border-radius:18px;padding:24px 26px;background:
+  radial-gradient(600px 200px at 50% 0%,rgba(232,179,75,.09),transparent),linear-gradient(160deg,#241a3f,#180f2d);position:relative;margin-top:16px}
+.scroll-q::before,.scroll-q::after{content:'❦';position:absolute;color:rgba(232,179,75,.5);font-size:1.1rem}
+.scroll-q::before{top:8px;left:14px}.scroll-q::after{bottom:8px;right:14px}
+.scroll-q .qt{font-family:var(--disp);font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.35;color:var(--gold2)}
+.sum-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sum-chips button{cursor:pointer;min-height:34px}
+.sum-chips button:hover{border-color:var(--gold)}
+.footnote{font-size:.76rem;color:var(--mut);margin-top:12px;font-style:italic}
+.note{border-radius:16px;padding:16px 18px;margin:14px 0;border:1px solid;display:flex;gap:13px;align-items:flex-start}
+.note svg{flex:none;margin-top:2px}
+.note b{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.note p{font-size:.92rem;color:var(--cream2)}
+.note.repeat{border-color:rgba(255,122,69,.5);background:linear-gradient(150deg,rgba(255,122,69,.09),rgba(232,79,160,.07));color:var(--ember)}
+.note.repeat b{color:var(--ember)}
+.note.return{border-color:rgba(232,79,160,.5);background:linear-gradient(150deg,rgba(232,79,160,.09),rgba(139,92,246,.08));color:var(--magenta)}
+.note.return b{color:var(--magenta)}
+.disclaimer{border:1px dashed rgba(242,178,62,.55);border-radius:16px;padding:15px 18px;background:rgba(242,178,62,.06);display:flex;gap:12px;align-items:flex-start;margin:18px 0;color:var(--warn)}
+.disclaimer svg{flex:none;margin-top:2px}
+.disclaimer p{font-size:.88rem;color:var(--cream2)}
+.disclaimer b{color:var(--warn)}
+.spread-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.spread-tile{border:1px solid var(--line2);border-radius:20px;padding:20px;background:linear-gradient(165deg,var(--ink2),var(--ink1));text-align:left;transition:.2s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.spread-tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 24px rgba(232,179,75,.15)}
+.spread-tile .lay{background:rgba(11,7,22,.55);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;padding:8px}
+.spread-tile h3{color:var(--gold2)}
+.spread-tile .cnt{position:absolute;top:14px;right:16px;font-family:var(--disp);font-size:1.6rem;color:var(--violet)}
+.spread-tile p{font-size:.84rem;color:var(--mut)}
+.spread-tile .poses{font-size:.74rem;color:var(--teal);letter-spacing:.03em}
+.spread-tile .go{margin-top:auto;color:var(--gold);font-weight:800;font-size:.85rem;display:flex;align-items:center;gap:6px}
+.table-wrap{margin-top:18px}
+.table{position:relative;margin:0 auto;width:min(940px,100%);height:calc(var(--cw)*var(--hf));
+  background:radial-gradient(ellipse at 50% 38%,#261843,#170f2c 72%);border:1px solid var(--line);border-radius:26px;
+  box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 20px 60px rgba(0,0,0,.4)}
+.table::before{content:'';position:absolute;inset:10px;border:1px solid rgba(232,179,75,.18);border-radius:18px;pointer-events:none}
+.table .corner{position:absolute;color:rgba(232,179,75,.4);font-size:1rem;pointer-events:none}
+.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;z-index:3}
+.slot .ghost{position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--cw);aspect-ratio:300/520;border:1.5px dashed rgba(157,143,184,.35);border-radius:10px}
+.slot-label{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:center;max-width:calc(var(--cw) + 22px)}
+.slot-name{font-size:.72rem;font-weight:700;color:var(--gold2);text-align:center;max-width:calc(var(--cw) + 22px);opacity:0;transition:opacity .5s}
+.slot.rev .slot-name{color:var(--magenta)}
+.slot.open .slot-name{opacity:1}
+.tarot{position:relative;width:var(--cw);aspect-ratio:300/520;cursor:pointer;perspective:1100px;user-select:none;-webkit-user-select:none}
+.t-core{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.25,.8,.25,1)}
+.tarot.up .t-core{transform:rotateY(180deg)}
+.t-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:9px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.t-front{transform:rotateY(180deg)}
+.t-face svg{display:block;width:100%;height:100%}
+.tarot:not(.up):hover .t-core{transform:rotateY(14deg) translateY(-4px)}
+.tarot.up{cursor:default}
+.tarot.up::after{content:'';position:absolute;inset:-7px;border-radius:14px;pointer-events:none;animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{box-shadow:0 0 0 0 rgba(232,179,75,.8),0 0 30px 8px rgba(55,224,200,.5);opacity:1}100%{box-shadow:0 0 0 22px rgba(232,179,75,0),0 0 60px 20px rgba(55,224,200,0);opacity:0}}
+.slot .tarot{opacity:0;transform:translate(var(--fx,0),var(--fy,0)) scale(.5) rotate(-10deg);transition:transform .75s cubic-bezier(.2,.75,.25,1),opacity .45s}
+.slot.dealt .tarot{opacity:1;transform:none}
+.deck{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:var(--cw);aspect-ratio:300/520;z-index:4;transition:opacity .6s,transform .6s}
+.deck.gone{opacity:0;transform:translate(-50%,-50%) scale(.55);pointer-events:none}
+.deck .db{position:absolute;inset:0;border-radius:9px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.deck .db:nth-child(1){transform:translate(-5px,4px) rotate(-4deg)}
+.deck .db:nth-child(2){transform:translate(4px,-2px) rotate(3deg)}
+.deck.riffle .db:nth-child(1){animation:rif1 .5s ease-in-out infinite}
+.deck.riffle .db:nth-child(2){animation:rif2 .5s ease-in-out infinite}
+.deck.riffle .db:nth-child(3){animation:rif3 .5s ease-in-out infinite}
+@keyframes rif1{50%{transform:translate(-16px,-6px) rotate(-9deg)}}
+@keyframes rif2{50%{transform:translate(15px,-9px) rotate(8deg)}}
+@keyframes rif3{50%{transform:translate(0,-14px) rotate(-2deg)}}
+.draw-status{text-align:center;margin:16px 0 4px;min-height:30px;font-family:var(--hand);font-size:1.35rem;color:var(--teal)}
+.draw-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.flip-count{font-size:.82rem;color:var(--mut);font-weight:700}
+.res-head{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px}
+.rcards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:24px 0;padding:22px 12px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 50% 30%,#221540,#150e26 75%)}
+.rcard{display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(104px,15vw,148px);position:relative}
+.rcard .pos{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.rcard .frame{width:100%;aspect-ratio:300/520;border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.rcard .frame:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 26px rgba(232,179,75,.3)}
+.rcard .frame svg{width:100%;height:100%;display:block}
+.rcard .nm{font-size:.82rem;font-weight:700;color:var(--gold2);text-align:center}
+.rcard .rv{font-size:.68rem;color:var(--magenta);font-weight:700}
+.rcard .dl{position:absolute;top:24px;right:4px;width:34px;height:34px;border-radius:8px;background:rgba(11,7,22,.85);border:1px solid var(--line2);color:var(--gold2);display:grid;place-items:center;opacity:0;transition:.2s;z-index:2}
+.rcard:hover .dl{opacity:1}
+@media(hover:none){.rcard .dl{opacity:.9}}
+.part{border:1px solid var(--line);background:linear-gradient(160deg,#1d1334,#160e29);border-radius:18px;padding:20px 22px;margin:14px 0;scroll-margin-top:calc(var(--navh) + var(--sat) + 18px);transition:box-shadow .4s}
+.part.flash{box-shadow:0 0 0 2px var(--gold),0 0 34px rgba(232,179,75,.35)}
+.part .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.part .lead{font-weight:800;color:var(--cream);font-size:1.02rem}
+.part .mean{color:var(--cream2);margin-top:6px}
+.part .theme{margin-top:10px;font-size:.92rem;color:var(--cream2);display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;padding:10px 12px;border:1px dashed rgba(55,224,200,.35);border-radius:12px;background:rgba(55,224,200,.05)}
+.part .theme .chip{flex:none;margin-top:1px}
+.part .quip{font-family:var(--hand);font-size:1.22rem;color:var(--teal);margin-top:10px;padding-left:14px;border-left:2px solid rgba(55,224,200,.4)}
+.part .quip i{font-style:normal;color:var(--mut);font-family:var(--body);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:block}
+.syn{border:1px solid rgba(232,179,75,.4);border-radius:18px;padding:22px 24px;background:radial-gradient(500px 200px at 20% 0%,rgba(232,179,75,.08),transparent),linear-gradient(160deg,#241a3f,#180f2d);margin:18px 0}
+.syn h3{color:var(--gold2);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.syn p{color:var(--cream2);margin-top:8px}
+.advice{border-left:3px solid var(--teal);background:rgba(55,224,200,.06);border-radius:0 14px 14px 0;padding:16px 20px;margin:16px 0}
+.advice b{color:var(--teal);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:5px}
+.advice p{color:var(--cream2)}
+.res-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.time-note{font-size:.82rem;color:var(--mut);display:flex;align-items:center;gap:8px;margin-top:10px}
+.j-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.j-search{flex:1;min-width:200px;position:relative}
+.j-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.j-search .inp{max-width:none;padding-left:42px}
+.sel{background:rgba(11,7,22,.7);border:1px solid var(--line2);border-radius:12px;color:var(--cream);padding:11px 14px;font-weight:600;font-size:1rem;min-height:46px}
+.sel:focus{outline:none;border-color:var(--gold)}
+.j-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.j-filters .chip{cursor:pointer;transition:.15s;min-height:34px}
+.j-filters .chip:hover{border-color:var(--gold3)}
+.j-filters .chip.on{background:linear-gradient(135deg,rgba(232,179,75,.2),rgba(232,79,160,.15));border-color:var(--gold);color:var(--gold2)}
+.jrow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:12px;background:linear-gradient(160deg,var(--ink2),var(--ink1));cursor:pointer;transition:.2s}
+.jrow:hover{border-color:var(--gold3);transform:translateX(4px);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.jminis{display:flex}
+.jminis .jm{width:32px;aspect-ratio:300/520;border-radius:4px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.5);margin-left:-10px;border:1px solid rgba(232,179,75,.3);transform:rotate(var(--r,0deg))}
+.jminis .jm:first-child{margin-left:0}
+.jminis svg{width:100%;height:100%;display:block}
+.jinfo .jq{font-weight:700;font-size:.95rem;color:var(--cream);line-height:1.4}
+.jinfo .jm2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.jinfo .jd{font-size:.74rem;color:var(--mut)}
+.jacts{display:flex;gap:8px}
+.empty{text-align:center;padding:60px 20px;border:1px dashed var(--line2);border-radius:22px;color:var(--mut)}
+.empty .hand{font-size:1.5rem;color:var(--teal);display:block;margin:14px 0 20px}
+@media(max-width:640px){.jrow{grid-template-columns:1fr;gap:10px}.jacts{justify-content:flex-end}}
+.ball-layout{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:20px}
+@media(max-width:860px){.ball-layout{grid-template-columns:1fr;gap:20px}}
+.ball-stage{display:flex;flex-direction:column;align-items:center;gap:20px;padding:26px 10px}
+.ball{width:min(300px,72vw);aspect-ratio:1;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1);animation:bfloat 6s ease-in-out infinite alternate}
+@keyframes bfloat{to{transform:translateY(-10px)}}
+.ball.showwin{animation:none;transform:rotateY(180deg)}
+.ball.shaking{animation:bshake .9s ease-in-out}
+@keyframes bshake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-9px,3px) rotate(-6deg)}30%{transform:translate(8px,-5px) rotate(5deg)}45%{transform:translate(-7px,-3px) rotate(-4deg)}60%{transform:translate(7px,4px) rotate(4deg)}75%{transform:translate(-5px,2px) rotate(-3deg)}90%{transform:translate(4px,-2px) rotate(2deg)}}
+.bface{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:radial-gradient(circle at 32% 26%,#535364 0%,#1b1b26 40%,#050509 78%);
+  box-shadow:inset -20px -26px 60px rgba(0,0,0,.85),inset 12px 14px 44px rgba(255,255,255,.07),0 30px 70px rgba(0,0,0,.6),0 0 90px rgba(139,92,246,.28)}
+.bface::before{content:'';position:absolute;left:18%;top:12%;width:26%;height:16%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.35),transparent 70%);transform:rotate(-18deg)}
+.bwin{transform:rotateY(180deg);display:grid;place-items:center}
+.win-hole{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#101a4a,#04060f 75%);box-shadow:inset 0 10px 30px rgba(0,0,0,.9),inset 0 -4px 14px rgba(59,91,214,.35),0 0 0 5px #0a0a12,0 0 0 6px rgba(232,179,75,.25);display:grid;place-items:center;position:relative;overflow:hidden}
+.win-hole::before{content:'';position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,rgba(59,91,214,.22),transparent 30%,rgba(139,92,246,.16),transparent 60%);animation:swirl 7s linear infinite}
+@keyframes swirl{to{transform:rotate(360deg)}}
+.win-hole svg{width:82%;position:relative;z-index:1;opacity:0;transform:scale(.6);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.3,1.3)}
+.win-hole.reveal svg{opacity:1;transform:scale(1)}
+.b8{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 32%,#fff,#d9d4e8 70%,#b9b2cc);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.b8 span{font-family:var(--disp);font-size:clamp(3.4rem,10vw,5.2rem);color:#0a0a12;line-height:1}
+.ball-shadow{width:60%;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);margin-top:-6px}
+.ball-verdict{border:1px solid var(--line2);border-radius:18px;padding:20px;background:linear-gradient(160deg,var(--ink2),var(--ink1));min-height:130px}
+.ball-verdict .ans{font-family:var(--disp);font-size:1.7rem;color:var(--gold2);line-height:1.2;margin:8px 0}
+.ball-verdict .snark{font-family:var(--hand);font-size:1.25rem;color:var(--teal);margin-top:8px}
+.bhist{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.bhrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(21,14,38,.55);font-size:.84rem}
+.bhrow .bq{color:var(--cream2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bhrow .bt{color:var(--mut);font-size:.72rem;flex:none}
+#toasts{position:fixed;bottom:calc(22px + var(--sab));left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(480px,92vw)}
+.toast{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,#2c1e50,#1c1236);border:1px solid rgba(232,179,75,.45);border-radius:14px;padding:13px 16px;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 20px rgba(232,179,75,.12);animation:toastIn .35s cubic-bezier(.2,.8,.3,1.2);width:100%;font-size:.9rem}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(14px) scale(.95)}}
+.toast svg{flex:none;color:var(--gold)}
+.toast .tmsg{flex:1;color:var(--cream)}
+.toast .tact{color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:3px;flex:none;padding:6px}
+.toast .tx{color:var(--mut);flex:none;width:30px;height:30px;display:grid;place-items:center}
+.toast .tx:hover{color:var(--cream)}
+footer{position:relative;z-index:10;max-width:1080px;margin:0 auto;padding:10px clamp(14px,3.5vw,32px) calc(34px + var(--sab))}
+footer .disclaimer{margin-bottom:14px}
+.foot-line{font-size:.8rem;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.foot-line a{font-weight:700}
+.foot-tiny{font-size:.72rem;color:#6b5d8a;margin-top:6px}
+@media(max-width:720px){.inp,.sel{font-size:16px}}
+@media(max-width:480px){
+  .btn{padding:12px 18px;font-size:.9rem}
+  .stats{gap:8px}.stat{padding:12px 8px}.stat b{font-size:1.5rem}.stat span{font-size:.64rem}
+  .steps-strip{gap:8px}.step-tile{padding:14px 12px}
+  .wiz-card{padding:18px 14px}.opts{grid-template-columns:1fr;gap:10px}
+  .part{padding:16px 14px}.scroll-q{padding:18px 16px}
+  .bubble p{font-size:1.18rem}.bubble{padding:13px 14px;gap:10px}.bubble .avatar{flex-basis:38px;width:38px;height:38px}
+  .rcards{gap:12px;padding:16px 8px}.rcard{width:clamp(96px,28vw,120px)}
+  .jrow{padding:12px 14px}
+  .slot-label{font-size:.58rem;max-width:calc(var(--cw) + 10px)}
+  .slot-name{font-size:.64rem;max-width:calc(var(--cw) + 10px)}
+  .draw-status{font-size:1.15rem}
+  .lamps{gap:5px}.lamp-dot{width:30px;height:30px}
+  .hero{gap:18px;margin-bottom:24px}
+  .ball-stage{padding:14px 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.15s !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+<canvas id="sky"></canvas>
+<div class="grain"></div>
+
+<nav id="nav">
+  <button class="brand" data-action="nav-home" data-nav="home" aria-label="Лампа Судьбы — на главную"></button>
+  <div class="nav-links">
+    <button data-action="nav-ritual" data-nav="ritual"></button>
+    <button data-action="nav-ball" data-nav="ball"></button>
+    <button data-action="nav-journal" data-nav="journal"></button>
+  </div>
+  <button id="installBtn" data-action="install" hidden title="Установить приложение"></button>
+  <button id="sndBtn" data-action="sound" aria-label="Звук"></button>
+</nav>
+
+<main id="app"></main>
+<noscript><div style="padding:120px 20px;text-align:center;font-family:Georgia,serif">Джин без JavaScript не работает. Включи его — и лампа оживёт.</div></noscript>
+
+<footer>
+  <div class="disclaimer" id="footDisc"></div>
+  <div class="foot-line"><span>Лампа Судьбы · Джинныч &amp; Co</span><span class="mut">·</span><span>Карты нарисованы вектором, будущее — вероятностями.</span><span id="netChip" class="chip bad" hidden>офлайн</span></div>
+  <div class="foot-line" style="margin-top:6px"><span>Автор проекта:</span><a href="https://vk.ru/archigpt" target="_blank" rel="noopener">ArchiGPT · vk.ru/archigpt</a></div>
+  <div class="foot-tiny">Таро и чёрный шар — развлечение и пища для размышлений, а не медицинская, юридическая или финансовая консультация. Все совпадения с реальностью — на совести реальности.</div>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ================= utils ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rndBuf=new Uint32Array(1);
+function rnd(){try{crypto.getRandomValues(rndBuf);return rndBuf[0]/4294967296}catch(e){return Math.random()}}
+const rint=n=>Math.floor(rnd()*n);
+const pick=a=>a[rint(a.length)];
+const chance=p=>rnd()<p;
+let UID=0; const uid=()=>'u'+(++UID);
+function plural(n,f){n=Math.abs(n)%100;const d=n%10;if(n>10&&n<20)return f[2];if(d>1&&d<5)return f[1];if(d===1)return f[0];return f[2]}
+function gapText(ms){
+  const s=Math.floor(ms/1000);
+  if(s<60)return'меньше минуты';
+  const m=Math.floor(s/60); if(m<60)return m+' '+plural(m,['минуту','минуты','минут']);
+  const h=Math.floor(m/60); if(h<24)return h+' '+plural(h,['час','часа','часов']);
+  const d=Math.floor(h/24); if(d<30)return d+' '+plural(d,['день','дня','дней']);
+  const mo=Math.floor(d/30); if(mo<12)return mo+' '+plural(mo,['месяц','месяца','месяцев']);
+  const y=Math.floor(mo/12); return y+' '+plural(y,['год','года','лет']);
+}
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function fmtDate(ts){const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())}`}
+function relTime(ts){
+  const diff=Date.now()-ts, d=new Date(ts), now=new Date();
+  const p=n=>String(n).padStart(2,'0'), tm=`${p(d.getHours())}:${p(d.getMinutes())}`;
+  if(d.toDateString()===now.toDateString())return'сегодня, '+tm;
+  const y=new Date(now); y.setDate(now.getDate()-1);
+  if(d.toDateString()===y.toDateString())return'вчера, '+tm;
+  return gapText(diff)+' назад';
+}
+const normKey=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+function decl(n,c){
+  if(!n)return n;
+  const last=n.slice(-1).toLowerCase(), prev=n.slice(-2,-1).toLowerCase();
+  if('оеиуэюёы'.includes(last))return n;
+  const stem=n.slice(0,-1), sib='жшчщ', vel='гкх';
+  const M={
+    acc:{'а':'у','я':'ю','ь':'я','й':'я'},
+    gen:{'а':(sib+vel).includes(prev)?'и':'ы','я':'и','ь':'я','й':'я'},
+    dat:{'а':'е','я':'е','ь':'ю','й':'ю'},
+    inst:{'а':(sib+'ц').includes(prev)?'ей':'ой','я':'ей','ь':'ем','й':'ем'}
+  };
+  if(M[c][last]!==undefined)return stem+M[c][last];
+  return n+{acc:'а',gen:'а',dat:'у',inst:'ом'}[c];
+}
+/* ================= storage ================= */
+const LS_KEY='lampa_sudby_v1';
+let store={data:null,ok:true};
+function defaultData(){return{readings:[],ball:[],visits:0,prevVisitTs:0,firstTs:Date.now(),lastName:'',sound:true,seeded:false,iosHint:false}}
+function loadStore(){
+  try{const raw=localStorage.getItem(LS_KEY);store.data=raw?Object.assign(defaultData(),JSON.parse(raw)):defaultData()}
+  catch(e){store.data=defaultData();store.ok=false}
+}
+function saveStore(){
+  if(!store.ok)return;
+  try{
+    if(store.data.readings.length>300)store.data.readings.length=300;
+    if(store.data.ball.length>60)store.data.ball.length=60;
+    localStorage.setItem(LS_KEY,JSON.stringify(store.data));
+  }catch(e){store.ok=false;toast('Хранилище браузера недоступно: записи живут только до перезагрузки. Джин расстроен.')}
+}
+const realReadings=()=>store.data.readings.filter(r=>!r.example);
+/* ================= sound ================= */
+let AC=null, master=null;
+function ensureAudio(){if(AC||!store.data.sound)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination)}catch(e){}}
+function tone(f0,f1,dur,type='sine',vol=.15,delay=0){
+  if(!AC||!store.data.sound)return;
+  const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f0,t);
+  if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+}
+function noise(dur,vol=.12,fc=1200,delay=0){
+  if(!AC||!store.data.sound)return;
+  const t=AC.currentTime+delay,len=Math.max(1,Math.floor(AC.sampleRate*dur));
+  const buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=AC.createBufferSource();src.buffer=buf;
+  const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=fc;f.Q.value=.9;
+  const g=AC.createGain();g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(master);src.start(t);
+}
+const sfx={
+  click(){tone(760,420,.07,'sine',.08)},
+  flip(){noise(.12,.1,1600);tone(620,930,.3,'triangle',.1,.03)},
+  shuffle(){for(let i=0;i<7;i++)noise(.05,.09,900+i*140,i*.09)},
+  deal(){tone(190,120,.14,'sine',.12);noise(.06,.05,500)},
+  bell(){tone(523,523,1.1,'sine',.14);tone(784,784,.9,'sine',.07,.02);tone(1568,1568,.5,'sine',.03,.02)},
+  genie(){tone(300,900,.55,'sine',.1);tone(302,905,.55,'triangle',.05,.03);tone(1200,1800,.4,'sine',.04,.2)},
+  shake(){for(let i=0;i<5;i++)noise(.07,.1,300+i*90,i*.13)},
+  save(){tone(440,440,.12,'triangle',.1);tone(660,660,.16,'triangle',.1,.1)},
+  bad(){tone(160,90,.35,'sawtooth',.07)}
+};
+/* ================= icons ================= */
+function icon(n,s=20){
+  const p={
+    lamp:'<path d="M4 14c0-2 2.5-3.5 6-3.5h4c3 0 5-1 6-3 .5 3-1.5 5.5-5 6l-1 2.5h-8L5 14z"/><path d="M9 10.5c.5-1.5 2-2.5 4-2.5s3.5 1 4 2.5"/><circle cx="13" cy="6" r="1.2"/><path d="M7 18h8"/>',
+    cards:'<rect x="3" y="5" width="10" height="15" rx="1.5" transform="rotate(-8 8 12)"/><rect x="11" y="4" width="10" height="15" rx="1.5" transform="rotate(6 16 12)"/><path d="M16 9l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z" fill="currentColor" stroke="none"/>',
+    ball:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="4"/><text x="12" y="12.6" text-anchor="middle" font-size="6.5" font-weight="bold" fill="currentColor" stroke="none" font-family="Georgia">8</text>',
+    book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h13"/><path d="M9 7h6M9 10h4"/>',
+    sndOn:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+    sndOff:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6M21 9l-5 6"/>',
+    spark:'<path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+    back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    trash:'<path d="M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+    copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 012-2h10"/>',
+    dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    x:'<path d="M6 6l12 12M18 6L6 18"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    heart:'<path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4.5 6.8 4.5c2 0 3.7 1.1 5.2 3 1.5-1.9 3.2-3 5.2-3 3.2 0 5.4 2.9 4.1 6.3C19.5 15.4 12 20 12 20z"/>',
+    coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5c0-1.1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8-1 1.6-2.5 2-2.5.9-2.5 2 1.1 1.8 2.5 1.8 2.5-.7 2.5-1.8"/>',
+    path:'<path d="M4 19c6 0 4-7 9-7 4 0 3-6 7-6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="6" r="1.6"/>',
+    pulse:'<path d="M3 12h4l2.5-6 4 12 2.5-6h5"/>',
+    eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+    flame:'<path d="M12 3c1 3-3 4.5-3 8a3.5 3.5 0 007 0c0-1.5-.7-2.6-1.5-3.5-.3 1-.8 1.6-1.7 2C13.5 7 14 5 12 3z"/><path d="M8 14a4.5 4.5 0 108 3.5"/>',
+    masks:'<circle cx="8.5" cy="9" r="5.5"/><path d="M6.5 8h.01M10.5 8h.01M6.5 11c1.3 1.2 2.7 1.2 4 0"/><circle cx="15.5" cy="15" r="5.5"/><path d="M13.5 14h.01M17.5 14h.01M13.5 17.5c1.3-1.2 2.7-1.2 4 0"/>',
+    scroll:'<path d="M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path d="M6 4a2 2 0 00-2 2v2h4"/><path d="M10 9h6M10 12h6M10 15h4"/>',
+    warn:'<path d="M12 3L2.5 20h19z"/><path d="M12 9.5v4.5M12 17.2v.01"/>',
+    moon:'<path d="M20 13.5A8 8 0 1110.5 4a6.5 6.5 0 009.5 9.5z"/>',
+    hand:'<path d="M8 12V6.5a1.5 1.5 0 013 0V11m0-5.5v-1a1.5 1.5 0 013 0V11m0-4.5a1.5 1.5 0 013 0V13m0-3a1.5 1.5 0 013 0v4c0 4-2.5 7-6.5 7S8 18 7 15l-2-4a1.6 1.6 0 012.7-1.6L8 12"/>',
+    redo:'<path d="M20 8a8.5 8.5 0 10.5 5"/><path d="M20 3v5h-5"/>'
+  }[n]||'';
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+}
+/* ================= genie ================= */
+function lampSVG(s=26){
+  return `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path d="M5 19c0-2.6 3.2-4.4 8-4.4h5c4 0 6.6-1.4 8-4 .8 4-1.8 7.2-6.4 7.9L18 22H9l-1.6-3z" fill="#e8b34b"/>
+    <path d="M11 14.6c.7-2 2.7-3.2 5-3.2s4.3 1.2 5 3.2" stroke="#f6d789" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="16" cy="8.6" r="1.6" fill="#f6d789"/><path d="M8 24h12" stroke="#c98a2e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M25.5 12.5c1.5-.5 2.5-1.5 3-3" stroke="#37e0c8" stroke-width="1.4" stroke-linecap="round"/>
+  </svg>`;
+}
+function genieHead(s=46){
+  const u=uid();
+  return `<svg class="avatar" width="${s}" height="${s}" viewBox="0 0 60 60" aria-hidden="true">
+    <defs><radialGradient id="${u}h" cx="40%" cy="35%"><stop offset="0%" stop-color="#7ff2dd"/><stop offset="100%" stop-color="#19b8a6"/></radialGradient></defs>
+    <path d="M30 6c-3 0-5 2-5 5l2 4h6l2-4c0-3-2-5-5-5z" fill="#1c1430"/>
+    <rect x="25" y="13" width="10" height="3.6" rx="1.8" fill="#e8b34b"/>
+    <circle cx="30" cy="33" r="17" fill="url(#${u}h)"/>
+    <path d="M13 33c-2-1-3 1-2 3l3 2" fill="#19b8a6"/><circle cx="12.5" cy="39" r="2.2" fill="#e8b34b"/>
+    <path d="M21 28l6-1.5M39 28l-6-1.5" stroke="#0e3a34" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="24" cy="32" r="2.2" fill="#0e2a26"/><circle cx="36" cy="32" r="2.2" fill="#0e2a26"/>
+    <path d="M23 40c4.5 4 9.5 4 14 0" stroke="#0e3a34" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M27 46c1.5 2.5 4.5 2.5 6 0l-1.5 5h-3z" fill="#1c1430"/>
+  </svg>`;
+}
+function genieSVG(){
+  const u=uid();
+  return `<svg viewBox="0 0 340 400" role="img" aria-label="Джинныч — джин, выходящий из лампы">
+  <defs>
+    <radialGradient id="${u}body" cx="38%" cy="30%"><stop offset="0%" stop-color="#8cf5e2"/><stop offset="55%" stop-color="#37e0c8"/><stop offset="100%" stop-color="#128a7c"/></radialGradient>
+    <linearGradient id="${u}gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6d789"/><stop offset="55%" stop-color="#e8b34b"/><stop offset="100%" stop-color="#b0742a"/></linearGradient>
+    <linearGradient id="${u}smoke" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#e8b34b" stop-opacity=".9"/><stop offset="45%" stop-color="#37e0c8" stop-opacity=".8"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity=".5"/></linearGradient>
+    <radialGradient id="${u}glow" cx="50%" cy="50%"><stop offset="0%" stop-color="#37e0c8" stop-opacity=".35"/><stop offset="100%" stop-color="#37e0c8" stop-opacity="0"/></radialGradient>
+    <filter id="${u}blur"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <ellipse cx="170" cy="352" rx="130" ry="34" fill="url(#${u}glow)"/>
+  <g class="tw-a" fill="#f6d789"><path d="M56 96l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M292 150l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/></g>
+  <g class="tw-b" fill="#e84fa0"><path d="M282 74l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/><circle cx="70" cy="200" r="3"/></g>
+  <path class="smoke-flow" d="M118 330 C 96 300 150 286 142 258 C 136 236 166 230 168 208" stroke="url(#${u}smoke)" stroke-width="13" fill="none" stroke-linecap="round" filter="url(#${u}blur)"/>
+  <g class="g-bob">
+    <path d="M168 214 C 150 236 176 244 160 262 C 148 276 168 282 158 296 C 176 288 196 274 190 252 C 186 236 200 228 192 212 Z" fill="url(#${u}body)" opacity=".9"/>
+    <path d="M136 176 C 130 208 146 224 170 224 C 196 224 210 206 204 174 C 200 152 186 142 170 142 C 154 142 140 154 136 176 Z" fill="url(#${u}body)"/>
+    <path d="M140 196 C 152 206 190 206 202 194 L 200 210 C 186 220 154 220 142 210 Z" fill="url(#${u}gold)"/>
+    <circle cx="170" cy="207" r="5" fill="#8b5cf6" stroke="#f6d789" stroke-width="1.6"/>
+    <path d="M140 168 C 118 174 108 190 112 206 C 114 214 124 216 130 210 C 138 202 142 192 148 186 Z" fill="url(#${u}body)"/>
+    <path d="M112 202 l 14 8" stroke="url(#${u}gold)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M200 166 C 220 158 232 142 234 122 C 235 112 228 106 220 110 C 210 116 206 132 198 144 Z" fill="url(#${u}body)"/>
+    <path d="M222 122 l 13 -7" stroke="url(#${u}gold)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="236" cy="112" r="9" fill="url(#${u}body)"/>
+    <g class="g-card">
+      <rect x="228" y="52" width="36" height="58" rx="5" fill="#241740" stroke="url(#${u}gold)" stroke-width="2"/>
+      <path d="M246 66l3.4 8.6 8.6 3.4-8.6 3.4-3.4 8.6-3.4-8.6-8.6-3.4 8.6-3.4z" fill="#e8b34b"/>
+      <circle cx="246" cy="98" r="3" fill="#37e0c8"/>
+    </g>
+    <path d="M156 148 h28 v10 h-28z" fill="url(#${u}body)"/>
+    <circle cx="170" cy="118" r="30" fill="url(#${u}body)"/>
+    <path d="M141 116c-4-2-6 2-4 6l5 3" fill="#128a7c"/><circle cx="140" cy="126" r="3.4" fill="url(#${u}gold)"/>
+    <path d="M170 84c-5 0-8 3-8 7l3 7h10l3-7c0-4-3-7-8-7z" fill="#1c1430"/>
+    <rect x="162" y="95" width="16" height="5" rx="2.5" fill="url(#${u}gold)"/>
+    <path d="M178 88c8-2 12 4 10 10" stroke="#1c1430" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M154 108l10-2.6M186 108l-10-2.6" stroke="#0e3a34" stroke-width="3" stroke-linecap="round"/>
+    <g class="g-blink"><ellipse cx="159" cy="115" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="181" cy="115" rx="4.6" ry="5.4" fill="#fff"/><circle cx="160" cy="116" r="2.4" fill="#132"/><circle cx="182" cy="116" r="2.4" fill="#132"/></g>
+    <path d="M168 122c1 2 3 2 4 0" stroke="#0e3a34" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M158 130c7 6 17 6 24 0" stroke="#0e3a34" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M164 140c2.5 4 9.5 4 12 0l-2.5 9h-7z" fill="#1c1430"/>
+  </g>
+  <g>
+    <ellipse cx="140" cy="368" rx="74" ry="12" fill="#000" opacity=".45"/>
+    <path d="M76 340c0-13 17-22 44-22h28c22 0 36-8 44-22 4 22-10 39-35 43l-9 15H96l-9-14z" fill="url(#${u}gold)"/>
+    <path d="M104 316c4-10 15-16 28-16s24 6 28 16" stroke="#f6d789" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="132" cy="297" rx="8" ry="5" fill="#f6d789"/><circle cx="132" cy="290" r="4" fill="url(#${u}gold)"/>
+    <path d="M188 322c14-2 24-10 28-22" stroke="#b0742a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M84 336c8 4 20 6 34 6" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M96 356h60" stroke="#8a5a20" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>`;
+}
+function bubble(text,who='Джинныч говорит'){
+  return `<div class="bubble">${genieHead(46)}<div><span class="who">${esc(who)}</span><p>${text}</p></div></div>`;
+}
+/* ================= SVG helpers ================= */
+const G='#e8b34b', G2='#f6d789', CR='#f3e9d6';
+function starP(cx,cy,n,R,r,fill,rot=0,op=1){
+  let pts=[];
+  for(let i=0;i<n*2;i++){const rad=i%2?r:R,a=Math.PI*i/n-Math.PI/2+rot;pts.push((cx+rad*Math.cos(a)).toFixed(1)+','+(cy+rad*Math.sin(a)).toFixed(1))}
+  return `<polygon points="${pts.join(' ')}" fill="${fill}" opacity="${op}"/>`;
+}
+function rays(cx,cy,n,r1,r2,st,w=2,op=.9){
+  let s='';for(let i=0;i<n;i++){const a=Math.PI*2*i/n;
+    s+=`<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}" stroke="${st}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`}
+  return s;
+}
+/* Исправленный полумесяц: внешняя дуга r, внутренняя — большего радиуса (корректная хорда) */
+function cres(cx,cy,r,fill,rot=0){
+  return `<path d="M ${cx} ${cy-r} A ${r} ${r} 0 1 0 ${cx} ${cy+r} A ${(r*1.35).toFixed(2)} ${(r*1.35).toFixed(2)} 0 0 1 ${cx} ${cy-r} Z" fill="${fill}" transform="rotate(${rot} ${cx} ${cy})"/>`;
+}
+function heart(cx,cy,r,f){return `<path d="M ${cx} ${cy+r} C ${cx-r*1.4} ${cy+r*.1} ${cx-r*.9} ${cy-r*.9} ${cx} ${cy-r*.25} C ${cx+r*.9} ${cy-r*.9} ${cx+r*1.4} ${cy+r*.1} ${cx} ${cy+r} Z" fill="${f}"/>`}
+function infty(cx,cy,st,w=3){return `<path d="M ${cx-24} ${cy} C ${cx-24} ${cy-14} ${cx-4} ${cy-14} ${cx} ${cy} C ${cx+4} ${cy+14} ${cx+24} ${cy+14} ${cx+24} ${cy} C ${cx+24} ${cy-14} ${cx+4} ${cy-14} ${cx} ${cy} C ${cx-4} ${cy+14} ${cx-24} ${cy+14} ${cx-24} ${cy} Z" fill="none" stroke="${st}" stroke-width="${w}"/>`}
+function cup(x,y,f){return `<path d="M ${x-13} ${y} h26 c0 10 -5 16 -13 16 s-13 -6 -13 -16z" fill="${f}"/><line x1="${x}" y1="${y+16}" x2="${x}" y2="${y+24}" stroke="${f}" stroke-width="3"/><line x1="${x-9}" y1="${y+25}" x2="${x+9}" y2="${y+25}" stroke="${f}" stroke-width="3" stroke-linecap="round"/>`}
+function swordV(x,y1,y2,st){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${st}" stroke-width="4" stroke-linecap="round"/><line x1="${x-12}" y1="${y2-14}" x2="${x+12}" y2="${y2-14}" stroke="${st}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y2-4}" r="4.5" fill="${st}"/>`}
+function fig(x,y,s,f){return `<circle cx="${x}" cy="${y-26*s}" r="${9*s}" fill="${f}"/><path d="M ${x-13*s} ${y+22*s} C ${x-13*s} ${y-12*s} ${x+13*s} ${y-12*s} ${x+13*s} ${y+22*s} Z" fill="${f}"/>`}
+function towerS(x,y,w,h,f){let c='';for(let i=0;i<3;i++)c+=`<rect x="${x+i*(w/3)+2}" y="${y-8}" width="${w/3-4}" height="9" fill="${f}"/>`;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>${c}<rect x="${x+w/2-4}" y="${y+h*.35}" width="8" height="13" rx="3" fill="#0b0716"/>`}
+function flame(x,y,s,f){return `<path d="M ${x} ${y-14*s} C ${x+8*s} ${y-4*s} ${x+7*s} ${y+6*s} ${x} ${y+9*s} C ${x-7*s} ${y+6*s} ${x-8*s} ${y-4*s} ${x} ${y-14*s} Z" fill="${f}"/>`}
+function wheat(x,y,dir,f){let s=`<path d="M ${x} ${y} C ${x+8*dir} ${y-30} ${x+6*dir} ${y-60} ${x+14*dir} ${y-84}" stroke="${f}" stroke-width="2.5" fill="none"/>`;for(let i=0;i<5;i++){const yy=y-16-i*15;s+=`<ellipse cx="${x+(6+i)*dir}" cy="${yy}" rx="7" ry="3.4" fill="${f}" transform="rotate(${dir*(-30-i*4)} ${x+(6+i)*dir} ${yy})"/>`}return s}
+function keyS(x,y,rot,f){return `<g transform="rotate(${rot} ${x} ${y})"><circle cx="${x}" cy="${y-22}" r="9" fill="none" stroke="${f}" stroke-width="3.4"/><line x1="${x}" y1="${y-13}" x2="${x}" y2="${y+26}" stroke="${f}" stroke-width="3.4"/><line x1="${x}" y1="${y+18}" x2="${x+8}" y2="${y+18}" stroke="${f}" stroke-width="3.4"/><line x1="${x}" y1="${y+26}" x2="${x+10}" y2="${y+26}" stroke="${f}" stroke-width="3.4"/></g>`}
+function dogS(x,y,f,flip=1){return `<g transform="translate(${x} ${y}) scale(${flip} 1)"><ellipse cx="0" cy="0" rx="14" ry="7" fill="${f}"/><circle cx="13" cy="-7" r="5.5" fill="${f}"/><path d="M15 -12l4-4 1 5z" fill="${f}"/><path d="M-13 -3c-5-2-7-6-5-9" stroke="${f}" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="-7" y1="6" x2="-7" y2="13" stroke="${f}" stroke-width="3"/><line x1="7" y1="6" x2="7" y2="13" stroke="${f}" stroke-width="3"/></g>`}
+function sphinxS(x,y,f,flip=1){return `<g transform="translate(${x} ${y}) scale(${flip} 1)"><ellipse cx="-4" cy="4" rx="17" ry="10" fill="${f}"/><rect x="6" y="-12" width="9" height="17" rx="3" fill="${f}"/><circle cx="11" cy="-16" r="6.5" fill="${f}"/><path d="M4 -20l7-7 7 7-3 5h-8z" fill="${f}"/></g>`}
+/* ================= 22 старших аркана + тематические трактовки ================= */
+const ROM=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const SPHERE_ORDER=['love','work','fate','health','mystery'];
+const CARDS=[
+{n:'Шут',hue:'#ffd166',
+ th:{u:['Флирт и свежесть: «давай попробуем» без тяжёлых клятв.','Новый проект или смелый пивот; опыт придёт в полёте.','Чистый лист и открытая дверь; маршрут не размечен.','Тело просит игры и движения, а не жёсткого режима.','Знак «не усложняй»: ответ проще, чем кажется.'],
+     r:['Свобода или бегство? Проверь, нет ли «без обязательств» вместо близости.','Хаос дедлайнов и «с понедельника»; нужен один взрослый план.','Топтание на пороге: прыгать страшно, стоять скучно.','Риск перегруза «на авось»; сон и вода скучнее, но работают.','Самообман: желаемое выдаётся за знак.']},
+ up:{k:'начало, лёгкость, прыжок веры',v:1,m:'Судьба предлагает шаг в неизвестность — без гарантий, зато с ветром в волосах. Наивность здесь не слабость, а пропуск туда, куда скучные взрослые не проходят.',j:'Карта говорит: «Поехали!» Страховка, правда, в комплект не входит.'},
+ rev:{k:'хаос, необдуманный риск',v:-1,m:'Прыжок без парашюта выглядит смело ровно до момента приземления. Сейчас легко перепутать смелость с «а давайте просто не думать».',j:'Шут перевёрнут — это когда клоун уронил весь реквизит. Включая себя.'},
+ art:a=>`<circle cx="92" cy="140" r="30" fill="${a}"/>${rays(92,140,12,36,50,a,2.5)}<path d="M40 330 L 150 330 L 175 348 L 175 420 L 40 420 Z" fill="#241740" stroke="${G}" stroke-width="1.5"/><line x1="120" y1="200" x2="185" y2="290" stroke="${G}" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="196" r="16" fill="${a}" opacity=".9"/><path d="M96 178c8-10 20-10 26 0" stroke="${CR}" stroke-width="2" fill="none"/><circle cx="205" cy="305" r="8" fill="${CR}"/>${starP(205,305,5,11,5,CR)}<circle cx="205" cy="305" r="3.5" fill="${a}"/>${dogS(218,352,CR,-1)}<path d="M70 250c14-4 24 4 22 16" stroke="${CR}" stroke-width="2" fill="none" opacity=".7"/>`},
+{n:'Маг',hue:'#e84fa0',
+ th:{u:['Харизма и инициатива: первый шаг за тобой.','Все ресурсы на столе: презентуй и запускай.','Ты автор сценария, а не пассажир.','Энергия управляема: настройка режима даст максимум.','Разгадка в твоих руках: инструменты уже есть.'],
+     r:['Манипуляции и обещания без доставки; смотри на поступки.','Расфокус и «стартап ради стартапа»; один фокус.','Энергия уходит в иллюзии; верни себе пульт.','Перегрев от многозадачности; выключи лишние вкладки.','Кто-то жонглирует фактами; проверь источник.']},
+ up:{k:'воля, мастерство, ресурсы',v:2,m:'Все инструменты уже на столе — осталось перестать смотреть на них и начать колдовать. У тебя достаточно сил, чтобы превратить «хочу» в «сделано».',j:'Маг не ждёт понедельника. Маг сам себе понедельник.'},
+ rev:{k:'манипуляции, расфокус',v:-1,m:'Кто-то ловко жонглирует словами — возможно, ты сам. Талант есть, фокус не удался: энергия уходит на иллюзии вместо дела.',j:'Фокусник достал из шляпы кролика. Кролик тоже в шоке от происходящего.'},
+ art:a=>`${infty(150,142,a,3.5)}${fig(150,278,1.5,'#2c1c4e')}<circle cx="150" cy="238" r="14" fill="${a}" opacity=".25"/><line x1="163" y1="258" x2="196" y2="188" stroke="${CR}" stroke-width="4" stroke-linecap="round"/><line x1="196" y1="188" x2="203" y2="172" stroke="${G}" stroke-width="4" stroke-linecap="round"/>${starP(205,166,4,10,4,G2)}<line x1="137" y1="262" x2="112" y2="312" stroke="${CR}" stroke-width="4" stroke-linecap="round"/><rect x="92" y="352" width="116" height="9" rx="3" fill="${G}"/>${cup(112,376,a)}${swordV(146,368,404,G)}<circle cx="178" cy="390" r="11" fill="${G}"/>${starP(178,390,5,7,3,'#241740')}<line x1="200" y1="372" x2="206" y2="402" stroke="${a}" stroke-width="4" stroke-linecap="round"/>`},
+{n:'Жрица',hue:'#8ecbff',
+ th:{u:['Чувства зреют молча; не дави и не торопи.','Интуиция в переговорах; слушай паузы и намёки.','Ответ внутри; тишина громче советов.','Тело шепчет: отдых, циклы, мягкий режим.','Тайна приоткроется тому, кто не ломится.'],
+     r:['Секреты и молчанка; один честный вопрос лучше месяца догадок.','Кулуарные решения; запроси факты письменно.','Игнор интуиции ведёт кругами.','Усталость глушится кофе; верни себе звук.','Додумывание вместо фактов; отдели страхи.']},
+ up:{k:'интуиция, тайна, тишина',v:1,m:'Ответ уже внутри, просто он шепчет, а ты требуешь крик. Не торопи события: то, что зреет в тишине, созреет прочнее.',j:'Жрица знает всё, но молчит. Потому что спойлеры — зло.'},
+ rev:{k:'самообман, секреты',v:-1,m:'Внутренний голос не замолчал — ты просто выключил ему звук. Тайное копится и грозит выпасть из шкафа вместе со скелетами.',j:'Интуиция стучала в дверь. Ты сделал вид, что тебя нет дома.'},
+ art:a=>`<rect x="70" y="150" width="26" height="196" rx="4" fill="#241740" stroke="${G}" stroke-width="1.5"/><rect x="204" y="150" width="26" height="196" rx="4" fill="${a}" opacity=".28"/><rect x="204" y="150" width="26" height="196" rx="4" fill="none" stroke="${G}" stroke-width="1.5"/><rect x="66" y="140" width="34" height="12" rx="3" fill="${G}"/><rect x="200" y="140" width="34" height="12" rx="3" fill="${G}"/><text x="83" y="200" font-size="16" fill="${G2}" text-anchor="middle" font-family="Georgia">B</text><text x="217" y="200" font-size="16" fill="${G2}" text-anchor="middle" font-family="Georgia">J</text><path d="M96 162 C 130 190 170 190 204 162" stroke="${a}" stroke-width="2.5" fill="none" opacity=".8"/><circle cx="120" cy="178" r="4" fill="${a}"/><circle cx="150" cy="184" r="4" fill="${a}"/><circle cx="180" cy="178" r="4" fill="${a}"/><circle cx="150" cy="126" r="11" fill="${a}"/><path d="M136 122c-6-8-4-16 2-20M164 122c6-8 4-16-2-20" stroke="${G}" stroke-width="3" fill="none"/><circle cx="150" cy="104" r="5" fill="${G}"/><rect x="126" y="286" width="48" height="16" rx="8" fill="${CR}"/><text x="150" y="298" font-size="9" fill="#241740" text-anchor="middle" font-weight="bold" font-family="Georgia">ТАЙНА</text>${cres(150,352,20,a,-90)}`},
+{n:'Императрица',hue:'#57d98a',
+ th:{u:['Тепло и совместный рост; возможно пополнение семьи или чувств.','Проект растёт и плодоносит; взращивай, не торопи.','Период изобилия и мягкой силы.','Восстановление через заботу: сон, еда, красота.','Знак созидания: что взрастишь, то и пожнёшь.'],
+     r:['Гиперопека или растворение в партнёре; верни границы.','Застой и опека проекта до удушья; отпусти контроль.','Отдаёшь больше, чем получаешь; баланс.','Истощение от заботы о всех, кроме себя.','Щедрость без себя — не щедрость.']},
+ up:{k:'рост, забота, изобилие',v:2,m:'Что-то живое требует тепла: проект, чувство, сад на подоконнике. Полей вниманием — и оно вырастет пышнее, чем твои планы на отпуск.',j:'Императрица напоминает: даже кактусы цветут, если их не забывать поливать. Себя — тоже.'},
+ rev:{k:'застой, гиперопека',v:-1,m:'Забота превратилась в удушающее одеяло, а рост — в топтание на месте. Отпусти хватку: не всё растёт, если тянуть за листья.',j:'Гиперопека — это когда фикус попросил перевести его в другую квартиру.'},
+ art:a=>{let st='';for(let i=0;i<7;i++){const x=90+i*20,y=132-Math.sin(i/6*Math.PI)*16;st+=starP(x,y,5,6,2.6,G2)}return `${st}<circle cx="150" cy="228" r="34" fill="none" stroke="${a}" stroke-width="5"/><line x1="150" y1="262" x2="150" y2="316" stroke="${a}" stroke-width="5"/><line x1="130" y1="292" x2="170" y2="292" stroke="${a}" stroke-width="5"/>${wheat(84,392,1,a)}${wheat(216,392,-1,a)}${heart(206,330,12,'#e84fa0')}<path d="M56 400 C 110 384 190 384 244 400" stroke="${G}" stroke-width="2" fill="none"/>`}},
+{n:'Император',hue:'#ff7a45',
+ th:{u:['Надёжность и серьёзные намерения; структура спасает романтику.','Порядок, дедлайны, лидерство; возьми руль.','Опора и правила игры работают на тебя.','Режим и дисциплина — твоё лекарство.','Знак структуры: хаос отступает перед планом.'],
+     r:['Контроль и упрямство вместо диалога; корона жмёт?','Микроменеджмент или бунт против правил; выбери гибкость.','Страх, надевший корону; отпусти хватку.','Зажимы и «терпи»; тело не солдат.','Знак власти: кто тут на самом деле управляет?']},
+ up:{k:'порядок, структура, опора',v:1,m:'Хаос отступает перед расписанием и твёрдым «нет». Наведи порядок в одном углу жизни — и остальные углы подтянутся из уважения.',j:'Император составил план. Плану понравился Император.'},
+ rev:{k:'контроль, упрямство',v:-1,m:'Трон шатается, потому что контроль заменил доверие. Жёсткость сейчас — не сила, а страх, надевший корону.',j:'Тиран — это тот, кто построил забор даже вокруг песочницы.'},
+ art:a=>`<path d="M52 340 L 100 268 L 140 330 L 190 252 L 248 340 Z" fill="#241740" stroke="${a}" stroke-width="1.5" opacity=".8"/><rect x="106" y="182" width="88" height="164" rx="6" fill="#2c1c4e" stroke="${G}" stroke-width="2"/><path d="M112 190c-12-2-16-14-8-22 6-6 14-4 16 4M188 190c12-2 16-14 8-22-6-6-14-4-16 4" stroke="${a}" stroke-width="4" fill="none"/><path d="M128 158l8-14 8 12 8-14 8 12 8-14 8 14z" fill="${G}"/><line x1="122" y1="212" x2="122" y2="300" stroke="${G}" stroke-width="4"/><circle cx="122" cy="204" r="8" fill="none" stroke="${G}" stroke-width="3.5"/><line x1="114" y1="222" x2="130" y2="222" stroke="${G}" stroke-width="3.5"/><circle cx="178" cy="296" r="14" fill="${a}"/><line x1="178" y1="278" x2="178" y2="286" stroke="${G}" stroke-width="3"/><line x1="172" y1="281" x2="184" y2="281" stroke="${G}" stroke-width="3"/><rect x="100" y="346" width="100" height="10" rx="3" fill="${G}"/>`},
+{n:'Иерофант',hue:'#e8b34b',
+ th:{u:['Серьёзность, традиции, возможно свадьба или знакомство с семьёй.','Наставник, обучение, проверенные методики.','Проверенный путь и урок от старшего.','Классический режим и врач, а не магия.','Знак через традицию или учителя.'],
+     r:['Чужие «так принято» давят на пару; ваш устав — ваш.','Догмы и бюрократия мешают; или бунт ради бунта.','Пора переписать устаревшие правила.','Не слепо верь авторитетам; слушай и тело.','Традиция держит стену или картину?']},
+ up:{k:'традиции, наставник, правила',v:0,m:'Проверенный путь скучнее, зато на нём уже убрали грабли. Наставник, правило или старая добрая инструкция сэкономят тебе три шишки.',j:'Иерофант прочёл инструкцию. Да, такие люди существуют.'},
+ rev:{k:'догмы, чужие правила',v:-1,m:'Тебе тесно в чужих уставах, и это честно. Но прежде чем ломать традицию, проверь: она держит стену или просто картину.',j:'Бунтарь покрасил забор. Забор был несущим.'},
+ art:a=>`<path d="M126 156c0-16 10-26 24-26s24 10 24 26" fill="none" stroke="${a}" stroke-width="4"/><path d="M132 142c0-12 8-20 18-20s18 8 18 20" fill="none" stroke="${G}" stroke-width="4"/><path d="M138 128c0-8 5-14 12-14s12 6 12 14" fill="none" stroke="${a}" stroke-width="4"/><line x1="150" y1="100" x2="150" y2="116" stroke="${G}" stroke-width="3.5"/><line x1="143" y1="107" x2="157" y2="107" stroke="${G}" stroke-width="3.5"/><path d="M138 208 v-26 a5 5 0 0 1 10 0 v18 M148 200 v-32 a5 5 0 0 1 10 0 v32 M158 206 v-22 a5 5 0 0 1 10 0 v26 c0 16 -8 24 -18 24 s-16 -8 -16 -20z" fill="${CR}" opacity=".92"/>${keyS(128,330,-24,G)}${keyS(172,330,24,a)}${fig(84,382,.8,'#2c1c4e')}${fig(216,382,.8,'#2c1c4e')}<circle cx="84" cy="360" r="7" fill="${a}" opacity=".5"/><circle cx="216" cy="360" r="7" fill="${a}" opacity=".5"/>`},
+{n:'Влюблённые',hue:'#ff6b9d',
+ th:{u:['Выбор сердцем, союз, настоящее «да».','Партнёрство и сделка по любви; выбирай ценности.','Развилка, где решает сердце.','Гармония тела и головы; баланс.','Знак выбора: два пути, одно сердце.'],
+     r:['Разлад ценностей и сомнения; кто-то третий — «между нами».','Конфликт партнёров или оффер с подвохом.','Выбор откладывается — и это тоже выбор.','Внутренний конфликт съедает энергию.','Знак честности с собой.']},
+ up:{k:'выбор, союз, притяжение',v:2,m:'Две дороги сходятся в сердце, и выбор придётся делать сердцем же — голова тут только консультирует. Союз, честность и настоящее «да» меняют весь расклад.',j:'Купидон перезарядился. Уклоняться бесполезно.'},
+ rev:{k:'разлад, сомнения',v:-1,m:'Между «хочу» и «надо» застряло «мы». Недосказанность работает как ржавчина: тихо, но глубоко.',j:'Лебединая пара развелась. Лебеди делят пруд.'},
+ art:a=>`<circle cx="150" cy="118" r="24" fill="${G2}"/>${rays(150,118,12,30,42,G,2)}<path d="M96 168 C 118 148 142 148 150 162 C 158 148 182 148 204 168 C 186 162 168 166 150 178 C 132 166 114 162 96 168Z" fill="${a}" opacity=".85"/>${heart(126,240,17,a)}${heart(174,240,17,G)}<path d="M138 244c8 6 16 6 24 0" stroke="${CR}" stroke-width="2.5" fill="none"/>${fig(114,344,1.15,'#2c1c4e')}${fig(186,344,1.15,'#3a2450')}<circle cx="114" cy="314" r="10" fill="${a}" opacity=".3"/><circle cx="186" cy="314" r="10" fill="${G}" opacity=".3"/><line x1="66" y1="300" x2="66" y2="386" stroke="#57d98a" stroke-width="4"/><circle cx="66" cy="288" r="16" fill="#57d98a" opacity=".7"/>${flame(236,300,1.1,'#ff7a45')}<line x1="236" y1="312" x2="236" y2="386" stroke="#8a5a20" stroke-width="4"/>`},
+{n:'Колесница',hue:'#5aa7ff',
+ th:{u:['Напор и общий курс; поездка или переезд сближают.','Победа, повышение, запуск; держи поводья.','Скорость на твоей стороне, если есть курс.','Тонус и выносливость; спорт по плану.','Знак движения: ответ придёт в дороге.'],
+     r:['Тянут в разные стороны; «кто главный» вместо «куда вместе».','Занос и выгорание на скорости; сначала руль.','Буксование: энергия есть, курса нет.','Перегруз и травмы от «быстрее-выше-сильнее».','Сначала направление, потом скорость.']},
+ up:{k:'рывок, победа, курс',v:2,m:'Поводья в руках — значит, скорость теперь твой союзник, а не угроза. Победа достаётся тому, кто держит курс, а не того, кто громче кричит.',j:'Колесница обгоняет пробки судьбы. Поворотники, увы, не предусмотрены.'},
+ rev:{k:'занос, потеря контроля',v:-1,m:'Сфинксы тянут в разные стороны, потому что возница засмотрелся в телефон. Соберись: сначала направление, потом газ.',j:'Колесницу занесло. Сфинксы пишут объяснительную.'},
+ art:a=>`${starP(150,116,5,12,5,G2)}<rect x="98" y="140" width="104" height="12" rx="4" fill="#241740" stroke="${G}" stroke-width="1.5"/><circle cx="116" cy="146" r="2.5" fill="${a}"/><circle cx="150" cy="146" r="2.5" fill="${a}"/><circle cx="184" cy="146" r="2.5" fill="${a}"/><line x1="104" y1="152" x2="104" y2="240" stroke="${G}" stroke-width="3"/><line x1="196" y1="152" x2="196" y2="240" stroke="${G}" stroke-width="3"/><rect x="108" y="240" width="84" height="58" rx="6" fill="#2c1c4e" stroke="${a}" stroke-width="2.5"/>${starP(150,268,4,12,5,a)}<circle cx="150" cy="322" r="24" fill="none" stroke="${G}" stroke-width="4"/>${rays(150,322,6,4,22,G,2.5)}${sphinxS(106,378,'#181026',1)}${sphinxS(194,378,CR,-1)}<path d="M92 396h116" stroke="${G}" stroke-width="2" opacity=".6"/>`},
+{n:'Сила',hue:'#ffb347',
+ th:{u:['Мягкая власть и терпение; страсть приручена нежностью.','Дипломатия сильнее давления; укроти дедлайн-льва.','Буря слушается шёпота; спокойствие — суперсила.','Мягкая дисциплина: дыхание, йога, регулярность.','Знак приручения страха.'],
+     r:['Вспышки ревности и борьба за власть; льву нужно внимание.','Срывы и продавливание; мёд вместо кнута.','Внутренний бунт; договаривайся с собой.','Нервы на пределе; сон — голодный лев.','Страх приручается, а не воюется.']},
+ up:{k:'мягкая мощь, терпение',v:1,m:'Лев внутри укрощается не криком, а спокойной ладонью. Настоящая власть — это когда буря слушается твоего шёпота.',j:'Сила погладила льва. Лев замурчал и подписал договор.'},
+ rev:{k:'вспышки, неуверенность',v:-1,m:'Внутренний лев рычит, потому что его давно не кормили вниманием. Не воюй с собой — договаривайся.',j:'Лев объявил забастовку. Требует больше сна и меньше драм.'},
+ art:a=>`${infty(150,146,a,3.5)}${rays(150,268,18,44,62,a,3,.8)}<circle cx="150" cy="268" r="42" fill="#c9812e"/><circle cx="150" cy="268" r="33" fill="#e8a54b"/><circle cx="138" cy="260" r="4" fill="#241740"/><circle cx="162" cy="260" r="4" fill="#241740"/><ellipse cx="150" cy="280" rx="12" ry="9" fill="#f6d789"/><path d="M146 276h8l-4 6z" fill="#241740"/><path d="M150 282v6M142 290c4 4 12 4 16 0" stroke="#241740" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M110 186 C 124 196 136 210 142 232" stroke="${CR}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="143" cy="236" r="7" fill="${CR}"/><circle cx="96" cy="384" r="4" fill="${a}"/><circle cx="150" cy="392" r="4" fill="#e84fa0"/><circle cx="204" cy="384" r="4" fill="${a}"/>`},
+{n:'Отшельник',hue:'#9d8fb8',
+ th:{u:['Пауза для понимания себя; одиночество как подготовка.','Экспертиза, глубина, работа в тишине.','Фонарь светит на шаг; медленно, но верно.','Тишина, сон, цифровой детокс.','Ответ придёт в уединении.'],
+     r:['Изоляция и «мне никто не нужен» как защита.','Застрял в анализе без действий; пора из пещеры.','Прятки вместо поиска.','Одиночество давит; люди — тоже витамин.','Хватит искать себя — пора показывать.']},
+ up:{k:'поиск, уединение, мудрость',v:0,m:'Фонарь светит только на шаг вперёд — и этого достаточно. Отойди от шума: ответ растёт там, где никто не лайкает.',j:'Отшельник ушёл в режим «не беспокоить». Навсегда? Пока не разберётся.'},
+ rev:{k:'изоляция, бегство',v:-1,m:'Уединение затянулось и стало прятками. Мудрость отличается от пряток тем, что из неё возвращаются с добром.',j:'Отшельник третий месяц «ищет себя». С картой нашёл бы быстрее.'},
+ art:a=>`<path d="M50 400 L 130 240 L 168 320 L 206 260 L 252 400 Z" fill="#241740" stroke="${a}" stroke-width="1.5"/><path d="M118 386 C 112 300 128 258 146 252 C 166 258 176 300 172 386 Z" fill="#3a2a63"/><path d="M132 262c0-14 8-22 16-22s16 8 16 22c-6 8-26 8-32 0z" fill="#181026"/><line x1="104" y1="212" x2="104" y2="386" stroke="${G}" stroke-width="4" stroke-linecap="round"/><line x1="146" y1="286" x2="196" y2="248" stroke="#3a2a63" stroke-width="7" stroke-linecap="round"/><rect x="188" y="228" width="30" height="40" rx="5" fill="#181026" stroke="${G}" stroke-width="2.5"/>${starP(203,248,6,11,5,G2)}<circle cx="203" cy="248" r="20" fill="${G2}" opacity=".18"/>${rays(203,248,8,26,36,G2,1.6,.6)}<path d="M196 228c2-6 12-6 14 0" stroke="${G}" stroke-width="2.5" fill="none"/>`},
+{n:'Колесо Фортуны',hue:'#37e0c8',
+ th:{u:['Поворот цикла: встреча, возврат бывшего, новый виток.','Удачный момент, оффер «из ниоткуда»; лови.','Колесо пошло вверх; цикл на твоей стороне.','Волна подъёма; используй для привычек.','Это уже было, но на новом уровне.'],
+     r:['«День сурка» сценариев; смени пластинку.','Полоса задержек; не ставь всё на один момент.','Сопротивление циклу удлиняет полосу; отпусти.','Качели энергии; стабилизируй режим.','Цикл не спрашивает разрешения.']},
+ up:{k:'цикл, удача, поворот',v:1,m:'Колесо скрипнуло и пошло вверх — лови момент, он не бронируется. То, что казалось случайностью, оказывается расписанием судьбы.',j:'Фортуна крутит барабан. Ставки приняты, возврату не подлежит.'},
+ rev:{k:'полоса невезения',v:-1,m:'Спица застряла в старых обидах, и колесо прокручивается вхолостую. Отпусти то, что уже проехало: цикл не спрашивает разрешения.',j:'Колесо фортуны спустило. Фортуна вызывает шиномонтаж.'},
+ art:a=>`<circle cx="150" cy="252" r="82" fill="none" stroke="${G}" stroke-width="6"/><circle cx="150" cy="252" r="54" fill="none" stroke="${a}" stroke-width="3"/>${rays(150,252,8,14,80,G,3,.85)}<circle cx="150" cy="252" r="15" fill="#241740" stroke="${G2}" stroke-width="2.5"/>${starP(150,252,4,8,3,G2)}<text x="150" y="188" font-size="15" fill="${CR}" text-anchor="middle" font-family="Georgia">Т</text><text x="216" y="258" font-size="15" fill="${CR}" text-anchor="middle" font-family="Georgia">А</text><text x="150" y="326" font-size="15" fill="${CR}" text-anchor="middle" font-family="Georgia">Р</text><text x="84" y="258" font-size="15" fill="${CR}" text-anchor="middle" font-family="Georgia">О</text><path d="M62 320 c -10 -14 6 -22 0 -36 c -5 -12 8 -18 4 -30" stroke="#57d98a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="66" cy="250" r="4" fill="#57d98a"/><path d="M136 160l14-18 14 18z" fill="${a}"/><line x1="164" y1="150" x2="178" y2="132" stroke="${G}" stroke-width="3"/>`},
+{n:'Справедливость',hue:'#f6d789',
+ th:{u:['Честный разговор и баланс «даю-беру».','Договор, суд, честная оценка; бумаги в порядке.','Причинность работает: что посеял, то и всходит.','Баланс нагрузки и отдыха; анализы покажут правду.','Весы не льстят: знак про честность.'],
+     r:['Перекос и обиды «я больше вкладываюсь»; пересчитайте.','Несправедливые условия или кривые документы.','Уход от ответственности аукнется.','Работа съела сон; перекос.','Кто-то подкручивает весы.']},
+ up:{k:'баланс, честность, причинность',v:1,m:'Весы показывают ровно то, что на них положили — без скидок на обаяние. Честный расчёт сейчас выгоднее красивого самообмана.',j:'Справедливость взвесила всё. Даже твои «ну почти не считается».'},
+ rev:{k:'перекос, нечестность',v:-1,m:'Кто-то подкручивает весы — возможно, из лучших побуждений. Верни честность в уравнение, иначе решение треснет.',j:'Весы соврали. Справедливость взяла паузу на кофе и разбор полётов.'},
+ art:a=>`${swordV(150,132,330,G)}<path d="M136 128l6-10 8 8 8-8 6 10z" fill="${a}"/><line x1="92" y1="206" x2="208" y2="206" stroke="${a}" stroke-width="4" stroke-linecap="round"/><line x1="92" y1="206" x2="82" y2="248" stroke="${CR}" stroke-width="1.8"/><line x1="92" y1="206" x2="102" y2="248" stroke="${CR}" stroke-width="1.8"/><line x1="208" y1="206" x2="198" y2="248" stroke="${CR}" stroke-width="1.8"/><line x1="208" y1="206" x2="218" y2="248" stroke="${CR}" stroke-width="1.8"/><path d="M72 248 A 22 12 0 0 0 112 248 Z" fill="${a}"/><path d="M188 248 A 22 12 0 0 0 228 248 Z" fill="${a}"/><rect x="66" y="150" width="14" height="200" rx="3" fill="#241740" opacity=".8"/><rect x="220" y="150" width="14" height="200" rx="3" fill="#241740" opacity=".8"/><path d="M60 380h180" stroke="${G}" stroke-width="2" opacity=".5"/>`},
+{n:'Повешенный',hue:'#7fd4ff',
+ th:{u:['Пауза и взгляд под другим углом; жертва ради смысла.','Проект заморожен; используй паузу для переосмысления.','Подвешенность учит видеть иначе.','Вынужденный отдых; не сопротивляйся.','Знак: переверни вопрос.'],
+     r:['Затянутая жертва и «я всё терплю»; слезай с крючка.','Болото согласований; страдание не KPI.','Пауза стала образом жизни.','Застой; движение лечит.','Жертва без смысла — просто потеря.']},
+ up:{k:'пауза, новый угол зрения',v:0,m:'Мир вверх ногами — и внезапно видно то, что пряталось за привычкой. Пауза не наказание, а другая точка обзора.',j:'Повешенный висит и не жалуется. Говорит, вид отличный.'},
+ rev:{k:'затянувшаяся жертва',v:-1,m:'Пауза превратилась в болото, а жертва — в подписку без отмены. Слезай с крючка: страдание не конвертируется в бонусы.',j:'Висеть полезно. Но не как образ жизни.'},
+ art:a=>`<rect x="88" y="138" width="124" height="12" rx="4" fill="#8a5a20"/><circle cx="92" cy="144" r="6" fill="#57d98a"/><circle cx="208" cy="144" r="6" fill="#57d98a"/><circle cx="102" cy="136" r="4" fill="#57d98a"/><circle cx="198" cy="136" r="4" fill="#57d98a"/><line x1="150" y1="150" x2="150" y2="192" stroke="${CR}" stroke-width="2.5"/><path d="M150 192 v 56 M150 214 l 26 22 M150 248 l -14 26 M150 248 l 14 26" stroke="${a}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M136 274 l 14 26 l 14 -26" stroke="${a}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="150" cy="322" r="19" fill="#e8c39a"/><circle cx="150" cy="322" r="30" fill="none" stroke="${G2}" stroke-width="3" opacity=".9"/>${rays(150,322,12,33,41,G2,1.6,.6)}<path d="M143 318h4M153 318h4" stroke="#241740" stroke-width="2" stroke-linecap="round"/><path d="M144 329c4 3 8 3 12 0" stroke="#241740" stroke-width="2" fill="none" stroke-linecap="round"/>`},
+{n:'Смерть',hue:'#c9d4e0',
+ th:{u:['Конец старого формата: расставание или перерождение союза.','Закрытие проекта, смена профессии — освобождение.','Глава закрывается; занавес не над тобой.','Детокс и отказ от старого режима.','Трансформация: отпусти отжившее.'],
+     r:['Цепляние за мёртвые отношения; дверь уже снесли.','Страх перемен держит в тупике.','Перемены откладываются, но не отменяются.','Старые привычки душат; начни с одной.','Скелет в шкафу просит выхода.']},
+ up:{k:'трансформация, финал глав',v:0,m:'Занавес падает не над тобой, а над старой главой. Отпусти отжившее — руки освободятся для того, что уже стучится.',j:'Смерть в таро — это увольнение старого. Выходное пособие: новая жизнь.'},
+ rev:{k:'цепляние, страх перемен',v:-1,m:'Ты держишься за дверь, которую уже снесли. Перемены не отменяются — откладывается только твоё участие в них.',j:'Скелет в шкафу попросил или выпустить его, или оплатить коммуналку.'},
+ art:a=>`<line x1="118" y1="140" x2="118" y2="364" stroke="${G}" stroke-width="4" stroke-linecap="round"/><rect x="122" y="148" width="92" height="62" rx="3" fill="#12081f" stroke="${CR}" stroke-width="1.5"/><circle cx="168" cy="179" r="9" fill="${CR}"/>${starP(168,179,5,15,7,CR,0,.95)}<circle cx="168" cy="179" r="4" fill="#12081f"/>${towerS(66,330,26,62,'#241740')}${towerS(208,330,26,62,'#241740')}<path d="M92 392 A 58 58 0 0 1 208 392 Z" fill="${a}"/>${rays(150,392,9,34,50,a,2,.8)}<line x1="60" y1="392" x2="240" y2="392" stroke="${G}" stroke-width="2"/><path d="M226 176 C 248 190 248 216 228 228" stroke="${CR}" stroke-width="5" fill="none" stroke-linecap="round"/><line x1="228" y1="182" x2="212" y2="316" stroke="#8a5a20" stroke-width="4" stroke-linecap="round"/>`},
+{n:'Умеренность',hue:'#6ee7d8',
+ th:{u:['Гармония и притирка; алхимия терпения.','Баланс темпа, смешение навыков; мягкий прогресс.','Всё настаивается; не спеши.','Режим, вода, баланс — лучшее зелье.','Знак про пропорции.'],
+     r:['Крайности и «всё или ничего»; разбавь.','Спешка и перекосы; верни рецепт.','Коктейль из «сразу всего» расслаивается.','Меньше кофе, больше сна; меньше крайностей.','Смешивай, не взбалтывай.']},
+ up:{k:'гармония, алхимия, терпение',v:1,m:'Два потока переливаются туда-сюда, пока не станет в самый раз. Смешивай, не спеши: лучшие зелья и решения настаиваются.',j:'Умеренность смешала огонь с водой. Получился чай. Гениально.'},
+ rev:{k:'перекос, спешка',v:-1,m:'Ингредиенты жизни брошены в котёл без рецепта — шипит и брызжет. Верни пропорции: чуть меньше крайностей, чуть больше сна.',j:'Коктейль из «всё и сразу» снова расслаивается. Бармен-судьба устал.'},
+ art:a=>`<path d="M84 176 C 110 148 138 148 150 166 C 162 148 190 148 216 176 C 194 168 170 172 150 186 C 130 172 106 168 84 176Z" fill="${a}" opacity=".8"/><circle cx="150" cy="222" r="22" fill="none" stroke="${G}" stroke-width="2.5"/><path d="M150 208l13 22h-26z" fill="none" stroke="${G2}" stroke-width="2.5"/>${cup(108,306,G)}${cup(192,258,a)}<path d="M118 300 C 140 268 166 268 184 262" stroke="url(#STRG)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 7"/><path d="M118 300 C 140 268 166 268 184 262" stroke="${a}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><path d="M64 392 c 14 -8 26 8 40 0 c 14 -8 26 8 40 0 c 14 -8 26 8 40 0 c 14 -8 26 8 40 0" stroke="#5aa7ff" stroke-width="2.5" fill="none" opacity=".8"/><path d="M228 344c-4-12 4-20 10-22 2 8-2 18-10 22z" fill="#e84fa0"/><path d="M228 344c-12-4-14-14-10-20 8 2 12 12 10 20z" fill="#8b5cf6"/><line x1="228" y1="344" x2="228" y2="378" stroke="#57d98a" stroke-width="3"/>`},
+{n:'Дьявол',hue:'#ff5470',
+ th:{u:['Страсть и зависимость; цепи блестят, но снимаются.','Токсичный контракт или «золотая клетка».','Искушение проверяет свободу.','Зависимости и ночной режим; проверь алиби удовольствий.','Знак про тень: кто хозяин?'],
+     r:['Освобождение от токсичной связи; замок щёлкнул.','Выход из кабалы; увольнение как детокс.','Ты перерастаешь клетку.','Отказ от вредного работает.','Договор расторгнут.']},
+ up:{k:'искушение, зависимости',v:-1,m:'Цепи на шее свободные — их можно снять, но блестят они заманчиво. Проверь, где удовольствие стало хозяином, а ты — его алиби.',j:'Дьявол предлагает рассрочку. Проценты — твоя свобода. Мелкий шрифт дьявольски мелкий.'},
+ rev:{k:'освобождение, разрыв цепей',v:1,m:'Замок щёлкнул и открылся: ты перерастаешь свою клетку. Самое время признать, кто выдавал тебе абонемент туда.',j:'Дьявол перевёрнут — договор расторгнут. Юрист-экзорцист доволен.'},
+ art:a=>`${starP(150,146,5,22,9,a,Math.PI)}<path d="M118 234c-14-8-20-24-14-38 8 4 14 12 18 22M182 234c14-8 20-24 14-38-8 4-14 12-18 22" fill="#3a1030" stroke="${a}" stroke-width="2"/><circle cx="150" cy="248" r="30" fill="#3a1030" stroke="${a}" stroke-width="2.5"/><path d="M136 244l8 4M164 244l-8 4" stroke="${a}" stroke-width="3" stroke-linecap="round"/><path d="M140 262c6-4 14-4 20 0" stroke="${a}" stroke-width="2.5" fill="none"/><path d="M96 250 C 78 236 74 216 84 204 C 88 216 96 224 104 228 M204 250 C 222 236 226 216 216 204 C 212 216 204 224 196 228" fill="#241740" stroke="${a}" stroke-width="1.6"/><line x1="212" y1="296" x2="212" y2="344" stroke="#8a5a20" stroke-width="4"/>${flame(212,288,1,'#ff7a45')}<circle cx="112" cy="330" r="6" fill="none" stroke="${CR}" stroke-width="2.5"/><circle cx="112" cy="344" r="6" fill="none" stroke="${CR}" stroke-width="2.5"/><circle cx="112" cy="358" r="6" fill="none" stroke="${CR}" stroke-width="2.5" stroke-dasharray="14 5"/><circle cx="188" cy="330" r="6" fill="none" stroke="${CR}" stroke-width="2.5"/><circle cx="188" cy="344" r="6" fill="none" stroke="${CR}" stroke-width="2.5"/><circle cx="188" cy="358" r="6" fill="none" stroke="${CR}" stroke-width="2.5" stroke-dasharray="14 5"/>${fig(112,392,.7,'#2c1c4e')}${fig(188,392,.7,'#2c1c4e')}`},
+{n:'Башня',hue:'#ff7a45',
+ th:{u:['Внезапная правда и слом иллюзий; больно, зато честно.','Крах планов, реорганизация; строй без вранья.','Молния рушит «авось»; расчистка.','Кризис как сигнал; не игнорируй симптомы.','Знак слома старого.'],
+     r:['Трещины заклеены обоями; поговорите до обвала.','Отложенный кризис; выйди сам.','Страх перемен держит в шаткой башне.','Копил усталость; профилактика дешевле ремонта.','Трещина растёт.']},
+ up:{k:'слом, внезапная правда',v:-2,m:'Молния бьёт туда, где было построено на «авось». Больно, зато честно: на расчищенном месте можно строить без вранья.',j:'Башня рухнула. Депозит за «стабильность» возвращён полностью.'},
+ rev:{k:'трещины, отложенный слом',v:-1,m:'Трещину заклеили обоями и сделали вид, что так и было. Башня шатается вежливо, но недолго — лучше выйти самому.',j:'Трещина растёт. Обои держатся на честном слове и скотче.'},
+ art:a=>`<path d="M214 92 L 176 148 L 196 152 L 158 214" stroke="${G2}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 92 L 176 148 L 196 152 L 158 214" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9"/><rect x="120" y="188" width="60" height="180" rx="4" fill="#2c1c4e" stroke="${G}" stroke-width="2"/><line x1="120" y1="228" x2="180" y2="228" stroke="${G}" stroke-width="1.4" opacity=".6"/><line x1="120" y1="268" x2="180" y2="268" stroke="${G}" stroke-width="1.4" opacity=".6"/><line x1="120" y1="308" x2="180" y2="308" stroke="${G}" stroke-width="1.4" opacity=".6"/><path d="M138 176l8-12 8 10 8-10 8 12z" fill="${G}" transform="rotate(-24 154 170)"/>${flame(134,246,.8,a)}${flame(166,290,.8,a)}${flame(134,330,.7,a)}<path d="M96 260l-12 8M100 292l-14 4" stroke="${CR}" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="252" r="5" fill="${CR}"/><circle cx="86" cy="300" r="5" fill="${CR}"/>${starP(214,240,4,8,3,G2)}${starP(96,180,4,6,2.5,G2)}<path d="M100 368h100" stroke="${G}" stroke-width="2" opacity=".5"/>`},
+{n:'Звезда',hue:'#7fe3ff',
+ th:{u:['Надежда и исцеление после бури; тихий свет.','Вдохновение и признание; мечта обретает план.','Небо помнит, как светить.','Восстановление; вера в тело лечит.','Знак надежды.'],
+     r:['Уныние и «всё бесполезно»; звезда за тучей, не погасла.','Потеря веры в проект; подзаряди смысл.','Сомнения заслонили свет.','Апатия; маленькие радости как лекарство.','Проверь телескоп, а не небо.']},
+ up:{k:'надежда, вдохновение, исцеление',v:2,m:'После любой бури небо помнит, как светить. Тихая надежда сейчас надёжнее громких планов.',j:'Звезда светит бесплатно. Подписку оформлять не нужно.'},
+ rev:{k:'уныние, потеря веры',v:-1,m:'Звезду заслонило облако сомнений, но она не погасла — проверь телескоп, а не небо. Веру в себя пора подзарядить.',j:'Звезда ушла за тучу. Не назло. Просто устала от твоих «всё бесполезно».'},
+ art:a=>`<circle cx="150" cy="170" r="44" fill="${a}" opacity=".16"/>${starP(150,170,8,42,17,a)}${starP(150,170,8,20,8,'#fff',Math.PI/8,.9)}${starP(84,120,4,9,3.5,G2)}${starP(216,120,4,9,3.5,G2)}${starP(66,196,4,7,3,G2)}${starP(234,196,4,7,3,G2)}${starP(100,240,4,6,2.5,G2)}${starP(200,240,4,6,2.5,G2)}${fig(128,330,1,'#2c1c4e')}<path d="M112 316 C 100 340 104 360 116 376" stroke="${a}" stroke-width="4" fill="none" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M148 320 C 158 344 154 360 146 376" stroke="#5aa7ff" stroke-width="4" fill="none" stroke-dasharray="3 6" stroke-linecap="round"/><ellipse cx="140" cy="388" rx="46" ry="10" fill="#12203f" stroke="${a}" stroke-width="1.6"/><path d="M108 388c10 4 54 4 64 0" stroke="${a}" stroke-width="1.4" fill="none" opacity=".7"/><line x1="222" y1="330" x2="222" y2="382" stroke="#8a5a20" stroke-width="3"/><circle cx="222" cy="322" r="7" fill="#241740" stroke="${CR}" stroke-width="1.6"/><path d="M228 320l10 3-10 3" fill="${CR}"/>`},
+{n:'Луна',hue:'#b9a7ff',
+ th:{u:['Туман, ревность и догадки; не верь ночным выводам.','Мутные схемы и недоговорённости; жди утра.','Дорога видна наполовину; иди медленно.','Сон и тревога; проверь факты до паники.','Знак иллюзий: показалось.'],
+     r:['Туман редеет; страшное оказалось кустами.','Разоблачение и ясность.','Страхи теряют силу.','Тревога отступает; режим налаживается.','Монстры — носки.']},
+ up:{k:'туман, иллюзии, страхи',v:-1,m:'Дорога видна при луне лишь наполовину, и половина эта любит врать. Не подписывайся под выводами, сделанными в тумане — утром они линяют.',j:'Луна включила режим «показалось». Проверь факты до паники.'},
+ rev:{k:'рассеивание тумана',v:1,m:'Туман редеет: страшные силуэты оказались кустами. То, что пугало ночью, днём требует просто честного разговора.',j:'Монстры под кроватью оказались носками. Луна извинилась.'},
+ art:a=>{let y='';for(let i=0;i<12;i++){const an=Math.PI*2*i/12,x=150+62*Math.cos(an),yy=152+62*Math.sin(an);y+=`<path d="M ${x} ${yy-5} c 3 3 3 7 0 9 c -3 -2 -3 -6 0 -9z" fill="${G2}" opacity=".8"/>`}return `<circle cx="150" cy="152" r="34" fill="${a}"/>${cres(158,152,30,'#241740',180)}<path d="M138 146c3 3 7 3 10 0" stroke="#241740" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M140 162c4 2 8 2 12 0" stroke="#241740" stroke-width="2.4" fill="none" stroke-linecap="round"/>${y}${towerS(76,258,24,66,'#241740')}${towerS(200,258,24,66,'#241740')}<path d="M150 400 C 136 372 168 348 150 322 C 138 302 156 290 150 276" stroke="${G}" stroke-width="5" fill="none" stroke-dasharray="8 8" opacity=".85" stroke-linecap="round"/><g transform="translate(104 336)"><path d="M0 8c-8 0-12-6-10-12l6 2 4-8 4 8 6-2c2 6-2 12-10 12z" fill="#8a7ab8"/><path d="M0 -10l0 -8" stroke="#8a7ab8" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(196 336)"><path d="M0 8c-8 0-12-6-10-12l6 2 4-8 4 8 6-2c2 6-2 12-10 12z" fill="#4a3a70"/><path d="M0 -10l0 -8" stroke="#4a3a70" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="150" cy="404" rx="34" ry="8" fill="#12203f" stroke="${a}" stroke-width="1.4"/><ellipse cx="150" cy="400" rx="9" ry="6" fill="${a}"/><path d="M141 396l-7-5M159 396l7-5" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`}},
+{n:'Солнце',hue:'#ffd166',
+ th:{u:['Радость, тепло, возможно дети или праздник пары.','Успех и признание; свет без фильтров.','Ясность и рост.','Тонус и радость; витамин D и смех.','Знак радости.'],
+     r:['Пасмурный оптимизм; радость включена, шторы закрыты.','Успех есть, но не чувствуется; раздвинь усталость.','Свет за облаком.','Выгорание маскирует успех; отдых.','Свет не отменяется.']},
+ up:{k:'радость, успех, ясность',v:2,m:'Свет без фильтров: то, что растёт здесь, растёт по-настоящему. Радость сейчас — не награда за страдания, а рабочий инструмент.',j:'Солнце светит всем. Даже тем, кто встал не с той ноги.'},
+ rev:{k:'пасмурный оптимизм',v:-1,m:'Солнце за лёгким облаком: успех есть, но ты его не чувствуешь. Раздвинь шторы усталости — свет вообще-то включён.',j:'Солнце в облаках. Витамин D и радость — по расписанию, не отменяются.'},
+ art:a=>{let w='';for(let i=0;i<16;i++){const an=Math.PI*2*i/16;if(i%2){const x1=150+62*Math.cos(an),y1=182+62*Math.sin(an),x2=150+86*Math.cos(an),y2=182+86*Math.sin(an);w+=`<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} q ${(6*Math.cos(an+1.2)).toFixed(1)} ${(6*Math.sin(an+1.2)).toFixed(1)} ${((x2-x1)/2).toFixed(1)} ${((y2-y1)/2).toFixed(1)} q ${(-6*Math.cos(an+1.2)).toFixed(1)} ${(-6*Math.sin(an+1.2)).toFixed(1)} ${((x2-x1)/2).toFixed(1)} ${((y2-y1)/2).toFixed(1)}" stroke="${a}" stroke-width="3" fill="none" stroke-linecap="round"/>`}}return `<circle cx="150" cy="182" r="52" fill="${a}"/>${rays(150,182,8,58,88,G2,4)}${w}<path d="M132 172c3 4 8 4 11 0M157 172c3 4 8 4 11 0" stroke="#8a5a20" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 196c10 8 22 8 32 0" stroke="#8a5a20" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="128" cy="188" r="5" fill="#ff9a62" opacity=".7"/><circle cx="172" cy="188" r="5" fill="#ff9a62" opacity=".7"/><path d="M60 330h180" stroke="${G}" stroke-width="2" opacity=".6"/>${[92,132,172,212].map(x=>`<line x1="${x}" y1="348" x2="${x}" y2="396" stroke="#57d98a" stroke-width="3"/><g transform="translate(${x} 340)">${rays(0,0,8,9,15,G2,3)}<circle r="8" fill="#8a5a20"/></g>`).join('')}<path d="M226 300 c 14 -8 26 2 22 14 c 10 -2 16 6 12 14" stroke="#ff5470" stroke-width="4" fill="none" stroke-linecap="round"/>`}},
+{n:'Суд',hue:'#f6a6c1',
+ th:{u:['Второй шанс и воссоединение; старый союз пересдать.','Призвание и возвращение к брошенному делу.','Подъём и ренессанс без очереди.','Пробуждение тела; новый режим.','Знак прощения.'],
+     r:['Страх оценки и самокритика мешают шагу.','Глухота к призванию; «сосед с дрелью».','Внутренний судья ворчит.','Самокритика съедает силы.','Приговор не окончательный.']},
+ up:{k:'пробуждение, второй шанс',v:1,m:'Труба зовёт не на расправу, а на подъём: старое можно пересдать, недожитое — дожить. Это твой персональный ренессанс, без очереди.',j:'Ангел протрубил. Кнопка «ещё пять минут» не предусмотрена.'},
+ rev:{k:'самокритика, страх оценки',v:-1,m:'Ты слышишь трубу, но делаешь вид, что это сосед с дрелью. Строгий внутренний судья ворчит — но его приговор не окончательный.',j:'Судья — ты сам — снова не явился на заседание.'},
+ art:a=>`<path d="M92 168 C 114 146 138 146 150 160 C 162 146 186 146 208 168 C 190 160 168 164 150 176 C 132 164 110 160 92 168Z" fill="${a}" opacity=".85"/><circle cx="150" cy="136" r="16" fill="#e8c39a"/><circle cx="150" cy="122" r="22" fill="none" stroke="${G2}" stroke-width="2.4" opacity=".8"/><line x1="162" y1="146" x2="222" y2="176" stroke="${G}" stroke-width="4" stroke-linecap="round"/><path d="M222 168l16 8-16 8z" fill="${G}"/><path d="M244 168a14 14 0 0 1 0 16M252 162a22 22 0 0 1 0 28M260 156a30 30 0 0 1 0 40" stroke="${G2}" stroke-width="2" fill="none" opacity=".85"/><rect x="82" y="182" width="36" height="28" rx="3" fill="${CR}"/><line x1="100" y1="186" x2="100" y2="206" stroke="#ff5470" stroke-width="4"/><line x1="90" y1="196" x2="110" y2="196" stroke="#ff5470" stroke-width="4"/><rect x="76" y="352" width="44" height="22" rx="4" fill="#241740" stroke="${G}" stroke-width="1.6"/><rect x="128" y="352" width="44" height="22" rx="4" fill="#241740" stroke="${G}" stroke-width="1.6"/><rect x="180" y="352" width="44" height="22" rx="4" fill="#241740" stroke="${G}" stroke-width="1.6"/><circle cx="98" cy="330" r="9" fill="#e8c39a"/><path d="M88 348v-12l-8-12M108 348v-12l8-12" stroke="#e8c39a" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="326" r="9" fill="#e8c39a"/><path d="M140 348v-14l-8-12M160 348v-14l8-12" stroke="${a}" stroke-width="4" stroke-linecap="round"/><circle cx="202" cy="330" r="9" fill="#e8c39a"/><path d="M192 348v-12l-8-12M212 348v-12l8-12" stroke="#e8c39a" stroke-width="4" stroke-linecap="round"/><path d="M60 392c20-8 40 8 60 0c20-8 40 8 60 0c20-8 40 8 60 0" stroke="#5aa7ff" stroke-width="2.4" fill="none" opacity=".8"/>`},
+{n:'Мир',hue:'#57d98a',
+ th:{u:['Целостность союза и новый круг; танцуйте.','Завершение этапа, признание, масштаб.','Круг замкнулся честно.','Гармония и завершение лечения.','Знак завершения.'],
+     r:['Почти-финал; одна деталь не закрашена.','99% загрузки; доведи до точки.','Задержка финала.','Недолеченное; доведи курс.','Не выключай питание.']},
+ up:{k:'завершение, целостность',v:2,m:'Круг замыкается: этап пройден честно, и вселенная ставит печать «сдано». Танцуй — и выбирай следующий круг, их бесконечно много.',j:'Мир завершён. Титры. Но сиквел уже в производстве.'},
+ rev:{k:'последний шаг, задержка финала',v:-1,m:'Осталась одна незакрашенная деталь, и она мозолит глаза. Доведи до точки: почти-финал не засчитывается как финал.',j:'99% загрузки. Мир просит не выключать питание.'},
+ art:a=>{let lv='';for(let i=0;i<14;i++){const an=Math.PI*2*i/14,x=150+72*Math.cos(an),y=252+108*Math.sin(an);lv+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8" ry="3.6" fill="${a}" transform="rotate(${(an*180/Math.PI+90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" opacity=".9"/>`}return `<ellipse cx="150" cy="252" rx="72" ry="108" fill="none" stroke="${G}" stroke-width="3"/>${lv}<path d="M138 148c8-6 16-6 24 0M138 356c8 6 16 6 24 0" stroke="#ff5470" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="150" cy="206" r="13" fill="#e8c39a"/><path d="M150 220 C 142 240 146 258 150 270 M150 236 l -20 -14 M150 236 l 22 -10 M150 270 l -14 30 M150 270 l 18 26 l -6 14" stroke="${CR}" stroke-width="5" fill="none" stroke-linecap="round"/><line x1="124" y1="216" x2="116" y2="238" stroke="${G}" stroke-width="3" stroke-linecap="round"/><line x1="176" y1="222" x2="184" y2="244" stroke="${G}" stroke-width="3" stroke-linecap="round"/><path d="M64 116c6-8 14-8 18 0-6 4-12 4-18 0z" fill="${G2}"/><circle cx="73" cy="110" r="5" fill="#e8c39a"/><path d="M226 112l10-6 8 6-8 4z" fill="${G2}"/><circle cx="232" cy="108" r="4" fill="#8a5a20"/><circle cx="72" cy="392" r="9" fill="#c9812e"/>${rays(72,392,10,10,15,'#c9812e',2)}<path d="M224 392c0-6 5-10 10-10s10 4 10 10" fill="none" stroke="${G2}" stroke-width="3"/><circle cx="234" cy="392" r="6" fill="#8a5a20"/>`}}
+];
+/* ================= младшие арканы: 56 карт ================= */
+const SUITS={
+  wands:{gen:'Жезлов',hue:'#ff7a45',line:'Стихия огня добавляет страсти и скорости: всё про волю и творчество.'},
+  cups:{gen:'Кубков',hue:'#5aa7ff',line:'Стихия воды добавляет чувств: всё про эмоции и связи.'},
+  swords:{gen:'Мечей',hue:'#9fb6c9',line:'Стихия воздуха добавляет мысли: всё про слова, планы и конфликты.'},
+  pents:{gen:'Пентаклей',hue:'#57d98a',line:'Стихия земли добавляет материи: всё про деньги, тело и результат.'}
+};
+const RANK_NAMES=['','Туз','Двойка','Тройка','Четвёрка','Пятёрка','Шестёрка','Семёрка','Восьмёрка','Девятка','Десятка','Паж','Рыцарь','Дама','Король'];
+const SHORT=['','A','2','3','4','5','6','7','8','9','10','П','Р','Д','К'];
+const RANKS=[null,
+ {up:{k:'шанс, дар, начало стихии',v:2,m:'Чистый потенциал стихии: дар, который надо взять рукой. Начало без гарантий, но с искрой.',j:'Туз — это «да» от вселенной. Распишись в получении.'},rev:{k:'упущенный шанс, фальстарт',v:-1,m:'Дар протянут, но рука в кармане. Начало буксует: то ли не время, то ли не то.',j:'Туз перевёрнут — подарок остался в коробке. Чек сохранился?'}},
+ {up:{k:'выбор, пара, баланс',v:1,m:'Два начала смотрят друг на друга: партнёрство, выбор или хрупкое равновесие.',j:'Двойка — это когда судьба предлагает дуэт. Солист может отдохнуть.'},rev:{k:'разлад, колебание',v:-1,m:'Пара рассинхронилась: выбор завис, баланс качнулся.',j:'Двойка перевёрнутая: качели без страховки.'}},
+ {up:{k:'рост, команда, первые плоды',v:1,m:'Третий элемент превращает дуэт в систему: команда, рост, первые результаты.',j:'Тройка — первый тимбилдинг судьбы.'},rev:{k:'разброд, задержка роста',v:-1,m:'Команда тянет в три стороны; рост тормозит.',j:'Тройка перевёрнутая: три богатыря налево, направо и в кусты.'}},
+ {up:{k:'стабильность, пауза, фундамент',v:1,m:'Четыре опоры держат стол: стабильность, дом, передышка.',j:'Четвёрка — это фундамент. Танцевать на нём можно, ломать — нет.'},rev:{k:'застой, шаткость',v:-1,m:'Опоры расшатались или превратились в клетку.',j:'Четвёрка перевёрнутая: стабильность подала в застой.'}},
+ {up:{k:'кризис, трение, проверка',v:-1,m:'Пятый элемент — песок в шестернях: конфликт, потеря или проверка на прочность.',j:'Пятёрка — техосмотр судьбы. Неприятно, но полезно.'},rev:{k:'выход из кризиса, уроки',v:0,m:'Кризис выдыхается; уроки остаются, осадок уходит.',j:'Пятёрка перевёрнутая: ремонт закончен, гарантия пожизненная.'}},
+ {up:{k:'гармония, обмен, победа',v:1,m:'Шестёрка выравнивает потоки: помощь, обмен, заслуженный успех.',j:'Шестёрка — это когда всё «по-честному», даже приятно.'},rev:{k:'перекос, долги',v:-1,m:'Обмен нарушен: кто-то даёт больше, кто-то берёт молча.',j:'Шестёрка перевёрнутая: бухгалтерия судьбы нашла недостачу.'}},
+ {up:{k:'оценка, стратегия, терпение',v:0,m:'Семёрка просит паузу и план: оценить, выбрать, не суетиться.',j:'Семёрка — семь раз отмерь, один раз отрежь.'},rev:{k:'сомнения, расфокус',v:-1,m:'Планов семь, решений ноль; оценка превратилась в тревогу.',j:'Семёрка перевёрнутая: отмерил семь раз, забыл что.'}},
+ {up:{k:'движение, мастерство, скорость',v:1,m:'Восьмёрка — ритм и повторение: движение, отработка, ускорение.',j:'Восьмёрка — это кардио судьбы.'},rev:{k:'задержки, суета',v:-1,m:'Ритм сбился: либо спешка, либо пробка.',j:'Восьмёрка перевёрнутая: бежал быстро, направление забыл.'}},
+ {up:{k:'кульминация, почти-финал',v:1,m:'Девятка — предфинал: опыт собран, результат почти в руках.',j:'Девятка — это «почти», которое уже очень.'},rev:{k:'усталость перед финалом',v:-1,m:'До финала один шаг, но он даётся тяжелее всех.',j:'Девятка перевёрнутая: 99%, а батарейка 1%.'}},
+ {up:{k:'завершение цикла, итог',v:1,m:'Десятка закрывает круг: итог, наследие, передача дальше.',j:'Десятка — титры сезона. Следующий уже пишут.'},rev:{k:'перегруз, незакрытый гештальт',v:-1,m:'Цикл завершён, но чемодан не разобран; итог давит.',j:'Десятка перевёрнутая: финал был, послевкусие мутное.'}},
+ {up:{k:'новость, ученик, искра',v:1,m:'Паж — ученик и вестник: новость, проба пера, свежий взгляд.',j:'Паж — это стажёр судьбы. Старается, иногда роняет.'},rev:{k:'незрелость, пустые новости',v:-1,m:'Вестник принёс слух вместо факта; ученик заигрался.',j:'Паж перевёрнутый: новость оказалась сплетней.'}},
+ {up:{k:'рывок, миссия, движение',v:1,m:'Рыцарь — действие с вектором: миссия, поездка, натиск.',j:'Рыцарь — это «делаю», иногда раньше, чем «думаю».'},rev:{k:'занос, суета, фанатизм',v:-1,m:'Конь понёс: рывок без курса или топтание в шпорах.',j:'Рыцарь перевёрнутый: скорость есть, GPS потерялся.'}},
+ {up:{k:'зрелость, забота, интуиция',v:1,m:'Дама — хозяйка стихии: зрелость, глубина, управление через мягкость.',j:'Дама — это когда опыт и интуиция в одном флаконе.'},rev:{k:'каприз, закрытость, перекос',v:-1,m:'Хозяйка стихии ушла в тень: обиды, контроль или холод.',j:'Дама перевёрнутая: погода в доме испортилась.'}},
+ {up:{k:'власть, мастерство, ответственность',v:1,m:'Король — вершина стихии: власть, ответственность, стратегия.',j:'Король — это финальный босс, который на твоей стороне.'},rev:{k:'деспотизм, слабость власти',v:-1,m:'Трон шатается: власть давит или бездействует.',j:'Король перевёрнутый: корона есть, королевства нет.'}}
+];
+const OV={cups2:{v:2,k:'союз, взаимность'},cups3:{v:2,k:'праздник, друзья'},cups4:{v:0,k:'апатия, пресыщение'},cups5:{v:-2,k:'потеря, сожаление'},cups8:{v:0,k:'уход, поиск глубже'},cups9:{v:2,k:'исполнение желаний'},cups10:{v:2,k:'семейное счастье'},
+ swords3:{v:-2,k:'боль, разрыв'},swords6:{v:1,k:'переправа, переезд'},swords9:{v:-2,k:'тревога, бессонница'},swords10:{v:-2,k:'болезненный финал'},
+ wands4:{v:2,k:'праздник, дом'},wands6:{v:2,k:'триумф, признание'},wands8:{v:1,k:'скорость, новости'},
+ pents5:{v:-2,k:'нужда, кризис ресурсов'},pents9:{v:2,k:'достаток, самодостаточность'},pents10:{v:2,k:'наследие, семья'}};
+const SUIT_SPHERE={
+ wands:{love:{u:'В любви — искра, флирт и инициатива; огонь требует топлива.',r:'В любви — вспышки и выгорание чувств; не поджигай мосты.'},
+  work:{u:'В работе — драйв, проекты, лидерский огонь.',r:'В работе — суета и дедлайн-пожары.'},
+  fate:{u:'В судьбе — воля и скорость решают.',r:'В судьбе — импульс без курса.'},
+  health:{u:'В силах — тонус и спорт; огонь в меру.',r:'В силах — перегрев и нервы.'},
+  mystery:{u:'В тайнах — знак действия.',r:'В тайнах — знак: не спеши.'}},
+ cups:{love:{u:'В любви — чувства, близость, романтика.',r:'В любви — обиды и эмоциональные качели.'},
+  work:{u:'В работе — атмосфера в команде и работа по любви.',r:'В работе — настроения вместо процессов.'},
+  fate:{u:'В судьбе — слушай сердце.',r:'В судьбе — эмоции туманят курс.'},
+  health:{u:'В силах — вода, сон, мягкость.',r:'В силах — застой эмоций и усталость.'},
+  mystery:{u:'В тайнах — знак через чувства.',r:'В тайнах — знак: не додумывай.'}},
+ swords:{love:{u:'В любви — разговоры, ясность, честные слова.',r:'В любви — колкости и холодные войны.'},
+  work:{u:'В работе — документы, идеи, переговоры.',r:'В работе — споры и кривые формулировки.'},
+  fate:{u:'В судьбе — решает голова.',r:'В судьбе — мысли режут по живому.'},
+  health:{u:'В силах — сон и разгрузка мыслей.',r:'В силах — тревога и бессонница.'},
+  mystery:{u:'В тайнах — знак через информацию.',r:'В тайнах — знак: проверь слова.'}},
+ pents:{love:{u:'В любви — надёжность, быт, забота делом.',r:'В любви — счёт «кто больше вложил».'},
+  work:{u:'В работе — деньги, ресурсы, результат.',r:'В работе — дыры в бюджете и сроках.'},
+  fate:{u:'В судьбе — фундамент и терпение.',r:'В судьбе — почва уходит из-под ног.'},
+  health:{u:'В силах — тело, еда, режим.',r:'В силах — запущенность и усталость.'},
+  mystery:{u:'В тайнах — знак через материю.',r:'В тайнах — знак: проверь ресурсы.'}}
+};
+const SUIT_PERSON={wands:'огненный, быстрый, загорается идеей',cups:'чувствующий, эмпатичный, живёт сердцем',swords:'острый на язык, логичный, режет правдой',pents:'надёжный, практичный, считает результат'};
+function glyph(suit,hue){
+  if(suit==='wands')return `<g><line x1="-7" y1="20" x2="7" y2="-20" stroke="${hue}" stroke-width="5" stroke-linecap="round"/><ellipse cx="-9" cy="-4" rx="6" ry="2.6" fill="${hue}" transform="rotate(-32 -9 -4)"/><ellipse cx="9" cy="4" rx="6" ry="2.6" fill="${hue}" transform="rotate(-32 9 4)"/><circle cx="8" cy="-21" r="3.4" fill="${G2}"/></g>`;
+  if(suit==='cups')return `<g><path d="M -13 -12 h26 c0 11 -5 17 -13 17 s-13 -6 -13 -17z" fill="${hue}"/><line x1="0" y1="5" x2="0" y2="13" stroke="${hue}" stroke-width="3"/><line x1="-9" y1="14" x2="9" y2="14" stroke="${hue}" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="-16" r="3" fill="${G2}"/></g>`;
+  if(suit==='swords')return `<g><line x1="0" y1="-20" x2="0" y2="14" stroke="${hue}" stroke-width="4" stroke-linecap="round"/><path d="M0 -20 l4 6 h-8z" fill="${hue}"/><line x1="-10" y1="8" x2="10" y2="8" stroke="${G}" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="17" r="3.6" fill="${G}"/></g>`;
+  return `<g><circle r="16" fill="#1a1030" stroke="${G}" stroke-width="2.5"/>${starP(0,0,5,12,5,hue)}</g>`;
+}
+const PIPS={1:[[50,50]],2:[[50,26],[50,74]],3:[[50,22],[50,50],[50,78]],4:[[32,28],[68,28],[32,72],[68,72]],5:[[32,24],[68,24],[50,50],[32,76],[68,76]],6:[[32,24],[68,24],[32,50],[68,50],[32,76],[68,76]],7:[[50,16],[32,38],[68,38],[32,60],[68,60],[32,82],[68,82]],8:[[32,18],[68,18],[32,39],[68,39],[32,61],[68,61],[32,82],[68,82]],9:[[30,20],[50,20],[70,20],[30,50],[50,50],[70,50],[30,80],[50,80],[70,80]],10:[[32,14],[68,14],[32,32],[68,32],[50,41],[32,59],[68,59],[32,77],[68,77],[50,86]]};
+function minorArt(suit,rank,hue){
+  const corners=`<g transform="translate(42 84) scale(.5)">${glyph(suit,hue)}</g><g transform="translate(258 408) scale(.5) rotate(180)">${glyph(suit,hue)}</g>`;
+  const ground=`<path d="M70 392h160" stroke="${G}" stroke-width="2" opacity=".5"/>`;
+  if(rank===1)return `<circle cx="150" cy="245" r="70" fill="${hue}" opacity=".14"/>${rays(150,245,12,80,105,hue,2,.7)}<circle cx="150" cy="245" r="95" fill="none" stroke="${G}" stroke-width="1.5" opacity=".6"/><g transform="translate(150 245) scale(2.6)">${glyph(suit,hue)}</g>${starP(150,120,4,10,4,G2)}${starP(150,372,4,10,4,G2)}${corners}`;
+  if(rank<=10)return PIPS[rank].map(([px,py])=>`<g transform="translate(${(60+px*1.8).toFixed(1)} ${(80+py*3.3).toFixed(1)}) scale(.95)">${glyph(suit,hue)}</g>`).join('')+corners;
+  if(rank===11)return `${fig(140,330,1.5,'#2c1c4e')}<circle cx="140" cy="291" r="13" fill="#e8c39a"/><path d="M128 282c4-10 20-10 24 0" fill="${hue}"/><line x1="150" y1="276" x2="162" y2="262" stroke="${G2}" stroke-width="2.5"/><ellipse cx="165" cy="259" rx="6" ry="2.6" fill="${G2}" transform="rotate(-35 165 259)"/><g transform="translate(205 330) scale(1.1)">${glyph(suit,hue)}</g>${ground}${corners}`;
+  if(rank===12)return `<ellipse cx="140" cy="352" rx="42" ry="18" fill="#241740" stroke="${hue}" stroke-width="2"/><path d="M176 344c8-14 16-20 24-22l6 10-8 4c-4 8-8 14-12 18z" fill="#241740" stroke="${hue}" stroke-width="2"/><circle cx="202" cy="326" r="6" fill="#241740" stroke="${hue}" stroke-width="2"/><line x1="112" y1="366" x2="108" y2="392" stroke="${hue}" stroke-width="4"/><line x1="130" y1="368" x2="128" y2="392" stroke="${hue}" stroke-width="4"/><line x1="152" y1="368" x2="154" y2="392" stroke="${hue}" stroke-width="4"/><line x1="168" y1="364" x2="172" y2="392" stroke="${hue}" stroke-width="4"/><path d="M98 348c-8 2-12 8-12 16" stroke="${hue}" stroke-width="3" fill="none"/>${fig(132,318,1.05,'#3a2a63')}<circle cx="132" cy="290" r="10" fill="#e8c39a"/><path d="M124 283h16l-3-8h-10z" fill="${G}"/><g transform="translate(92 300) scale(1.05)">${glyph(suit,hue)}</g>${ground}${corners}`;
+  if(rank===13)return `<rect x="104" y="200" width="92" height="180" rx="8" fill="#241740" stroke="${G}" stroke-width="2"/><path d="M118 196l8-14 8 12 8-14 8 12 8-14 8 14z" fill="${hue}"/>${fig(150,320,1.5,'#3a2a63')}<circle cx="150" cy="281" r="13" fill="#e8c39a"/><path d="M138 272l6-10 6 8 6-8 6 10z" fill="${G}"/><g transform="translate(212 345) scale(1.05)">${glyph(suit,hue)}</g>${ground}${corners}`;
+  return `<rect x="100" y="192" width="100" height="188" rx="8" fill="#241740" stroke="${G}" stroke-width="2"/><path d="M114 188l9-16 9 13 9-15 9 13 9-15 9 16z" fill="${G}"/><circle cx="150" cy="176" r="4" fill="${hue}"/>${fig(150,320,1.6,'#2c1c4e')}<circle cx="150" cy="278" r="13" fill="#e8c39a"/><line x1="112" y1="230" x2="112" y2="330" stroke="${G}" stroke-width="4"/><circle cx="112" cy="222" r="7" fill="none" stroke="${G}" stroke-width="3"/><circle cx="192" cy="300" r="11" fill="${hue}"/><line x1="192" y1="285" x2="192" y2="292" stroke="${G}" stroke-width="3"/><line x1="186" y1="288" x2="198" y2="288" stroke="${G}" stroke-width="3"/><g transform="translate(215 362) scale(1.0)">${glyph(suit,hue)}</g>${ground}${corners}`;
+}
+for(const s of ['wands','cups','swords','pents'])for(let r=1;r<=14;r++){
+  const R=RANKS[r],O=OV[s+r]||{};
+  CARDS.push({n:RANK_NAMES[r]+' '+SUITS[s].gen,hue:SUITS[s].hue,minor:true,suit:s,rank:r,short:SHORT[r],
+    up:{k:O.k||R.up.k,v:O.v??R.up.v,m:R.up.m+' '+SUITS[s].line,j:R.up.j},
+    rev:{k:R.rev.k,v:R.rev.v,m:R.rev.m+' '+SUITS[s].line,j:R.rev.j},
+    art:a=>minorArt(s,r,a)});
+}
+function themeFor(c,sphere,rev,otherName){
+  if(!c.minor)return c.th[rev?'r':'u'][SPHERE_ORDER.indexOf(sphere)];
+  let t=SUIT_SPHERE[c.suit][sphere][rev?'r':'u'];
+  if(c.rank>=11){t+=' Фигура двора: человек '+SUIT_PERSON[c.suit]+'.';if(otherName)t+=' Возможно, это про '+otherName+'.'}
+  return t;
+}
+/* ================= card SVG ================= */
+function cardFrontSVG(ci,rev,cls=''){
+  const c=CARDS[ci],u=uid();
+  let sprinkles='';
+  for(let i=0;i<7;i++){
+    const x=40+((ci*37+i*53)%220),y=76+((ci*23+i*71)%330);
+    sprinkles+=`<circle cx="${x}" cy="${y}" r="${1+(i%2)}" fill="${CR}" opacity=".${3+(i%3)}"/>`;
+  }
+  const nameSize=c.n.length>14?15:c.n.length>12?16:19;
+  const art=c.art(c.hue).replace(/url\(#STRG\)/g,`url(#${u}str)`);
+  return `<svg class="${cls}" viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(c.n)}${rev?' (перевёрнутая)':''}">
+  <defs>
+    <linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251743"/><stop offset="100%" stop-color="#120b22"/></linearGradient>
+    <radialGradient id="${u}gl" cx="50%" cy="46%"><stop offset="0%" stop-color="${c.hue}" stop-opacity=".22"/><stop offset="100%" stop-color="${c.hue}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${u}str" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="${G}"/><stop offset="100%" stop-color="${c.hue}"/></linearGradient>
+    <linearGradient id="${u}bn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c1c4e"/><stop offset="100%" stop-color="#1a1030"/></linearGradient>
+  </defs>
+  <rect width="300" height="520" rx="12" fill="url(#${u}bg)"/>
+  <rect x="3" y="3" width="294" height="514" rx="10" fill="none" stroke="${G}" stroke-width="2.5"/>
+  <rect x="12" y="12" width="276" height="496" rx="7" fill="none" stroke="${G}" stroke-width="1" opacity=".55"/>
+  <ellipse cx="150" cy="245" rx="130" ry="160" fill="url(#${u}gl)"/>
+  ${sprinkles}
+  <g ${rev?`transform="rotate(180 150 248)"`:''}>${art}</g>
+  <circle cx="150" cy="40" r="19" fill="#1a1030" stroke="${G}" stroke-width="2"/>
+  <text x="150" y="46" text-anchor="middle" font-size="${c.minor&&c.short==='10'?13:15}" fill="${G2}" font-family="Oranienbaum, Georgia, serif">${c.minor?c.short:ROM[ci]}</text>
+  ${cres(30,36,9,G,40)}${cres(270,36,9,G,-40)}
+  ${starP(30,486,4,7,3,G)}${starP(270,486,4,7,3,G)}
+  <rect x="24" y="446" width="252" height="58" rx="8" fill="url(#${u}bn)" stroke="${G}" stroke-width="1.4"/>
+  <text x="150" y="474" text-anchor="middle" font-size="${nameSize}" fill="${CR}" font-family="Oranienbaum, Georgia, serif" letter-spacing="1">${c.n}</text>
+  <text x="150" y="493" text-anchor="middle" font-size="9.5" fill="${rev?'#e84fa0':'#9d8fb8'}" font-family="Manrope, sans-serif" letter-spacing="2.5" font-weight="700">${rev?'↺ ПЕРЕВЁРНУТАЯ':'ПРЯМОЕ ПОЛОЖЕНИЕ'}</text>
+</svg>`;
+}
+function cardBackSVG(){
+  const u=uid();
+  return `<svg viewBox="0 0 300 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#241740"/><stop offset="100%" stop-color="#150c28"/></linearGradient>
+    <pattern id="${u}p" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 13h26M13 0v26" stroke="#8b5cf6" stroke-width=".7" opacity=".28"/>
+      <circle cx="13" cy="13" r="1.4" fill="#e8b34b" opacity=".35"/>
+    </pattern>
+    <radialGradient id="${u}g" cx="50%" cy="50%"><stop offset="0%" stop-color="#37e0c8" stop-opacity=".3"/><stop offset="100%" stop-color="#37e0c8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="300" height="520" rx="12" fill="url(#${u}b)"/>
+  <rect width="300" height="520" rx="12" fill="url(#${u}p)"/>
+  <rect x="3" y="3" width="294" height="514" rx="10" fill="none" stroke="${G}" stroke-width="2.5"/>
+  <rect x="14" y="14" width="272" height="492" rx="7" fill="none" stroke="${G}" stroke-width="1.2" opacity=".7"/>
+  <circle cx="150" cy="252" r="96" fill="url(#${u}g)"/>
+  <circle cx="150" cy="252" r="88" fill="none" stroke="${G}" stroke-width="1.6" opacity=".8"/>
+  ${starP(150,252,8,84,34,'#8b5cf6',0,.35)}
+  ${starP(150,252,8,58,24,G,Math.PI/8,.9)}
+  ${cres(150,196,22,G2,-90)}
+  <g transform="translate(126 268) scale(1.5)">
+    <path d="M2 12c0-2 2-3.4 5.4-3.4h3.4c2.7 0 4.4-1 5.4-2.7.5 2.7-1.2 4.8-4.3 5.3L11 14H5L4 12z" fill="${G2}"/>
+    <path d="M6 8.6c.5-1.3 1.8-2.1 3.4-2.1s2.9.8 3.4 2.1" stroke="${G2}" stroke-width="1.1" fill="none"/>
+    <circle cx="9.4" cy="4.6" r="1" fill="${G2}"/>
+  </g>
+  <path d="M150 300 c -8 10 6 16 -2 26" stroke="#37e0c8" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 6" opacity=".9"/>
+  ${cres(40,42,11,G,40)}${cres(260,42,11,G,-40)}${cres(40,478,11,G,140)}${cres(260,478,11,G,-140)}
+  ${starP(150,60,4,10,4,G2)}${starP(150,452,4,10,4,G2)}
+  <circle cx="70" cy="252" r="3" fill="#e84fa0"/><circle cx="230" cy="252" r="3" fill="#e84fa0"/>
+</svg>`;
+}
+function miniLayoutSVG(sp){
+  const pts=sp.layout.map(([x,y])=>[10+x*1.1,8+y*.72]);
+  let lines='';for(let i=0;i<pts.length-1;i++)lines+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[i+1][0]}" y2="${pts[i+1][1]}" stroke="#8b5cf6" stroke-width="1" opacity=".35"/>`;
+  return `<svg width="132" height="86" viewBox="0 0 132 86">${lines}${pts.map(([x,y],i)=>`<rect x="${x-5}" y="${y-8}" width="10" height="16" rx="2" fill="#241740" stroke="${i===pts.length-1?'#e84fa0':'#e8b34b'}" stroke-width="1.4"/>`).join('')}</svg>`;
+}
+/* ================= data ================= */
+const SPHERES={
+  love:{label:'Любовь и отношения',desc:'Сердце, бабочки, бывшие и будущие',icon:'heart',prep:'в любви и отношениях'},
+  work:{label:'Работа и деньги',desc:'Карьера, проекты, монеты в кошельке',icon:'coin',prep:'в работе и деньгах'},
+  fate:{label:'Судьба и перемены',desc:'Большие повороты и развилки',icon:'path',prep:'в судьбе и переменах'},
+  health:{label:'Силы и самочувствие',desc:'Энергия, тонус, внутренний огонь',icon:'pulse',prep:'в силах и самочувствии'},
+  mystery:{label:'Тайны и знаки',desc:'То, что шепчет из-за кулис',icon:'eye',prep:'в тайнах и знаках'}
+};
+const SUBJECTS={
+  me:{label:'Обо мне',desc:'Главный герой — я',icon:'spark'},
+  other:{label:'О другом человеке',desc:'Спрошу про кого-то ещё',icon:'hand',needsName:true},
+  us:{label:'О нас двоих',desc:'Я и ещё один человек',icon:'heart',needsName:true},
+  situation:{label:'О ситуации',desc:'Событие, дело, обстоятельства',icon:'masks'}
+};
+const INTENTS={
+  future:{label:'Что ждёт впереди?',desc:'Заглянуть за поворот',icon:'path'},
+  outcome:{label:'Чем всё закончится?',desc:'Финал истории',icon:'scroll'},
+  hidden:{label:'Что скрыто от меня?',desc:'Подсветить тёмный угол',icon:'eye'},
+  decision:{label:'Стоит ли решиться?',desc:'Шагать или повременить',icon:'flame'},
+  advice:{label:'Что мне делать?',desc:'Совет от джина и карт',icon:'hand'}
+};
+const HORIZONS={
+  week:{label:'Ближайшая неделя',desc:'Спринт судьбы',icon:'clock',phr:'в ближайшую неделю'},
+  month:{label:'Ближайший месяц',desc:'Классика жанра',icon:'moon',phr:'в ближайший месяц'},
+  season:{label:'Три месяца',desc:'Сезон перемен',icon:'spark',phr:'в ближайшие три месяца'},
+  year:{label:'Год',desc:'Марафон, не спринт',icon:'lamp',phr:'в течение года'},
+  none:{label:'Вне времени',desc:'Покажи суть, без дат',icon:'eye',phr:''}
+};
+const TONES={
+  soft:{label:'Мягко, как котик',desc:'Правда, завёрнутая в плед',icon:'heart',jc:.45,
+    intro:['{Name}, садись поудобнее — я заварил чай из тумана и завернул карты в плед. Смотрим бережно.','{Name}, дыши спокойно. Даже если карты покажут грозу, у нас есть зонтик и печенье.','Итак, {Name}. Я приглушил драму до минимума и включил режим «обнимающее пророчество».'],
+    suf:['И помни: даже грозные карты — это просто погода, а не климат твоей жизни.','Всё поправимо, а что непоправимо — то переоценено.']},
+  fair:{label:'По-честному',desc:'Баланс света и теней',icon:'masks',jc:.6,
+    intro:['Итак, {Name}. Карты легли, лампа прогрета — приступаем к честному разбору без скидок и наценок.','{Name}, я разложил всё как есть: где светло — скажу светло, где туман — не буду выдумывать солнце.','Приступаем, {Name}. Три тысячи лет стажа позволяют мне говорить прямо, но по делу.'],
+    suf:['Баланс, как всегда, в твоих руках — карты лишь показали весы.','Такова раскладка сил. Распоряжайся ими мудро.']},
+  blunt:{label:'Без прикрас',desc:'Прямой текст, без обёртки',icon:'flame',jc:.35,
+    intro:['{Name}. Без танцев с бубнами — вот что показывают карты. Бубен, кстати, я всё равно взял, для атмосферы.','{Name}, говорю как есть. Джин я старый, врать мне некогда.','Так, {Name}. Отключаю дипломатию, включаю правду. Держись за подлокотники.'],
+    suf:['Сказал как есть. Обиды принимаются в письменном виде и сжигаются в лампе.','Это не приговор, а фактура. Что с ней делать — твой ход.']},
+  sarcastic:{label:'С сарказмом',desc:'Джин на максималках',icon:'spark',jc:1,
+    intro:['{Name}, приготовься: карты сегодня разговорчивы, а я — тем более. Кто-то должен нести свет и лёгкие подколки судьбе.','О, {Name}! Публика требует шоу, карты требуют внимания, я требую печенья. Все довольны, начинаем.','{Name}, включаю режим «пророчество с подколкой». Гарантий — ноль, развлечения — сто процентов. Джинская математика.'],
+    suf:['Аплодирую стоя. Стою, правда, в лампе — тесновато, но эффектно.','Занавес. Гонорар принимаю комплиментами и полировкой лампы.']}
+};
+const SPREADS={
+  spark:{id:'spark',name:'Искра джина',cnt:1,desc:'Одна карта — концентрат ответа. Быстро, ёмко, как эспрессо от судьбы.',flavor:'Для тех, кто ценит время и драму в одном флаконе.',
+    hf:2.3,cw:'clamp(110px,17vw,150px)',layout:[[50,46]],
+    pos:[{id:'answer',label:'Ответ джина',leads:['Джин вытянул одну-единственную — {card}. Концентрат судьбы, без воды.','Одна карта, один ответ: {card}. Джин экономит слова, но не смыслы.']}]},
+  three:{id:'three',name:'Три лампы',cnt:3,desc:'Прошлое, настоящее, будущее. Классическая трилогия твоей ситуации.',flavor:'Как хороший сериал: три серии, без филлеров.',
+    hf:2.4,cw:'clamp(88px,14vw,128px)',layout:[[22,46],[50,46],[78,46]],
+    pos:[
+      {id:'past',label:'Прошлое',leads:['В корнях этой истории — {card}.','Фундамент ситуации замешан на энергии «{card}».']},
+      {id:'present',label:'Настоящее',leads:['Прямо сейчас на сцене — {card}.','Настоящее звучит нотой «{card}».']},
+      {id:'future',label:'Будущее',leads:['Если всё идёт своим чередом, впереди — {card}.','На горизонте проступает {card}.']}
+    ]},
+  crescent:{id:'crescent',name:'Полумесяц',cnt:5,desc:'Суть, скрытое, препятствие, помощь и итог. Полный разбор полётов по дуге.',flavor:'Пять карт — пять углов обзора. Как раз чтобы не наступить на грабли.',
+    hf:3.1,cw:'clamp(68px,11vw,110px)',layout:[[14,64],[30,32],[50,20],[70,32],[86,64]],
+    pos:[
+      {id:'essence',label:'Суть',leads:['Сердце вопроса бьётся в карте {card}.']},
+      {id:'hidden',label:'Скрытое',leads:['За кулисами прячется {card}.','В тени сцены стоит {card}.']},
+      {id:'obstacle',label:'Препятствие',leads:['Грабли этого расклада — {card}.','Порог на пути: {card}.']},
+      {id:'help',label:'Помощь',leads:['Твой козырь в рукаве — {card}.','На помощь приходит {card}.']},
+      {id:'outcome',label:'Итог',leads:['Итоговая нота — {card}.','К этому всё катится: {card}.']}
+    ]},
+  lamp7:{id:'lamp7',name:'Лампа Аладдина',cnt:7,desc:'Большая подкова: от прошлого через страхи и надежды к итогу. Максимальная глубина.',flavor:'Семь карт. Джин разговаривается — ты запасайся чаем.',
+    hf:4.9,cw:'clamp(56px,9.5vw,102px)',layout:[[10,12],[14,50],[32,82],[50,92],[68,82],[86,50],[90,12]],
+    pos:[
+      {id:'past',label:'Прошлое',leads:['В корнях этой истории — {card}.']},
+      {id:'present',label:'Настоящее',leads:['Прямо сейчас на сцене — {card}.']},
+      {id:'influence',label:'Скрытые влияния',leads:['Скрытые влияния шепчут через {card}.']},
+      {id:'advicePos',label:'Совет',leads:['Совет самой колоды — {card}.']},
+      {id:'env',label:'Окружение',leads:['Окружение и другие люди окрашены картой {card}.']},
+      {id:'hopes',label:'Надежды и страхи',leads:['Твои надежды и страхи отражаются в {card}.']},
+      {id:'outcome',label:'Итог',leads:['Итоговая нота — {card}.','К этому всё катится: {card}.']}
+    ]}
+};
+const BANDS={
+  light:{label:'светлый',texts:['Расклад откровенно светлый: карты сложились в мажорный аккорд. Вселенная не просто подмигивает — она машет тебе двумя руками и флажком.','Свет перевешивает с большим отрывом. Такие расклады я показываю с гордостью — как отчёт о хорошо проделанной работе.']},
+  leanlight:{label:'скорее светлый',texts:['Скорее да, чем нет: светлые карты ведут счёт, но пара теней просит не расслабляться раньше финального свистка.','Перевес на светлой стороне. Дорога хорошая, просто местами без фонарей — иди, но смотри под ноги.']},
+  mixed:{label:'неоднозначный',texts:['Карты развели руками: свет и тень в честном паритете. Это не «не знаю» — это «решает человек», то есть ты. Вселенная делегировала.','Расклад-качели: то вверх, то вниз. Исход тут не предсказан, а предложен — и предложение ещё можно редактировать.']},
+  leandark:{label:'туманный',texts:['Туман сгущается: теней больше, чем света. Это не повод паниковать — это повод включить фары, снизить скорость и проверить тормоза.','Расклад хмурится. Хорошая новость: хмурые карты описывают погоду, а не судьбу. Зонт в твоих руках.']},
+  storm:{label:'штормовой',texts:['Штормовое предупреждение: карты сложились в грозовой фронт. Но слушай внимательно — гроза в таро всегда про очищение, а не про наказание.','Расклад гремит. Я бы предложил спрятаться, но прячутся от дождя, а от перемен — договариваются с ними. Начни с малого: один честный шаг вместо десяти тревожных.']},
+};
+const INT_CLOSE={
+  future:['На вопрос «что ждёт» карты отвечают: вот этот сценарий уже репетируется. Но у тебя есть право вносить правки в текст — и даже в жанр.','Будущее показано черновиком. Черновик, напомню, тем и хорош, что его можно переписать.'],
+  outcome:['Финал показан пунктиром — не высечен в граните. Хочешь другую концовку? Меняй реплики и декорации уже сегодня.','Таков вероятный исход. У истории ещё есть страницы между «сейчас» и «финал» — пиши их аккуратно.'],
+  hidden:['Скрытое подсветили. Не благодари фонарь — благодари себя за то, что решился посмотреть.','Теперь ты видишь закулисье. Знание — это уже половина рычага; вторая половина — применение.'],
+  decision:['На «стоит ли решиться» карты сложили свой аргумент. Взвесь его со своим «хочу» — и решай: подпись под решением всё равно твоя.','Карты высказались за сценарий, а не за приказ. Решиться или повременить — рычаг у тебя, и он рабочий.'],
+  advice:['Совет роздан. Выполнять или творчески переосмыслить — решать тебе; я лишь джин, а не начальник.','Вот такой план от колоды. Пункты можно менять местами, кроме пункта «не забывать жить» — он обязателен.']
+};
+const ADVICE={
+  love:['Один честный разговор стоит десяти гаданий. Скажи вслух то, что репетируешь в душе — карты не телепаты, и люди тоже.','Не проверяй чувства тестами на ревность. Лучше устрой совместное приключение: судьба обожает соавторов.'],
+  work:['Разбей большое «надо» на три маленьких «сделаю сегодня». Карты любят конкретику, бухгалтерия судьбы — тем более.','Обнови свой список целей: половина пунктов там — чужие желания, притворившиеся твоими.'],
+  fate:['Не хватайся за все двери сразу — вселенная открывает их по очереди, чтобы ты не прищемил руки.','Запиши, чего ты хочешь на самом деле. Без «надо» и «принято». Джин читает такие списки с особым уважением.'],
+  health:['Сон — это легальная магия восстановления. Никакая карта не заменит восьми часов темноты и тишины.','Сбавь обороты на один зуб. Внутренний огонь любит топливо, а не перегрев. И да, вода. Просто выпей воды.'],
+  mystery:['Проверяй знаки фактами: интуиция — отличный навигатор, но плохой свидетель под присягой.','Дай тайне созреть. Недозрелые секреты кислые, а разгаданные раньше времени — пресные.']
+};
+const ADVICE_GEN=['Действуй маленькими шагами, но каждый день: судьба уважает регулярные платежи вниманием.','Сделай паузу перед важным ответом. Три вдоха — и тумана в голове на треть меньше.','Попроси помощи у живого человека. Карты помогают, но кофе они не приносят.'];
+const OTHER_LINES=[
+  'Что касается {Other}: карты прямо указывают на этого человека как на источник энергии «{theme}». Не приписывай ему всемогущество — но и не списывай со счетов.',
+  '{Other} в этой истории — не статист. Влияние этого человека окрашено темой «{theme}»: учитывай это, когда будешь строить свои ходы.',
+  'Фигура по имени {Other} подсвечена картой сильнее прочих. Ключевая тема вокруг этого человека — {theme}. Делай выводы, но оставляй право на ошибку: люди сложнее любых арканов.'
+];
+const US_LINES=[
+  'Связка «{Name} + {Other}» сейчас проходит проверку темой «{theme}». Хорошая новость: проверки в таро сдают вдвоём — и бонусом, а не поодиночке.',
+  'Ваш с {OtherInst} общий контур окрашен темой «{theme}». Это не диагноз отношениям, а погода в них: одежду можно сменить, курс — тоже.'
+];
+const HOME_QUOTES=[
+  'Будущее многовариантно. Карты показывают трейлер, а не спойлер.',
+  'Лучший способ предсказать будущее — начать его делать. Карты помогут с черновиком.',
+  'Если карты выпали грозные — это погода, а не климат твоей жизни.',
+  'Джин советует: спрашивай о том, на что можешь повлиять. Остальное — просто шоу.',
+  'Три тысячи лет наблюдений: люди, которые смеются над раскладом, справляются лучше тех, кто его боится.',
+  'Колесо Фортуны крутится. Твоя задача — не прилипать к спицам.',
+  'Спрашивать одно и то же по десять раз можно. Но интереснее жить так, чтобы ответы менялись.',
+  'Звёзды склоняют, но не обязывают. Обязываешь себя только ты — и дедлайны.'
+];
+const SHUFFLE_LINES=['Джин протирает лампу… пыль тысячелетий, между прочим.','Тасую колоду. Одна карта застряла — достал пинцетом и извинился.','Судьба пересчитывает варианты. Их больше, чем кажется.','Карты шушукаются. Говорят, у них для тебя кое-что есть.','Снимаю порчу с колоды. Профилактика, раз в сто лет положено.','Младшие арканы проснулись — колода полная, 78 карт.'];
+const CLOSE_JOKES=[
+  'Расклад окончен. Лампу без записи не тереть — приём строго по предварительной судьбе.',
+  'Сеанс завершён. Карты отправлены на отдых, джин — на чай, ты — в светлое вероятное будущее.',
+  'Всё сказанное записано в Книгу судеб. Чернила — из тумана, хранятся вечно (или до очистки браузера).',
+  'Джин кланяется. Занавес пахнет сандалом и лёгким сарказмом.',
+  'Помни: карты — зеркало, а не рельсы. Смотри, думай, действуй.',
+  'Если расклад понравился — расскажи звёздам. Если нет — расскажи мне, я перетасую реальность. Шутка. Или нет.'
+];
+const STREAK_T={
+  2:'Второй раз подряд один и тот же вопрос? Карты — не банкомат: сколько ни жми, выдача случайная. Но тсс — я никому не скажу, что ты упорный. Тасую заново.',
+  3:'ТРЕТИЙ раз подряд?! Я, конечно, всемогущий, но у меня тоже есть чувство собственного достоинства. Ладно, тасую. Вдруг в этот раз судьба сдастся первой.'
+};
+const streakT=n=>n>=4?`Раз ${n} подряд. Я начинаю подозревать, что тебе нравится не ответ, а процесс. Признавайся: ты просто любишь смотреть, как я работаю. Что ж, шоу продолжается — тасую.`:STREAK_T[Math.min(n,3)];
+const BALL_ANSWERS=[
+  {t:'Бесспорно',k:'yes'},{t:'Предрешено',k:'yes'},{t:'Никаких сомнений',k:'yes'},{t:'Определённо да',k:'yes'},{t:'Можешь быть уверен в этом',k:'yes'},
+  {t:'Мне кажется — да',k:'yes'},{t:'Вероятнее всего',k:'yes'},{t:'Хорошие перспективы',k:'yes'},{t:'Знаки говорят — да',k:'yes'},{t:'Да',k:'yes'},
+  {t:'Пока не ясно, попробуй снова',k:'maybe'},{t:'Спроси позже',k:'maybe'},{t:'Лучше не рассказывать',k:'maybe'},{t:'Сейчас нельзя предсказать',k:'maybe'},{t:'Сконцентрируйся и спроси опять',k:'maybe'},
+  {t:'Даже не думай',k:'no'},{t:'Мой ответ — нет',k:'no'},{t:'По моим данным — нет',k:'no'},{t:'Перспективы не очень хорошие',k:'no'},{t:'Весьма сомнительно',k:'no'}
+];
+const BALL_FLAVOR=['Шар булькнул одобрительно.','На дне шара кто-то постучал изнутри. Вежливо.','Жидкость качнулась и выдала вердикт. Без апелляций.','Шар задумался на секунду дольше обычного. Интригует.','Ответ всплыл со дна, как затонувшая монета. Блестит.','Шар слегка нагрелся. Кажется, ему нравится твоя настойчивость.','Где-то в параллельном мире этот же шар ответил иначе. Но ты здесь.','Пузырьки выстроились в треугольник. Профессиональная деформация.','Шар просил передать: он не виноват, он посредник.','Внутри что-то плеснуло. Показалось? После шара многое «показывается».'];
+const BALL_KIND={yes:{label:'ДА',cls:'ok'},maybe:{label:'ТУМАН',cls:'info'},no:{label:'НЕТ',cls:'bad'},egg:{label:'ОСОБЫЙ',cls:'mag'}};
+/* ================= question / ctx / reading ================= */
+function buildQuestion(a,name,otherName){
+  const prep=SPHERES[a.sphere].prep, h=HORIZONS[a.horizon].phr, O=otherName||'этот человек';
+  const acc=decl(O,'acc'),gen=decl(O,'gen'),dat=decl(O,'dat'),inst=decl(O,'inst');
+  const T={
+    future:{me:`что ждёт меня ${prep} ${h}?`,other:`что ждёт ${acc} ${prep} ${h}?`,us:`что ждёт нас с ${inst} ${prep} ${h}?`,situation:`что готовит эта ситуация ${prep} ${h}?`},
+    outcome:{me:`к чему всё придёт ${prep} ${h}?`,other:`к чему всё придёт у ${gen} ${prep} ${h}?`,us:`к чему всё придёт у нас с ${inst} ${prep} ${h}?`,situation:`чем разрешится эта ситуация ${h}?`},
+    hidden:{me:`что скрыто от меня ${prep} ${h}?`,other:`какая тайна окружает ${acc} ${prep} ${h}?`,us:`что скрыто в нашей истории с ${inst} ${h}?`,situation:`что скрыто за кулисами этой ситуации ${h}?`},
+    decision:{me:`стоит ли мне решиться на шаг ${prep} ${h}?`,other:`стоит ли мне сделать шаг навстречу ${dat} ${h}?`,us:`стоит ли нам с ${inst} решиться на следующий шаг ${h}?`,situation:`стоит ли ввязываться в эту ситуацию ${h}?`},
+    advice:{me:`что мне делать ${prep} ${h}?`,other:`как мне вести себя с ${inst} ${h}?`,us:`что делать нам с ${inst} ${prep} ${h}?`,situation:`как мне поступить с этой ситуацией ${h}?`}
+  };
+  const core=T[a.intent][a.subject].replace(/\s+/g,' ').replace(' ?','?').trim();
+  const text=`${name} спрашивает: ${core}`;
+  return {text,key:normKey(text)};
+}
+function computeCtx(key){
+  const real=realReadings();
+  let streak=0;
+  for(const r of real){if(r.key===key)streak++;else break}
+  let older=null;
+  for(let i=streak;i<real.length;i++){if(real[i].key===key){older={r:real[i],gap:Date.now()-real[i].ts};break}}
+  const prev=real[0]||null;
+  return {streak,older,prevGap:prev?Date.now()-prev.ts:null,prev};
+}
+function ballCtx(key){
+  const h=store.data.ball;
+  let streak=0;
+  for(const b of h){if(b.key===key)streak++;else break}
+  let older=null;
+  for(let i=streak;i<h.length;i++){if(h[i].key===key){older={b:h[i],gap:Date.now()-h[i].ts};break}}
+  return {streak,older,prevGap:h[0]?Date.now()-h[0].ts:null};
+}
+function pickCards(n){
+  const idx=[...Array(CARDS.length).keys()];
+  for(let i=idx.length-1;i>0;i--){const j=rint(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}
+  return idx.slice(0,n).map(ci=>({ci,rev:chance(.35)}));
+}
+function buildReading(){
+  const r=S.ritual,d=S.draw,sp=SPREADS[d.spreadId],a=r.answers,tone=TONES[a.tone];
+  const q=buildQuestion(a,r.name,r.otherName);
+  const ctx=computeCtx(q.key);
+  const parts=sp.pos.map((p,i)=>{
+    const cd=d.cards[i],card=CARDS[cd.ci],data=cd.rev?card.rev:card.up;
+    const nm=card.n+(cd.rev?' (перевёрнутая)':'');
+    return {pos:p.label,ci:cd.ci,rev:cd.rev,
+      lead:pick(p.leads).replace('{card}',nm),
+      mean:data.m,
+      theme:themeFor(card,a.sphere,cd.rev,r.otherName),
+      joke:chance(tone.jc)?data.j:null};
+  });
+  const sum=parts.reduce((s,p)=>s+CARDS[p.ci][p.rev?'rev':'up'].v,0);
+  const avg=sum/parts.length;
+  const band=avg>=.9?'light':avg>=.25?'leanlight':avg>-.25?'mixed':avg>-.9?'leandark':'storm';
+  let bestIdx=0,bestAbs=-1;
+  parts.forEach((p,i)=>{const v=Math.abs(CARDS[p.ci][p.rev?'rev':'up'].v);if(v>bestAbs){bestAbs=v;bestIdx=i}});
+  const bp=parts[bestIdx];
+  const theme=CARDS[bp.ci][bp.rev?'rev':'up'].k.split(',')[0];
+  let synthesis=pick(BANDS[band].texts)+' '+pick(INT_CLOSE[a.intent]);
+  if(a.subject==='other')synthesis+=' '+pick(OTHER_LINES).replace('{Other}',r.otherName).replace('{theme}',theme);
+  if(a.subject==='us')synthesis+=' '+pick(US_LINES).replace('{Name}',r.name).replace('{OtherInst}',decl(r.otherName,'inst')).replace('{Other}',r.otherName).replace('{theme}',theme);
+  synthesis+=' '+pick(tone.suf);
+  const advice=(SPHERES[a.sphere]&&chance(.7)?pick(ADVICE[a.sphere]):pick(ADVICE_GEN));
+  const intro=pick(tone.intro).replace('{Name}',r.name);
+  let timeNote;
+  if(ctx.prevGap===null)timeNote='Это твой первый настоящий расклад у меня. С почином! Лампа ещё пахнет новизной.';
+  else if(ctx.prevGap<10*60*1000)timeNote=`С прошлого расклада прошло ${gapText(ctx.prevGap)}. Я даже лампу протереть не успел.`;
+  else timeNote=`С прошлого расклада прошло ${gapText(ctx.prevGap)}. Карты успели соскучиться, я — тем более.`;
+  const notes=[];
+  if(ctx.streak>=1)notes.push({type:'repeat',title:'Джин щурится',body:streakT(ctx.streak+1)});
+  if(ctx.older){
+    const oldCards=ctx.older.r.cards.map(c=>CARDS[c.ci].n+(c.rev?' ↺':'')).join(', ');
+    const overlap=d.cards.filter(c=>ctx.older.r.cards.some(o=>o.ci===c.ci)).length;
+    const onote=overlap>=2?'И заметь: карты упрямо повторяются. Вселенная намекает жирным маркером.':overlap===1?'Одна карта из прошлого расклада вернулась — как старый знакомый в новом контексте.':'Расклад полностью сменился — значит, что-то ты всё-таки подкрутил в реальности. Молодец.';
+    notes.push({type:'return',title:'Джин листает записи',body:`${gapText(ctx.older.gap)} назад ты уже спрашивал это самое. Тогда легли: ${oldCards}. Вердикт был «${BANDS[ctx.older.r.band]?.label||'неоднозначный'}». ${onote}`});
+  }
+  const reading={
+    id:'r'+Date.now()+rint(999),ts:Date.now(),
+    question:q.text,key:q.key,name:r.name,otherName:r.otherName||'',
+    answers:{...a},spreadId:d.spreadId,cards:d.cards.map(c=>({...c})),
+    band,streakNow:ctx.streak+1,returned:!!ctx.older,
+    text:{intro,timeNote,notes,parts,synthesis,advice,closing:pick(CLOSE_JOKES)}
+  };
+  store.data.readings.unshift(reading);
+  store.data.lastName=r.name;
+  saveStore();
+  return reading;
+}
+/* ================= state / router ================= */
+const S={view:'home',ritual:null,draw:null,result:null,reading:null,ballState:null,timers:[],ivs:[],
+  journal:{q:'',sort:'new',filter:'all',shown:30},undo:null,greet:'',undoBall:null};
+function later(fn,ms){const t=setTimeout(fn,ms);S.timers.push(t);return t}
+function every(fn,ms){const t=setInterval(fn,ms);S.ivs.push(t);return t}
+function clearTimers(){S.timers.forEach(clearTimeout);S.ivs.forEach(clearInterval);S.timers=[];S.ivs=[]}
+function freshRitual(){return {step:0,name:store.data.lastName||'',otherName:'',answers:{},question:null}}
+const STEPS=['name','sphere','subject','intent','horizon','tone','summary'];
+function go(view){clearTimers();S.view=view;window.scrollTo({top:0,behavior:'auto'});render()}
+function render(){
+  const nav={home:'home',ritual:'ritual',spreads:'ritual',draw:'ritual',result:'ritual',journal:'journal',reading:'journal',ball:'ball'}[S.view];
+  $$('#nav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===nav));
+  $('#jcount').textContent=realReadings().length;
+  const V={home:vHome,ritual:vRitual,spreads:vSpreads,draw:vDraw,result:vResult,journal:vJournal,reading:vReading,ball:vBall};
+  $('#app').innerHTML=`<div class="view">${V[S.view]()}</div>`;
+  bindView();
+}
+const DISCLAIMER='<b>Помни:</b> это вероятное будущее, а не приговор. Ты можешь на него повлиять — как именно, не знает даже Джинныч. Карты подсвечивают дорогу, но идёшь по ней ты.';
+function discBlock(){return `<div class="disclaimer">${icon('warn',22)}<p>${DISCLAIMER}</p></div>`}
+function noteBlock(n){return `<div class="note ${n.type}">${icon(n.type==='repeat'?'flame':'redo',22)}<div><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div></div>`}
+function chipFor(kind){const k=BALL_KIND[kind];return `<span class="chip ${k.cls}">${k.label}</span>`}
+/* ================= views ================= */
+function vHome(){
+  const real=realReadings(),last=real[0];
+  const resume=S.ritual||S.draw;
+  const cardsOpened=real.reduce((s,r)=>s+r.cards.length,0);
+  const days=Math.max(1,Math.ceil((Date.now()-store.data.firstTs)/86400000));
+  const quote=HOME_QUOTES[Math.floor(Date.now()/86400000)%HOME_QUOTES.length];
+  return `
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="overline rise" style="--i:0">Обитель предсказаний · вход без записи</div>
+      <h1 class="rise" style="--i:1">Лампа <span class="g">Судьбы</span></h1>
+      <p class="sub rise" style="--i:2">Здесь Джинныч — джин с трёхтысячелетним стажем и утерянным сертификатом — раскидывает таро, ворчит, шутит и честно предупреждает: будущее вероятно, а не высечено на камне.</p>
+      <div class="rise" style="--i:3">${bubble(esc(S.greet))}</div>
+      <div class="cta rise" style="--i:4">
+        <button class="btn btn-gold" data-action="nav-ritual">${icon('cards',19)} ${resume?'Продолжить расклад':'Начать расклад'}</button>
+        <button class="btn btn-teal" data-action="nav-ball">${icon('ball',19)} Чёрный шар 8</button>
+        <button class="btn btn-ghost" data-action="nav-journal">${icon('book',19)} Книга судеб</button>
+        ${resume?'<button class="linkish" data-action="start-fresh">начать с чистого листа</button>':''}
+      </div>
+      <div class="daily rise" style="--i:5">${icon('spark',16)}<span>${quote}</span></div>
+    </div>
+    <div class="genie-stage rise" style="--i:2">${genieSVG()}</div>
+  </section>
+  <div class="stats">
+    <div class="stat rise" style="--i:5"><b>${real.length}</b><span>${plural(real.length,['расклад','расклада','раскладов'])} сделано</span></div>
+    <div class="stat rise" style="--i:6"><b>${cardsOpened}</b><span>карт открыто</span></div>
+    <div class="stat rise" style="--i:7"><b>${store.data.ball.length}</b><span>раз шар потрясён</span></div>
+    <div class="stat rise" style="--i:8"><b>${days}</b><span>${plural(days,['день','дня','дней'])} в обители</span></div>
+  </div>
+  <div class="overline rise" style="--i:9">Как проходит сеанс</div>
+  <div class="steps-strip">
+    <div class="step-tile rise" style="--i:10" data-n="1">${icon('hand',26)}<h3>Пять вопросов</h3><p>Плюс имена. Джин составляет из них твой настоящий вопрос — с грамматикой как умеет.</p></div>
+    <div class="step-tile rise" style="--i:11" data-n="2">${icon('cards',26)}<h3>Выбор расклада</h3><p>От одной искры до семиклапанной Лампы Аладдина. По бюджету терпения.</p></div>
+    <div class="step-tile rise" style="--i:12" data-n="3">${icon('spark',26)}<h3>Случайные карты</h3><p>78 карт: старшие и младшие арканы, ручная векторная рисовка, честный жребий.</p></div>
+    <div class="step-tile rise" style="--i:13" data-n="4">${icon('scroll',26)}<h3>Толкование</h3><p>Трактовки под тему вопроса, с юмором и памятью о прошлых раскладах. Всё — в Книгу судеб.</p></div>
+  </div>
+  ${last?`<div class="teaser rise" style="--i:14" data-action="j-open" data-id="${last.id}">
+    ${lampSVG(34)}
+    <div style="flex:1;min-width:0"><div class="tq">${esc(last.question)}</div><div class="td">Последний расклад · ${relTime(last.ts)} · ${SPREADS[last.spreadId].name}</div></div>
+    ${icon('arrow',20)}
+  </div>`:''}`;
+}
+const STEP_QUIPS={
+  name:['Имена — это важно. Я джин, а не безымянный чат-бот.','Как тебя величать? Обещаю не использовать это против тебя. Почти.'],
+  sphere:['Выбирай территорию тревоги. Я туда уже выехал с картами.','О чём болит? У меня по каждому отделу свой чемоданчик пророчеств.'],
+  subject:['Про кого наводим справки? Досье заведу в любом случае — для Книги судеб.','Определяем действующих лиц. Джин любит драматургию.'],
+  intent:['Уточняем жанр: триллер, мелодрама или инструкция по применению?','Формулирую красиво, не переживай. Я джин, а не бюрократ.'],
+  horizon:['Куда целимся во времени? Гороскоп на «когда-нибудь» — это не ко мне.','Выбирай горизонт. Обещаю не показывать пенсию, если попросишь неделю.'],
+  tone:['Насколько жёстко подавать правду? У меня четыре режима, все с гарантией мурашек.','Выбирай подачу. Сарказм — фирменный, нежность — по спецзаказу.'],
+  summary:['Свиток готов. Чернила из тумана, грамматика из магии.','Вот он, твой вопрос, в парадной форме. Карты уже репетируют.']
+};
+function ritualValid(step,r){
+  const k=STEPS[step];
+  if(k==='name')return r.name.trim().length>=2;
+  if(k==='summary')return true;
+  if(!r.answers[k])return false;
+  if(k==='subject'&&SUBJECTS[r.answers.subject].needsName)return r.otherName.trim().length>=2;
+  return true;
+}
+function vRitual(){
+  const r=S.ritual||(S.ritual=freshRitual());
+  const step=r.step,k=STEPS[step];
+  const lamps=[0,1,2,3,4].map(i=>{
+    const kk=STEPS[i+1],done=!!r.answers[kk]&&(kk!=='subject'||!SUBJECTS[r.answers.subject]?.needsName||r.otherName.trim().length>=2);
+    return `<div class="lamp-dot ${done?'done':step===i+1?'now':''}">${lampSVG(18)}</div>`;
+  }).join('');
+  const titles={name:'Как тебя зовут?',sphere:'Вопрос 1 · О какой сфере жизни спросим?',subject:'Вопрос 2 · Про кого или про что спрашиваем?',intent:'Вопрос 3 · Что именно ты хочешь узнать?',horizon:'Вопрос 4 · На какой срок смотрим?',tone:'Вопрос 5 · В каком тоне подавать правду?',summary:'Свиток вопроса готов'};
+  let body='';
+  if(k==='name'){
+    body=`<div class="field"><label>Твоё имя</label>
+      <input class="inp" id="inpName" maxlength="24" placeholder="Например, Аладдин" value="${esc(r.name)}" autocomplete="off" enterkeyhint="next">
+      <div class="hint" id="nameHint">Джин запомнит его и будет обращаться лично. Минимум 2 буквы — даже у джинов имя длиннее.</div></div>`;
+  }else if(k==='summary'){
+    const q=buildQuestion(r.answers,r.name.trim(),r.otherName.trim());
+    r.question=q;
+    const ctx=computeCtx(q.key);
+    const a=r.answers;
+    const chips=[
+      ['sphere',SPHERES[a.sphere].label,'gold'],['subject',SUBJECTS[a.subject].label+(r.otherName?': '+esc(r.otherName):''),'teal'],
+      ['intent',INTENTS[a.intent].label,'mag'],['horizon',HORIZONS[a.horizon].label,'info'],['tone',TONES[a.tone].label,'ember']
+    ].map(([st,lb,cl])=>`<button class="chip ${cl}" data-action="edit-step" data-step="${st}" title="Изменить">${lb} ✎</button>`).join('');
+    const prevNotes=[];
+    if(ctx.streak>=1)prevNotes.push({type:'repeat',title:'Джин щурится',body:streakT(ctx.streak+1)});
+    if(ctx.older)prevNotes.push({type:'return',title:'Джин листает записи',body:`Хм. ${gapText(ctx.older.gap)} назад ты уже спрашивал это самое. Тогда легли: ${ctx.older.r.cards.map(c=>CARDS[c.ci].n+(c.rev?' ↺':'')).join(', ')}. Посмотрим, что изменилось с тех пор — у меня хорошая память и плохая привычка ею пользоваться.`});
+    body=`<div class="scroll-q"><div class="qt">«${esc(q.text)}»</div><div class="sum-chips">${chips}</div>
+      ${r.otherName?'<div class="footnote">* Имена склоняются магией. За грамматику отвечает отдельный джин — он в отпуске с 1723 года.</div>':''}</div>
+      ${prevNotes.map(noteBlock).join('')}
+      ${discBlock()}`;
+  }else{
+    const D={sphere:SPHERES,subject:SUBJECTS,intent:INTENTS,horizon:HORIZONS,tone:TONES}[k];
+    body=`<div class="opts">${Object.entries(D).map(([v,o])=>`
+      <button class="opt ${r.answers[k]===v?'sel':''}" data-action="pick" data-k="${k}" data-v="${v}">
+        <span class="oi">${icon(o.icon,21)}</span><span><b>${o.label}</b><small>${o.desc}</small></span>
+      </button>`).join('')}</div>`;
+    if(k==='subject'&&r.answers.subject&&SUBJECTS[r.answers.subject].needsName){
+      body+=`<div class="field"><label>Имя того, о ком спрашиваем</label>
+        <input class="inp" id="inpOther" maxlength="24" placeholder="Например, Жасмин" value="${esc(r.otherName)}" autocomplete="off" enterkeyhint="next">
+        <div class="hint">Это имя попадёт и в вопрос, и в толкование. Джин обещает быть деликатным. Относительно.</div></div>`;
+    }
+  }
+  const label=k==='name'?'Знакомство':k==='summary'?'Свиток':`Вопрос ${step} из 5`;
+  return `
+  <div class="wiz-head rise" style="--i:0">
+    <div><div class="overline">${label}</div><h2>${titles[k]}</h2></div>
+    <div class="lamps">${lamps}</div>
+  </div>
+  <div class="wiz-card rise" style="--i:1">
+    <div class="wiz-quip">«${pick(STEP_QUIPS[k])}»</div>
+    ${body}
+    <div class="wiz-nav">
+      ${step>0?`<button class="btn btn-ghost btn-sm" data-action="ritual-back">${icon('back',16)} Назад</button>`:'<span></span>'}
+      ${k==='summary'
+        ?`<button class="btn btn-gold pulse" data-action="to-spreads">Выбрать расклад ${icon('arrow',18)}</button>`
+        :`<button class="btn btn-gold" id="wizNext" data-action="ritual-next" ${ritualValid(step,r)?'':'disabled'}>Дальше ${icon('arrow',18)}</button>`}
+    </div>
+  </div>`;
+}
+function vSpreads(){
+  const q=S.ritual?.question;
+  return `
+  <div class="overline rise" style="--i:0">Шаг последний · выбор инструментов</div>
+  <h2 class="rise" style="--i:1">Какой расклад разложим?</h2>
+  <div class="rise" style="--i:2;margin-top:10px">${bubble('Чем больше карт, тем длиннее моё выступление. Выбирай по бюджету терпения. Вопрос уже в свитке: <i>«'+esc(q?.text||'')+'»</i>')}</div>
+  <div class="spread-grid">
+    ${Object.values(SPREADS).map((sp,i)=>`
+    <button class="spread-tile rise" style="--i:${3+i}" data-action="choose-spread" data-id="${sp.id}">
+      <span class="cnt">${sp.cnt}</span>
+      <div class="lay">${miniLayoutSVG(sp)}</div>
+      <h3>${sp.name}</h3>
+      <p>${sp.desc}</p>
+      <div class="poses">${sp.pos.map(p=>p.label).join(' · ')}</div>
+      <div class="go">Разложить ${icon('arrow',16)}</div>
+    </button>`).join('')}
+  </div>
+  <div class="rise" style="--i:8;margin-top:14px"><button class="linkish" data-action="edit-step" data-step="summary">← вернуться к свитку вопроса</button></div>`;
+}
+function vDraw(){
+  const d=S.draw,sp=SPREADS[d.spreadId];
+  const slots=sp.layout.map(([x,y],i)=>`
+    <div class="slot" id="slot${i}" style="left:${x}%;top:${y}%">
+      <div class="ghost"></div>
+      <div class="tarot" data-action="flip" data-i="${i}" role="button" aria-label="Открыть карту: ${sp.pos[i].label}" tabindex="0">
+        <div class="t-core">
+          <div class="t-face t-back">${cardBackSVG()}</div>
+          <div class="t-face t-front">${cardFrontSVG(d.cards[i].ci,d.cards[i].rev)}</div>
+        </div>
+      </div>
+      <div class="slot-label">${sp.pos[i].label}</div>
+      <div class="slot-name">${CARDS[d.cards[i].ci].n}${d.cards[i].rev?' ↺':''}</div>
+    </div>`).join('');
+  return `
+  <div class="wiz-head rise" style="--i:0">
+    <div><div class="overline">${sp.name} · ${sp.cnt} ${plural(sp.cnt,['карта','карты','карт'])}</div><h2>Стол Джинныча</h2></div>
+    <button class="btn btn-ghost btn-sm" data-action="back-spreads">${icon('back',16)} Сменить расклад</button>
+  </div>
+  <div class="table-wrap rise" style="--i:1">
+    <div class="table" id="table" style="--cw:${sp.cw};--hf:${sp.hf}">
+      <span class="corner" style="top:16px;left:20px">✦</span><span class="corner" style="top:16px;right:20px">✦</span>
+      <span class="corner" style="bottom:14px;left:20px">☾</span><span class="corner" style="bottom:14px;right:20px">☽</span>
+      ${slots}
+      <div class="deck riffle" id="deck"><div class="db">${cardBackSVG()}</div><div class="db">${cardBackSVG()}</div><div class="db">${cardBackSVG()}</div></div>
+    </div>
+  </div>
+  <div class="draw-status" id="drawStatus" aria-live="polite">${pick(SHUFFLE_LINES)}</div>
+  <div class="draw-controls">
+    <span class="flip-count" id="flipCount">Открыто 0 из ${sp.cnt}</span>
+    <button class="btn btn-ghost" id="btnAll" data-action="flip-all" disabled>${icon('eye',18)} Открыть все</button>
+    <button class="btn btn-gold" id="btnInterpret" data-action="interpret" disabled>Джин, толкуй! ${icon('spark',18)}</button>
+  </div>`;
+}
+function startDrawSequence(){
+  const d=S.draw;if(!d)return;
+  d.phase='shuffle';d.revealed=[];d.done=false;
+  sfx.shuffle();sfx.genie();
+  let li=0;
+  const iv=every(()=>{const el=$('#drawStatus');if(el){li=(li+1)%SHUFFLE_LINES.length;el.textContent=SHUFFLE_LINES[li]}},950);
+  later(()=>{clearInterval(iv);S.ivs=S.ivs.filter(x=>x!==iv);dealCards()},2800);
+}
+function dealCards(){
+  const d=S.draw;if(!d||S.view!=='draw')return;
+  d.phase='deal';
+  const deck=$('#deck'),table=$('#table');
+  if(!deck||!table)return;
+  const dr=deck.getBoundingClientRect();
+  deck.classList.add('gone');
+  const st=$('#drawStatus');if(st)st.textContent='Карты легли. Открывай по одной — тап по карте. Или доверься кнопке «Открыть все».';
+  const tr=table.getBoundingClientRect();
+  const sp=SPREADS[d.spreadId];
+  sp.layout.forEach(([x,y],i)=>{
+    const slot=$('#slot'+i);if(!slot)return;
+    const sx=tr.left+tr.width*x/100, sy=tr.top+tr.height*y/100;
+    slot.style.setProperty('--fx',(dr.left+dr.width/2-sx)+'px');
+    slot.style.setProperty('--fy',(dr.top+dr.height/2-sy)+'px');
+    slot.querySelector('.tarot').style.transitionDelay=(i*140)+'ms';
+    later(()=>sfx.deal(),120+i*140);
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    sp.layout.forEach((_,i)=>{const s=$('#slot'+i);if(s)s.classList.add('dealt')});
+  }));
+  later(()=>{
+    if(S.view!=='draw')return;
+    d.phase='read';
+    const b=$('#btnAll');if(b)b.disabled=false;
+    $$('.slot .tarot').forEach(t=>t.style.transitionDelay='0ms');
+  },sp.cnt*140+800);
+}
+function flipCard(i){
+  const d=S.draw;if(!d||d.phase!=='read'||d.revealed.includes(i))return;
+  d.revealed.push(i);
+  const slot=$('#slot'+i);
+  if(slot){slot.querySelector('.tarot').classList.add('up');slot.classList.add('open');if(d.cards[i].rev)slot.classList.add('rev')}
+  sfx.flip();
+  const sp=SPREADS[d.spreadId],cnt=$('#flipCount');
+  if(cnt)cnt.textContent=`Открыто ${d.revealed.length} из ${sp.cnt}`;
+  if(d.revealed.length===sp.cnt){
+    const b=$('#btnInterpret'),ba=$('#btnAll'),st=$('#drawStatus');
+    if(b){b.disabled=false;b.classList.add('pulse')}
+    if(ba)ba.disabled=true;
+    if(st)st.textContent='Все карты на свету. Ну что, заглянем под подкладку судьбы?';
+    later(()=>sfx.bell(),350);
+  }
+}
+function flipAll(){
+  const d=S.draw;if(!d||d.phase!=='read')return;
+  const sp=SPREADS[d.spreadId];
+  let k=0;
+  for(let i=0;i<sp.cnt;i++)if(!d.revealed.includes(i)){later(()=>flipCard(i),k*220);k++}
+}
+function readingBody(r,fromJournal){
+  const sp=SPREADS[r.spreadId],a=r.answers;
+  const cards=r.cards.map((c,i)=>`
+    <div class="rcard rise" style="--i:${4+i}">
+      <span class="pos">${sp.pos[i].label}</span>
+      <div class="frame" data-action="res-scroll" data-i="${i}" title="К толкованию карты">${cardFrontSVG(c.ci,c.rev)}</div>
+      <button class="dl" data-action="card-dl" data-i="${i}" data-rid="${r.id}" title="Скачать карту SVG">${icon('dl',15)}</button>
+      <span class="nm">${CARDS[c.ci].n}</span>
+      ${c.rev?'<span class="rv">↺ перевёрнутая</span>':''}
+    </div>`).join('');
+  const parts=r.text.parts.map((p,i)=>`
+    <div class="part rise" style="--i:${9+i}" id="part-${i}">
+      <div class="ph"><span class="chip gold">${esc(p.pos)}</span><h3>${CARDS[p.ci].n}</h3>${p.rev?'<span class="chip mag">↺ перевёрнутая</span>':'<span class="chip">прямая</span>'}</div>
+      <div class="lead">${esc(p.lead)}</div>
+      <p class="mean">${esc(p.mean)}</p>
+      ${p.theme?`<p class="theme"><span class="chip teal">${SPHERES[a.sphere].label}</span><span>${esc(p.theme)}</span></p>`:''}
+      ${p.joke?`<div class="quip"><i>Джин ухмыляется</i>«${esc(p.joke)}»</div>`:''}
+    </div>`).join('');
+  return `
+  <div class="res-head">
+    <div class="overline rise" style="--i:0">${fromJournal?'Запись из Книги судеб':'Джин закончил толкование'}</div>
+    <div class="scroll-q rise" style="--i:1"><div class="qt">«${esc(r.question)}»</div></div>
+    <div class="meta-row rise" style="--i:2">
+      <span class="chip gold">${lampSVG(14)} ${sp.name}</span>
+      <span class="chip teal">${HORIZONS[a.horizon].label}</span>
+      <span class="chip mag">${TONES[a.tone].label}</span>
+      <span class="chip">${fmtDate(r.ts)}</span>
+      ${r.example?'<span class="chip info">пример от джина</span>':''}
+      ${r.streakNow>=2?`<span class="chip ember">повтор ×${r.streakNow}</span>`:''}
+      ${r.returned?'<span class="chip mag">вопрос вернулся</span>':''}
+    </div>
+  </div>
+  ${r.text.notes.map(noteBlock).join('')}
+  <div class="rise" style="--i:3">${bubble(esc(r.text.intro))}</div>
+  <div class="rcards">${cards}</div>
+  ${parts}
+  <div class="syn rise" style="--i:${9+parts.length}">
+    <h3>${lampSVG(24)} Общий вердикт · расклад «${BANDS[r.band]?.label||'неоднозначный'}»</h3>
+    <p>${esc(r.text.synthesis)}</p>
+  </div>
+  <div class="advice rise" style="--i:${10+parts.length}"><b>Совет джина</b><p>${esc(r.text.advice)}</p></div>
+  <div class="time-note rise" style="--i:${11+parts.length}">${icon('clock',15)} ${esc(r.text.timeNote)}</div>
+  ${discBlock()}
+  <div class="rise" style="--i:${12+parts.length}">${bubble('«'+esc(r.text.closing)+'»','Джинныч кланяется')}</div>
+  <div class="res-actions rise" style="--i:${13+parts.length}">
+    ${fromJournal?`<button class="btn btn-ghost" data-action="j-back">${icon('back',17)} В Книгу</button>`:`<button class="btn btn-ghost" data-action="res-journal">${icon('book',17)} Книга судеб</button>`}
+    <button class="btn btn-gold" data-action="res-new">${icon('cards',17)} Новый вопрос</button>
+    <button class="btn btn-ghost" data-action="res-again-same" data-rid="${r.id}">${icon('redo',17)} Спросить то же самое</button>
+    <button class="btn btn-teal btn-sm" data-action="res-copy" data-rid="${r.id}">${icon('copy',15)} Скопировать</button>
+    ${fromJournal?`<button class="btn btn-danger btn-sm" data-action="j-del" data-id="${r.id}">${icon('trash',15)} Удалить</button>`:`<button class="btn btn-ghost btn-sm" data-action="nav-ball">${icon('ball',15)} Проверить шаром</button>`}
+  </div>
+  ${fromJournal?'':'<div class="time-note" style="margin-top:10px">'+icon('book',15)+' Расклад автоматически записан в Книгу судеб. «Спросить то же самое» — если хочешь послушать, как джин ворчит про повторы.</div>'}`;
+}
+function vResult(){return readingBody(S.result,false)}
+function vReading(){return S.reading?readingBody(S.reading,true):vJournal()}
+function journalFiltered(){
+  const f=S.journal;
+  let list=[...store.data.readings];
+  if(f.filter!=='all')list=list.filter(r=>r.spreadId===f.filter);
+  if(f.q){const q=normKey(f.q);list=list.filter(r=>normKey(r.question+' '+r.name+' '+r.otherName).includes(q))}
+  list.sort((x,y)=>f.sort==='new'?y.ts-x.ts:x.ts-y.ts);
+  return list;
+}
+function journalListHTML(){
+  const list=journalFiltered(),show=list.slice(0,S.journal.shown);
+  if(!list.length){
+    return `<div class="empty">${lampSVG(44)}<span class="hand">«Книга пуста. Даже я не знаю, что ты тут ищешь в первый раз. Сделай расклад — появятся чернила.»</span>
+      <button class="btn btn-gold" data-action="start-fresh">${icon('cards',17)} Сделать первый расклад</button></div>`;
+  }
+  return show.map(r=>{
+    const sp=SPREADS[r.spreadId];
+    const minis=r.cards.slice(0,5).map((c,i)=>`<span class="jm" style="--r:${(i-2)*4}deg">${cardFrontSVG(c.ci,c.rev)}</span>`).join('');
+    return `<div class="jrow" data-action="j-open" data-id="${r.id}">
+      <div class="jminis">${minis}</div>
+      <div class="jinfo">
+        <div class="jq">${esc(r.question)}</div>
+        <div class="jm2">
+          <span class="jd">${relTime(r.ts)}</span>
+          <span class="chip gold">${sp.name}</span>
+          ${r.example?'<span class="chip info">пример</span>':''}
+          ${r.streakNow>=2?`<span class="chip ember">×${r.streakNow}</span>`:''}
+          ${r.returned?'<span class="chip mag">возврат</span>':''}
+        </div>
+      </div>
+      <div class="jacts">
+        <button class="iconbtn" data-action="res-copy" data-rid="${r.id}" title="Скопировать">${icon('copy',16)}</button>
+        <button class="iconbtn danger" data-action="j-del" data-id="${r.id}" title="Удалить">${icon('trash',16)}</button>
+      </div>
+    </div>`;
+  }).join('')+(list.length>show.length?`<div style="text-align:center;margin:16px 0"><button class="btn btn-ghost btn-sm" data-action="j-more">Показать ещё (${list.length-show.length})</button></div>`:'');
+}
+function vJournal(){
+  const f=S.journal;
+  const chips=[['all','Все'],['spark','Искра'],['three','Три лампы'],['crescent','Полумесяц'],['lamp7','Лампа Аладдина']]
+    .map(([v,l])=>`<button class="chip ${f.filter===v?'on':''}" data-action="j-filter" data-v="${v}">${l}</button>`).join('');
+  return `
+  <div class="wiz-head rise" style="--i:0">
+    <div><div class="overline">Архив пророчеств · ${store.data.readings.length} ${plural(store.data.readings.length,['запись','записи','записей'])}</div><h2>Книга судеб</h2></div>
+    ${store.data.readings.length?`<button class="btn btn-danger btn-sm" data-action="j-clear" id="jClear">${icon('trash',15)} Сжечь книгу</button>`:''}
+  </div>
+  <div class="rise" style="--i:1">${bubble('Все расклады хранятся здесь, в твоём браузере. Ни я, ни звёзды, ни маркетинговый отдел их не читаем. Честное джинское.')}</div>
+  <div class="j-toolbar rise" style="--i:2">
+    <div class="j-search">${icon('search',17)}<input class="inp" id="jSearch" placeholder="Поиск по вопросам и именам…" value="${esc(f.q)}"></div>
+    <select class="sel" id="jSort" aria-label="Сортировка">
+      <option value="new" ${f.sort==='new'?'selected':''}>Сначала новые</option>
+      <option value="old" ${f.sort==='old'?'selected':''}>Сначала старые</option>
+    </select>
+  </div>
+  <div class="j-filters rise" style="--i:3">${chips}</div>
+  <div id="jlist" class="rise" style="--i:4">${journalListHTML()}</div>`;
+}
+function ballVerdictHTML(){
+  const bs=S.ballState;
+  if(!bs)return `<span class="chip info">ожидание вопроса</span><div class="ans">Шар дремлет…</div><div class="snark">«Разбуди его вопросом. Только не тем же самым в пятый раз — он всё помнит.»</div>`;
+  return `${chipFor(bs.ans.k)}${bs.forced?'<span class="chip ember" style="margin-left:6px">забастовка шара</span>':''}
+    <div class="ans">«${esc(bs.ans.t)}»</div>
+    <div class="mut" style="font-size:.82rem">на вопрос: ${esc(bs.q)}</div>
+    <div class="snark">«${esc(bs.note)}»</div>
+    <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" data-action="ball-copy">${icon('copy',14)} Скопировать ответ</button></div>`;
+}
+function vBall(){
+  const name=store.data.lastName||'странник';
+  const hist=store.data.ball.slice(0,10);
+  return `
+  <div class="overline rise" style="--i:0">Отдельный артефакт · почти из «Трассы 60»</div>
+  <h2 class="rise" style="--i:1">Чёрный шар 8</h2>
+  <p class="sub rise" style="--i:2">Тот самый принцип: вопрос — тряска — треугольник со дна. Шар лаконичен, своенравен и юридически не связан с фильмом. Но намекает, что Трасса 60 существует.</p>
+  <div class="ball-layout">
+    <div class="ball-stage rise" style="--i:3">
+      <div class="ball" id="ball">
+        <div class="bface"><div class="b8"><span>8</span></div></div>
+        <div class="bface bwin"><div class="win-hole" id="winHole">
+          <svg viewBox="0 0 200 176" id="triSvg">
+            <polygon points="100,12 188,162 12,162" fill="#12205c" stroke="#3b5bd6" stroke-width="3"/>
+            <polygon points="100,24 178,156 22,156" fill="none" stroke="#5a7bf0" stroke-width="1" opacity=".5"/>
+            <text id="triText" x="100" y="105" text-anchor="middle" fill="#cfe0ff" font-family="Manrope, sans-serif" font-weight="700" font-size="15"></text>
+          </svg>
+        </div></div>
+      </div>
+      <div class="ball-shadow"></div>
+      <div style="width:100%;max-width:420px">
+        <div class="field" style="margin-top:0"><label>Твой вопрос шару, ${esc(name)}</label>
+          <input class="inp" id="ballQ" style="max-width:none" maxlength="140" placeholder="Например: стоит ли мне сегодня писать первым?" value="${esc(S.ballState?.q||'')}" autocomplete="off" enterkeyhint="go">
+          <div class="hint">Формулируй так, чтобы можно было ответить «да» или «нет». Шар — не джин, развёрнутых лекций не читает.</div>
+        </div>
+        <button class="btn btn-gold" id="ballAsk" data-action="ball-ask" style="width:100%;margin-top:12px">${icon('ball',18)} Потрясти шар</button>
+      </div>
+    </div>
+    <div class="rise" style="--i:4">
+      <div class="ball-verdict" id="ballVerdict">${ballVerdictHTML()}</div>
+      ${discBlock()}
+      <div class="overline" style="margin-top:18px">Журнал шара</div>
+      <div class="bhist" id="bhist">${hist.length?hist.map(b=>`
+        <div class="bhrow"><span class="bq">${esc(b.q)}</span>${chipFor(b.kind)}<span class="bt">${relTime(b.ts)}</span></div>`).join('')
+        :'<div class="mut" style="font-size:.85rem;padding:8px 2px">Пока пусто. Шар делает вид, что спит, но слушает.</div>'}</div>
+      ${hist.length?`<div style="margin-top:12px;display:flex;gap:10px"><button class="btn btn-danger btn-sm" data-action="ball-clear" id="ballClear">${icon('trash',14)} Очистить журнал</button></div>`:''}
+    </div>
+  </div>`;
+}
+function triWrap(text){
+  const words=text.split(' ');const lines=[];let cur='';
+  for(const w of words){if((cur+' '+w).trim().length>13){if(cur)lines.push(cur);cur=w}else cur=(cur+' '+w).trim()}
+  if(cur)lines.push(cur);
+  const use=lines.slice(0,3);
+  const fs=use.some(l=>l.length>11)?12:15;
+  return use.map((l,i)=>`<tspan x="100" dy="${i===0?-(use.length-1)*9:18}" font-size="${fs}">${esc(l)}</tspan>`).join('');
+}
+function ballAsk(){
+  const inp=$('#ballQ');if(!inp)return;
+  const q=inp.value.trim();
+  if(q.length<4){
+    inp.classList.add('err');sfx.bad();later(()=>inp.classList.remove('err'),450);
+    const v=$('#ballVerdict');if(v)v.innerHTML=`<span class="chip bad">шар недоволен</span><div class="ans">Это не вопрос…</div><div class="snark">«Минимум четыре буквы. Я шар глубокий, но не телепат.»</div>`;
+    return;
+  }
+  const key=normKey(q),ctx=ballCtx(key);
+  const btn=$('#ballAsk'),ball=$('#ball'),hole=$('#winHole');
+  if(btn)btn.disabled=true;
+  if(ball){ball.classList.remove('showwin');ball.classList.add('shaking')}
+  if(hole)hole.classList.remove('reveal');
+  sfx.shake();
+  const v=$('#ballVerdict');
+  if(v)v.innerHTML=`<span class="chip info">шар думает</span><div class="ans">Буль-буль…</div><div class="snark">«Треугольник всплывает со дна. Не подгоняй его — он на глубине.»</div>`;
+  later(()=>{const b=$('#ball');if(b)b.classList.remove('shaking')},950);
+  later(()=>{
+    if(S.view!=='ball')return;
+    let ans,note,forced=false;
+    if(ctx.streak>=3){ans={t:'Спроси позже',k:'maybe'};forced=true;
+      note=`Шар объявил забастовку: ${ctx.streak+1}-й раз подряд один вопрос! В «Трассе 60» герой хотя бы формулировки менял. Смени вопрос — и шар вернётся с смены.`;
+    }else if(chance(.035)){ans={t:'Трасса 60',k:'egg'};
+      note='Особый ответ. Шар утверждает: ответ найдётся на дороге, которой нет на картах. Как в том самом фильме. Джин нервно курит кальян в сторонке.';
+    }else{ans=pick(BALL_ANSWERS);
+      if(ctx.streak===1)note=`Тот же вопрос второй раз подряд? Шар булькнул раздражённо. Ответ может выпасть другой — шар своенравный, как кот. Предыдущий был: «${store.data.ball[0].answer}».`;
+      else if(ctx.streak===2)note='ТРЕТИЙ раз подряд! Шар закачался от возмущения. Он, конечно, ответит, но осадочек на дне останется.';
+      else if(ctx.older)note=`Этот вопрос уже тонул в шаре ${gapText(ctx.older.gap)} назад. Тогда было «${ctx.older.b.answer}». Проверим, изменилось ли что-то, кроме твоего терпения.`;
+      else if(ctx.prevGap!==null&&ctx.prevGap<5*60*1000)note=`Ты вернулся через ${gapText(ctx.prevGap)}. Шар даже остыть не успел. ${pick(BALL_FLAVOR)}`;
+      else note=pick(BALL_FLAVOR);
+    }
+    store.data.ball.unshift({id:'b'+Date.now(),ts:Date.now(),q,key,answer:ans.t,kind:ans.k});
+    saveStore();
+    S.ballState={q,ans,note,forced};
+    render();
+    later(()=>sfx.bell(),300);
+  },1400);
+}
+/* ================= copy / download / toasts ================= */
+function readingText(r){
+  const sp=SPREADS[r.spreadId];
+  let t=`✦ ЛАМПА СУДЬБЫ · ${sp.name}\n${fmtDate(r.ts)}\n\n«${r.question}»\n\n`;
+  r.text.notes.forEach(n=>{t+=`[${n.title}] ${n.body}\n\n`});
+  t+=r.text.intro+'\n\n';
+  r.text.parts.forEach(p=>{t+=`— ${p.pos}: ${CARDS[p.ci].n}${p.rev?' (перевёрнутая)':''}\n${p.lead} ${p.mean}\n${p.theme?'['+SPHERES[r.answers.sphere].label+'] '+p.theme+'\n':''}${p.joke?'Джин ухмыляется: «'+p.joke+'»\n':''}\n`});
+  t+=`ОБЩИЙ ВЕРДИКТ (расклад «${BANDS[r.band]?.label}»):\n${r.text.synthesis}\n\nСОВЕТ ДЖИНА: ${r.text.advice}\n\n⚠ Это вероятное будущее, а не приговор. Ты можешь на него повлиять — как именно, неизвестно даже джинну.\n`;
+  return t;
+}
+function copyText(txt,msg){
+  const done=()=>{sfx.save();toast(msg||'Скопировано. Джин ставит печать.')};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done))}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done()}catch(e){toast('Не вышло скопировать — браузер сопротивляется магии.')}
+  ta.remove();
+}
+function downloadCard(rid,i){
+  const r=store.data.readings.find(x=>x.id===rid)||S.result;if(!r)return;
+  const c=r.cards[i];
+  const svg='<?xml version="1.0" encoding="UTF-8"?>\n'+cardFrontSVG(c.ci,c.rev).replace('<svg ','<svg width="300" height="520" ');
+  const blob=new Blob([svg],{type:'image/svg+xml'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`karta-${CARDS[c.ci].n}${c.rev?'-perevernutaya':''}.svg`;
+  document.body.appendChild(a);a.click();a.remove();
+  later(()=>URL.revokeObjectURL(a.href),2000);
+  sfx.save();toast('Карта сохранена в SVG. Вешай на холодильник судьбы.');
+}
+const TOAST_ACTS={};let TID=0;
+function toast(msg,actLabel,actFn,ms){
+  const id='t'+(++TID);
+  const el=document.createElement('div');el.className='toast';el.id=id;
+  el.innerHTML=`${icon('spark',18)}<span class="tmsg">${msg}</span>${actLabel?`<button class="tact" data-action="toast-act" data-tid="${id}">${esc(actLabel)}</button>`:''}<button class="tx" data-action="toast-x" data-tid="${id}" aria-label="Закрыть">${icon('x',14)}</button>`;
+  if(actFn)TOAST_ACTS[id]=actFn;
+  const box=$('#toasts');box.appendChild(el);
+  while(box.children.length>3){const first=box.firstChild;delete TOAST_ACTS[first.id];first.remove()}
+  setTimeout(()=>dismissToast(id),ms||(actLabel?7000:4000));
+}
+function dismissToast(id){const el=document.getElementById(id);if(el){el.classList.add('out');setTimeout(()=>el.remove(),300)}delete TOAST_ACTS[id]}
+function deleteReading(id){
+  const idx=store.data.readings.findIndex(r=>r.id===id);if(idx<0)return;
+  const [r]=store.data.readings.splice(idx,1);
+  S.undo={items:[{r,idx}]};saveStore();sfx.bad();
+  toast('Расклад испарился, как и положено магии.','Вернуть',()=>{
+    S.undo.items.forEach(({r,idx})=>store.data.readings.splice(Math.min(idx,store.data.readings.length),0,r));
+    saveStore();S.undo=null;render();sfx.save();
+  });
+  if(S.view==='reading'){go('journal')}else if(S.view==='journal'){$('#jlist').innerHTML=journalListHTML()}
+}
+function seedExample(){
+  if(store.data.seeded)return;
+  store.data.seeded=true;
+  const ts=Date.now()-3*86400000;
+  const answers={sphere:'mystery',subject:'me',intent:'future',horizon:'month',tone:'sarcastic'};
+  const q=buildQuestion(answers,'Путник','');
+  const cards=[{ci:17,rev:false},{ci:10,rev:false},{ci:19,rev:false}];
+  const sp=SPREADS.three;
+  const parts=sp.pos.map((p,i)=>{const c=CARDS[cards[i].ci];return{pos:p.label,ci:cards[i].ci,rev:false,lead:p.leads[0].replace('{card}',c.n),mean:c.up.m,theme:c.th.u[SPHERE_ORDER.indexOf(answers.sphere)],joke:c.up.j}});
+  store.data.readings.push({
+    id:'example1',ts,example:true,question:q.text,key:q.key,name:'Путник',otherName:'',answers,spreadId:'three',cards,band:'light',streakNow:1,returned:false,
+    text:{intro:'Путник, это демонстрационная запись — я разложил её сам, чтобы Книга судеб не пустовала. Смотри, как это выглядит, и делай свой настоящий расклад.',
+      timeNote:'Пример создан джином при первом открытии обители.',notes:[],parts,
+      synthesis:'Расклад откровенно светлый: Звезда, Колесо и Солнце — это почти неприлично хорошая трилогия. Так бывает, когда джин сам выбирает карты для витрины. У тебя выбор будет честный — случайный. '+INT_CLOSE.future[0],
+      advice:ADVICE_GEN[0],closing:'Это пример. Настоящие расклады будут случайнее, честнее и с твоим именем в заглавной роли.'}
+  });
+  saveStore();
+}
+function makeGreeting(){
+  const d=store.data;
+  if(d.visits===0){S.greet='О! Новое лицо. Я Джинныч — джин с трёхтысячелетним стажем и утерянным сертификатом. Три желания не обещаю, но расклад сделаю так, что мурашки пойдут по расписанию. Начнём?';return}
+  const gap=Date.now()-d.prevVisitTs;
+  let g;
+  if(gap<15*60*1000)g=pick(['Ты вернулся, не успев допить чай? Лампа ещё тёплая. Продолжаем сеанс судьбы.','Опять ты! И правильно — судьба сама себя не разложит.']);
+  else if(gap<86400000)g=pick([`Прошло ${gapText(gap)}. Я тут лампу протёр, карты пересчитал — все 78 на месте. Работаем?`,`С возвращением! За ${gapText(gap)} судьба успела подкинуть новых вводных. Проверим?`]);
+  else if(gap<7*86400000)g=pick([`${gapText(gap)} без тебя. Карты заскучали и начали гадать сами на себя. Вышел бред. Слава богу, ты вернулся.`,`О, живые люди! За ${gapText(gap)} я успел пересмотреть три тысячи лет воспоминаний. Скучно. Давай лучше про твоё будущее.`]);
+  else g=pick([`${gapText(gap)} — это уже не пауза, это сериал с перерывом между сезонами. Рад, что сезон возобновился.`,`Ты пропал на ${gapText(gap)}! Я уже собирался сдавать лампу в аренду. Но раз ты здесь — карты к бою.`]);
+  const m=new Date().getMonth();
+  if(m===11||m===0)g+=' Кстати, на носу Новый год: самое время спрашивать у карт, а не у оливье.';
+  S.greet=g;
+}
+/* ================= events ================= */
+document.addEventListener('pointerdown',()=>{ensureAudio();if(AC&&AC.state==='suspended')AC.resume()},{capture:true});
+document.addEventListener('keydown',e=>{
+  ensureAudio();
+  if(e.key==='Enter'){
+    if(e.target.id==='inpName'||e.target.id==='inpOther'){e.preventDefault();const b=$('#wizNext');if(b&&!b.disabled)b.click()}
+    if(e.target.id==='ballQ'){e.preventDefault();const b=$('#ballAsk');if(b&&!b.disabled)b.click()}
+    if(e.target.classList&&e.target.classList.contains('tarot')&&e.target.dataset.action==='flip'){flipCard(+e.target.dataset.i)}
+  }
+});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');if(!el)return;
+  const act=el.dataset.action;
+  if(['pick','choose-spread','j-filter','edit-step','ritual-back','to-spreads'].includes(act))sfx.click();
+  switch(act){
+    case 'nav-home':go('home');break;
+    case 'nav-ritual':
+      if(S.draw)go('draw');
+      else{if(!S.ritual)S.ritual=freshRitual();go('ritual')}
+      break;
+    case 'nav-ball':go('ball');break;
+    case 'nav-journal':go('journal');break;
+    case 'start-fresh':S.ritual=freshRitual();S.draw=null;go('ritual');break;
+    case 'sound':{
+      store.data.sound=!store.data.sound;saveStore();updateSoundBtn();
+      if(store.data.sound){ensureAudio();if(AC&&AC.state==='suspended')AC.resume();sfx.click();toast('Звук включён. Лампа зазвучала.')}
+      else toast('Звук выключен. Джин продолжает шевелить губами.');
+      break}
+    case 'install':{
+      if(deferredPrompt){
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(ch=>{
+          if(ch.outcome==='accepted'){$('#installBtn').hidden=true;toast('Лампа переезжает на твоё устройство. Джин уже распаковывает чемоданы.')}
+          else toast('Джин не обиделся. Но лампа была бы уютнее на рабочем столе.');
+          deferredPrompt=null;
+        });
+      }else toast('Установка доступна через меню браузера: «Установить приложение» / «На экран Домой».');
+      break}
+    case 'pick':{
+      const r=S.ritual,k=el.dataset.k,v=el.dataset.v;
+      r.answers[k]=v;
+      if(k==='subject'&&!SUBJECTS[v].needsName)r.otherName='';
+      const needsOther=k==='subject'&&SUBJECTS[v].needsName;
+      if(!needsOther){r.step=Math.min(r.step+1,6)}
+      render();
+      break}
+    case 'ritual-next':{
+      const r=S.ritual;
+      if(!ritualValid(r.step,r)){
+        const inp=$('#inpName')||$('#inpOther');if(inp){inp.classList.add('err');later(()=>inp.classList.remove('err'),450)}
+        const h=$('#nameHint');if(h){h.classList.add('err-t');h.textContent='Джин требует минимум две буквы. Даже «Я» — это гордо, но коротко.'}
+        sfx.bad();break;
+      }
+      r.name=r.name.trim();r.otherName=r.otherName.trim();
+      r.step=Math.min(r.step+1,6);sfx.click();render();break}
+    case 'ritual-back':S.ritual.step=Math.max(0,S.ritual.step-1);render();break;
+    case 'edit-step':{
+      const st=el.dataset.step;
+      if(!S.ritual)S.ritual=freshRitual();
+      S.ritual.step=st==='summary'?6:STEPS.indexOf(st);
+      S.draw=null;go('ritual');break}
+    case 'to-spreads':{
+      const r=S.ritual;
+      const need=['sphere','subject','intent','horizon','tone'];
+      const missing=need.find(k=>!r.answers[k]);
+      if(missing||(SUBJECTS[r.answers.subject]?.needsName&&r.otherName.trim().length<2)){
+        r.step=missing?STEPS.indexOf(missing):2;render();break;
+      }
+      r.name=r.name.trim();r.otherName=r.otherName.trim();
+      r.question=buildQuestion(r.answers,r.name,r.otherName);
+      store.data.lastName=r.name;saveStore();
+      sfx.genie();go('spreads');break}
+    case 'choose-spread':{
+      const id=el.dataset.id,sp=SPREADS[id];
+      S.draw={spreadId:id,cards:pickCards(sp.cnt),revealed:[],phase:'shuffle',done:false};
+      go('draw');break}
+    case 'back-spreads':S.draw=null;go('spreads');break;
+    case 'flip':flipCard(+el.dataset.i);break;
+    case 'flip-all':flipAll();break;
+    case 'interpret':{
+      const d=S.draw;if(!d||d.done||d.revealed.length!==SPREADS[d.spreadId].cnt)break;
+      d.done=true;sfx.genie();
+      S.result=buildReading();
+      toast(pick(['Записано в Книгу судеб. Чернила из тумана — не выцветают.','Расклад сохранён. Книга судеб стала толще и мудрее.','В архив! Джин ставит печать лапой… то есть рукой.']));
+      sfx.save();go('result');break}
+    case 'res-scroll':{
+      const p=document.getElementById('part-'+el.dataset.i);
+      if(p){p.scrollIntoView({behavior:'smooth',block:'start'});p.classList.add('flash');later(()=>p.classList.remove('flash'),1600)}
+      break}
+    case 'card-dl':downloadCard(el.dataset.rid,+el.dataset.i);break;
+    case 'res-copy':{
+      const r=store.data.readings.find(x=>x.id===el.dataset.rid)||S.result;
+      if(r)copyText(readingText(r),'Расклад скопирован. Носи с осторожностью: внутри вероятности.');break}
+    case 'res-new':S.ritual=freshRitual();S.draw=null;go('ritual');break;
+    case 'res-again-same':{
+      const r=store.data.readings.find(x=>x.id===el.dataset.rid)||S.result||S.reading;
+      if(!r)break;
+      S.ritual={step:6,name:r.name,otherName:r.otherName||'',answers:{...r.answers},question:null};
+      S.draw=null;sfx.click();go('ritual');break}
+    case 'res-journal':go('journal');break;
+    case 'j-open':{
+      const r=store.data.readings.find(x=>x.id===el.dataset.id);
+      if(r){S.reading=r;sfx.click();go('reading')}break}
+    case 'j-back':go('journal');break;
+    case 'j-del':deleteReading(el.dataset.id);break;
+    case 'j-more':S.journal.shown+=30;$('#jlist').innerHTML=journalListHTML();break;
+    case 'j-filter':S.journal.filter=el.dataset.v;S.journal.shown=30;render();break;
+    case 'j-clear':{
+      if(el.dataset.armed){
+        S.undo={items:store.data.readings.map((r,idx)=>({r,idx}))};
+        store.data.readings=[];saveStore();sfx.bad();
+        toast('Книга сожжена. Пепел красив, но записи важнее.','Восстановить',()=>{
+          store.data.readings=S.undo.items.map(x=>x.r);saveStore();S.undo=null;render();sfx.save();
+        });
+        render();
+      }else{
+        el.dataset.armed='1';el.innerHTML=icon('flame',15)+' Точно сжечь всё?';
+        setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.innerHTML=icon('trash',15)+' Сжечь книгу'}},2600);
+      }
+      break}
+    case 'ball-ask':ballAsk();break;
+    case 'ball-copy':{
+      if(S.ballState)copyText(`Чёрный шар 8\nВопрос: ${S.ballState.q}\nОтвет: «${S.ballState.ans.t}»\n\n⚠ Это вероятное будущее — ты можешь на него повлиять.`,'Ответ шара скопирован.');
+      else toast('Сначала получи ответ — потом копируй. Шар уважает порядок.');
+      break}
+    case 'ball-clear':{
+      if(el.dataset.armed){
+        S.undoBall=[...store.data.ball];store.data.ball=[];S.ballState=null;saveStore();sfx.bad();
+        toast('Журнал шара очищен. Шар сделал вид, что не обиделся.','Вернуть',()=>{store.data.ball=S.undoBall;saveStore();S.undoBall=null;render();sfx.save()});
+        render();
+      }else{
+        el.dataset.armed='1';el.textContent='Точно очистить?';
+        setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.innerHTML=icon('trash',14)+' Очистить журнал'}},2600);
+      }
+      break}
+    case 'toast-act':{const fn=TOAST_ACTS[el.dataset.tid];dismissToast(el.dataset.tid);if(fn)fn();break}
+    case 'toast-x':dismissToast(el.dataset.tid);break;
+  }
+});
+function bindView(){
+  if(S.view==='ritual'){
+    const n=$('#inpName');
+    if(n){n.addEventListener('input',()=>{S.ritual.name=n.value;const b=$('#wizNext');if(b)b.disabled=!ritualValid(S.ritual.step,S.ritual)});
+      if(!S.ritual.name)later(()=>n.focus(),350)}
+    const o=$('#inpOther');
+    if(o){o.addEventListener('input',()=>{S.ritual.otherName=o.value;const b=$('#wizNext');if(b)b.disabled=!ritualValid(S.ritual.step,S.ritual)});later(()=>o.focus(),350)}
+  }
+  if(S.view==='draw')startDrawSequence();
+  if(S.view==='journal'){
+    const s=$('#jSearch');
+    if(s)s.addEventListener('input',()=>{S.journal.q=s.value;S.journal.shown=30;const l=$('#jlist');if(l)l.innerHTML=journalListHTML()});
+    const so=$('#jSort');
+    if(so)so.addEventListener('change',()=>{S.journal.sort=so.value;const l=$('#jlist');if(l)l.innerHTML=journalListHTML()});
+  }
+  if(S.view==='ball'&&S.ballState){
+    const tt=$('#triText'),ball=$('#ball');
+    if(tt)tt.innerHTML=triWrap(S.ballState.ans.t);
+    if(ball)ball.classList.add('showwin');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=$('#winHole');if(h)h.classList.add('reveal')}));
+  }
+}
+function updateSoundBtn(){
+  const b=$('#sndBtn');
+  b.classList.toggle('off',!store.data.sound);
+  b.setAttribute('aria-pressed',String(store.data.sound));
+  b.title=store.data.sound?'Звук включён — выключить':'Звук выключен — включить';
+  b.innerHTML=icon(store.data.sound?'sndOn':'sndOff',20);
+}
+/* ================= sky ================= */
+function initSky(){
+  const cv=$('#sky'),ctx=cv.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,DPR,stars=[],motes=[],smokes=[],shoot=null,nextShoot=performance.now()+6000,last=performance.now(),running=true;
+  function makeSmoke(color){
+    const c=document.createElement('canvas');c.width=c.height=256;
+    const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,10,128,128,128);
+    gr.addColorStop(0,color);gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr;g.fillRect(0,0,256,256);return c;
+  }
+  const smokeImgs=[makeSmoke('rgba(139,92,246,.55)'),makeSmoke('rgba(55,224,200,.4)'),makeSmoke('rgba(232,79,160,.4)')];
+  function resize(){
+    DPR=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;
+    cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    stars=Array.from({length:Math.min(150,Math.floor(W*H/9000))},()=>({x:rnd()*W,y:rnd()*H,r:.4+rnd()*1.3,p:rnd()*Math.PI*2,s:.5+rnd()*1.5}));
+    motes=Array.from({length:24},()=>({x:rnd()*W,y:rnd()*H,r:.8+rnd()*1.6,v:6+rnd()*10,sw:rnd()*Math.PI*2}));
+    smokes=Array.from({length:5},(_,i)=>({img:smokeImgs[i%3],x:rnd()*W,y:rnd()*H,s:280+rnd()*280,vx:(rnd()-.5)*7,vy:(rnd()-.5)*5,a:.05+rnd()*.05}));
+    if(reduced)drawFrame(0);
+  }
+  function drawFrame(dt){
+    ctx.clearRect(0,0,W,H);
+    for(const s of smokes){
+      s.x+=s.vx*dt;s.y+=s.vy*dt;
+      if(s.x<-s.s)s.x=W;if(s.x>W+s.s)s.x=-s.s;if(s.y<-s.s)s.y=H;if(s.y>H+s.s)s.y=-s.s;
+      ctx.globalAlpha=s.a;ctx.drawImage(s.img,s.x-s.s/2,s.y-s.s/2,s.s,s.s);
+    }
+    ctx.globalAlpha=1;
+    const t=performance.now()/1000;
+    for(const st of stars){
+      const a=.25+.6*(0.5+0.5*Math.sin(t*st.s+st.p));
+      ctx.globalAlpha=a;ctx.fillStyle='#f3e9d6';
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,7);ctx.fill();
+    }
+    for(const m of motes){
+      m.y-=m.v*dt;m.sw+=dt;
+      m.x+=Math.sin(m.sw)*8*dt;
+      if(m.y<-6){m.y=H+6;m.x=rnd()*W}
+      ctx.globalAlpha=.35+.3*Math.sin(m.sw*2);ctx.fillStyle='#e8b34b';
+      ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,7);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(shoot){
+      shoot.t+=dt;
+      const p=shoot.t/shoot.dur;
+      if(p>=1)shoot=null;
+      else{
+        const x=shoot.x+shoot.vx*shoot.t,y=shoot.y+shoot.vy*shoot.t;
+        const grad=ctx.createLinearGradient(x,y,x-shoot.vx*.12,y-shoot.vy*.12);
+        grad.addColorStop(0,'rgba(246,215,137,'+(1-p)+')');grad.addColorStop(1,'rgba(246,215,137,0)');
+        ctx.strokeStyle=grad;ctx.lineWidth=1.6;ctx.beginPath();
+        ctx.moveTo(x,y);ctx.lineTo(x-shoot.vx*.12,y-shoot.vy*.12);ctx.stroke();
+      }
+    }else if(performance.now()>nextShoot){
+      nextShoot=performance.now()+7000+rnd()*9000;
+      const fromLeft=chance(.5);
+      shoot={x:fromLeft?-20:W*rnd(),y:rnd()*H*.35,vx:(fromLeft?1:-1)*(420+rnd()*260),vy:170+rnd()*120,t:0,dur:.9};
+    }
+  }
+  function loop(now){
+    if(!running)return;
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    drawFrame(dt);
+    requestAnimationFrame(loop);
+  }
+  addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',()=>{
+    if(reduced)return;
+    if(document.hidden)running=false;
+    else{running=true;last=performance.now();requestAnimationFrame(loop)}
+  });
+  resize();
+  if(!reduced)requestAnimationFrame(loop);
+}
+/* ================= PWA ================= */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('#installBtn');if(b)b.hidden=false});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;const b=$('#installBtn');if(b)b.hidden=true;toast('Приложение установлено. Лампа теперь живёт на твоём устройстве.')});
+function netUpdate(){const c=$('#netChip');if(c)c.hidden=navigator.onLine}
+addEventListener('online',()=>{netUpdate();toast('Связь со вселенной восстановлена.')});
+addEventListener('offline',()=>{netUpdate();toast('Офлайн. Джин работает на запасах тумана — всё уже загруженное доступно.')});
+function drawIcon(size,maskable){
+  const c=document.createElement('canvas');c.width=c.height=size;
+  const x=c.getContext('2d'),k=size/512;
+  x.scale(k,k);
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  if(!maskable){rr(0,0,512,512,110);x.clip()}
+  const bg=x.createRadialGradient(256,190,40,256,256,430);
+  bg.addColorStop(0,'#332257');bg.addColorStop(1,'#0b0716');
+  x.fillStyle=bg;x.fillRect(0,0,512,512);
+  if(maskable){x.translate(256,268);x.scale(.78,.78);x.translate(-256,-256)}
+  if(!maskable){x.strokeStyle='#e8b34b';x.lineWidth=7;rr(16,16,480,480,96);x.stroke()}
+  const star=(cx,cy,n,R,r,rot,fill)=>{x.beginPath();for(let i=0;i<n*2;i++){const rad=i%2?r:R,a=Math.PI*i/n-Math.PI/2+rot;const px=cx+rad*Math.cos(a),py=cy+rad*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.fillStyle=fill;x.fill()};
+  star(256,218,8,158,66,0,'rgba(139,92,246,.5)');
+  star(256,218,8,104,44,Math.PI/8,'#e8b34b');
+  x.strokeStyle='#37e0c8';x.lineWidth=15;x.lineCap='round';x.setLineDash([20,17]);
+  x.beginPath();x.moveTo(332,306);x.bezierCurveTo(300,264,344,232,312,192);x.bezierCurveTo(296,166,322,150,316,124);x.stroke();
+  x.setLineDash([]);
+  const gold=x.createLinearGradient(120,250,360,380);
+  gold.addColorStop(0,'#f6d789');gold.addColorStop(.55,'#e8b34b');gold.addColorStop(1,'#b0742a');
+  x.fillStyle=gold;
+  x.beginPath();x.moveTo(118,346);x.bezierCurveTo(118,318,158,300,210,300);x.lineTo(258,300);
+  x.bezierCurveTo(302,300,332,282,346,252);x.bezierCurveTo(354,298,322,334,272,342);
+  x.lineTo(252,372);x.lineTo(158,372);x.closePath();x.fill();
+  x.strokeStyle='#f6d789';x.lineWidth=11;x.lineCap='round';
+  x.beginPath();x.moveTo(168,296);x.quadraticCurveTo(212,254,256,296);x.stroke();
+  x.fillStyle='#f6d789';x.beginPath();x.arc(212,250,11,0,7);x.fill();
+  x.strokeStyle='#b0742a';x.lineWidth=12;
+  x.beginPath();x.moveTo(300,322);x.bezierCurveTo(338,318,350,300,352,282);x.stroke();
+  x.fillStyle='#8a5a20';rr(150,384,120,15,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=8;
+  x.beginPath();x.moveTo(140,336);x.quadraticCurveTo(160,344,184,346);x.stroke();
+  star(120,150,4,20,8,0,'#f6d789');star(396,178,4,16,6,0,'#e84fa0');star(402,330,4,13,5,0,'#f6d789');
+  return c.toDataURL('image/png');
+}
+function buildPwaManifest(){
+  try{
+    const dir=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+    const png192=drawIcon(192,false),png512=drawIcon(512,false),pngMask=drawIcon(512,true),png180=drawIcon(180,false);
+    const man={
+      name:'Лампа Судьбы — таро от Джинныча',short_name:'Лампа Судьбы',
+      description:'Атмосферное таро с джином, юмором и чёрным шаром 8. Вероятное будущее — не приговор.',
+      id:dir,start_url:location.href.replace(/[?#].*$/,''),scope:dir,
+      display:'standalone',orientation:'any',lang:'ru',
+      background_color:'#0b0716',theme_color:'#0b0716',
+      categories:['entertainment','lifestyle'],
+      icons:[
+        {src:png192,sizes:'192x192',type:'image/png',purpose:'any'},
+        {src:png512,sizes:'512x512',type:'image/png',purpose:'any'},
+        {src:pngMask,sizes:'512x512',type:'image/png',purpose:'maskable'},
+        {src:new URL('icon.svg',location.href).href,sizes:'any',type:'image/svg+xml',purpose:'any'}
+      ]
+    };
+    const url=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));
+    $('#manifestLink').setAttribute('href',url);
+    $('#appleIcon').setAttribute('href',png180);
+  }catch(e){}
+}
+function initPWA(){
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(isIOS&&!standalone&&!store.data.iosHint){
+    store.data.iosHint=true;saveStore();
+    setTimeout(()=>toast('На iPhone: «Поделиться» → «На экран Домой» — и лампа поселится рядом с приложениями.',null,null,8000),2500);
+  }
+  if(!/^https?:$/.test(location.protocol))return;
+  buildPwaManifest();
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>{
+      navigator.serviceWorker.register('./sw.js').then(reg=>{
+        reg.addEventListener('updatefound',()=>{
+          const nw=reg.installing;
+          if(!nw)return;
+          nw.addEventListener('statechange',()=>{
+            if(nw.state==='installed'&&navigator.serviceWorker.controller){
+              toast('Джин подвёз новую версию приложения.','Обновить',()=>nw.postMessage('skip'));
+            }
+          });
+        });
+      }).catch(()=>{});
+      let reloaded=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});
+    });
+  }
+}
+/* ================= init ================= */
+loadStore();
+seedExample();
+makeGreeting();
+store.data.visits++;store.data.prevVisitTs=Date.now();saveStore();
+$('#nav .brand').innerHTML=lampSVG(28)+'<span>Лампа Судьбы</span>';
+$$('#nav .nav-links button')[0].innerHTML=icon('cards',19)+'<span>Расклад</span>';
+$$('#nav .nav-links button')[1].innerHTML=icon('ball',19)+'<span>Шар 8</span>';
+$$('#nav .nav-links button')[2].innerHTML=icon('book',19)+'<span>Книга судеб</span><em id="jcount">0</em>';
+$('#installBtn').innerHTML=icon('dl',18)+'<span>Установить</span>';
+$('#footDisc').innerHTML=icon('warn',22)+`<p>${DISCLAIMER}</p>`;
+updateSoundBtn();
+render();
+initSky();
+netUpdate();
+initPWA();
+if(!store.ok)toast('Хранилище браузера недоступно — записи проживут только эту сессию. Джин соболезнует.');
+</script>
+</body>
+</html>
