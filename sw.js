@@ -1,4 +1,4 @@
-const CACHE_NAME = 'archigpt-trainers-v1';
+const CACHE_NAME = 'archigpt-trainers-v2';
 const PRECACHE_URLS = [
     "./trainers.html",
     "./manifest.webmanifest",
