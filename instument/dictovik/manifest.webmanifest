@@ -1,0 +1,21 @@
+{
+  "name": "Диктовик — умный диктофон",
+  "short_name": "Диктовик",
+  "description": "Офлайн-диктовка прозы: распознавание речи TinyASR на устройстве, пунктуация и абзацы, история записей.",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAPFBMVEX9+/P18ur18un08urz8Oi7vL6Ol6eLk6OYipR3fYiyUUcpKzIVGSATFx4TFh0SFh4SFh0QFhwNEhkGChIVMSTCAAAF40lEQVR42u2c65qjIAyG1QFHSugI3P+9boInOm3HWrHgs/l+bWudzWsSDgGs+pOrYgAGYAAGYAAGYAAGYAAGYAAGYAAGYAAGYAAGYAAGKAvAwChzRgC03vpR9kCG6ijz0XrQKkgDMZgzAYDzoKSoRgmpwDt4/NurIV1LAjDgtSLrGxHUEIPS/pETjHGDjCkGAKOHzEfD61EIQggYR3dP3znQl8tFAyJcywAAB21VL9ZPDHXVwq8wMtaR9YO0s6YEADRS4tOv74RekLcExsElFjiTH2Cwv36oXwTG3tqPBG/4IDGA6d1T+wOB6ycbr9ZcfsvYa2YA8N1z+4mg8zAH0OVe24OoSmy//st+ItAjwTXK30uUydecAKa3cg1A2iGIHjrgDRdUaR2g/rafCFRwwfUug6c8vub0gJPrADI8ZPMwgiiGTD6A1QyIsqBQAPUKgCoXYD2ChhgqFABHBqJq1gCaStCQocQkxocq6nWAWoSnXGAz+lIOr2SxPg9AgUOJzQA6gQMyAjwgeMP+nAB3BDrzhGYzwK8p2VsTsrwANCmGwQs4q39rSpwZoL8iwiD7ZmkoM8BU13q/spUdoKDSIgMwAAMwAAMwAAMwAAMwAAP8ZwDRhpSNlbnpzrwAZtqQ4sw2AOOmO01OAOP0JGe2ANzcmBEAvBw3pKBRWwDot4PkzoTYDxA2pLwDMNyYG6ANNod1o20AaryxzQww2dFtBegW8iIA5FYAWQiAHu0QYPHD+goTrTEhgAUx3qizAszLYg0Z8voaGYE30YJZxo7MRaFg4bVlVnLWHHoua0fWL8ko7c/UJq0AYLvzY+WS/JkBxsQNwfzySv3NXXnHQtPidmiHXkiCMQUGB4yL3nlHo9MWrcEF3fpulS52wO4ISgAwtp2jC77qr7/sx8uLA4YWNfeEZrZmCO5ubcdWt6TK/oFQGgA9PU6hvRk7qKf2CzB+ypQkc7P9U8rIBRJ6xKmfb7us0eQeZEIHJAHQdZQGGB/Ns42vTYiyOQFqXQRAtFGLOqkePz32AT5/hZfb+ccqxeQ+AUC0W5eiyNPedXHXHTSC9q97iH667OLNXFYJHdhkFmay1xKdIG53fteVpCtTjovQoZVSFwqB34wENZ3WoAMEdPyhQQ1HIISiUx31aH/TpAmgVIWtkAbNFOlSYWOkwnSfvglTd4XNj5JTdjQilf2pKnOhB2sm4yo6M0MMkubtkqynMzVV9JMuVXUuEYAxbml8woGTlqz2FuWJpQ2HUpbm6O0zM0fVRg1F0dwJU84ij2zpFFYrh0/zxYriJ9WprGTFXSrMRc1nExgm1SK6QA1VulNlaavT8qYPE7NuejNZanmdjr9h81mLp3MaOsqEvZlLaH/i8wM40my/4oC5sR7N/2ppxNqXChCcoDsRgj6GoM4MU0J0Ou3jTw+AueyoAxAhc6PADwcqyfzUZ0JTA9CajfNOU+NZTQAVNagavwZI/t+lByAv0PoLQoSZF87UyHjvzCEnco8A6IcVMA8TAP4TznWeOK6bJqh/MgADMAAD/D8A8xYIALsA2OXbwocSMG+BQEUd2aKiB3Om9zpSNJSI5HtTrgdcJ6pI82AukuhcsR6g2ko0j1xmkjffpauopAYwS4XxryWOxI1S2kk975nLnMR23D30p+i9BqUmMSZBtapEZfVjyiped3JFXdIASv5mj7gjfqLEXXHqocQLOsto9ENiAAZgAAZgAAZgAAb4NIA5SJ8CAHeQ4EMAN9WrlPKfAXDquz1E38p9AAC8ar8PUvvGLqitAMbp7wN1/Du2EKA9zv6WAdYBentkDtj+8Ne0URK0B+n7I285Mw7UQYLPvOXMOH9MR+w/9ZYzA8cMhaCIF2fzcJoBGIABPg7w2TlkagADdof27/3YC2Cshx3y1uQFMBbUnvGnApv1NOtP36t9A1AV/kg2APB7pzdt7pcC7J3dtCrrSwFOD3D6EDp9Ep++GT1/R3b+ocT5B3M8H2AABmAABmAABmAABmAABjit/gGLrfqi1tDoOwAAAABJRU5ErkJggg==", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+  ]
+}
