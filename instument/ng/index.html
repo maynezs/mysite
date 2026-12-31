@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Видеообращение от Деда Мороза</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', 'Comic Sans MS', system-ui, sans-serif;
+    overflow: hidden;
+    background: #0a1f3d;
+  }
+
+  /* Фон с зимним градиентом */
+  body {
+    background:
+      radial-gradient(ellipse at top, #1e3a5f 0%, #0a1f3d 50%, #041027 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  /* Снежинки */
+  .snow {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    font-size: 1.5em;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear infinite;
+    user-select: none;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* Экран приветствия */
+  #intro {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 1.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow:
+      0 0 20px rgba(120, 200, 255, 0.8),
+      0 0 40px rgba(120, 200, 255, 0.5),
+      0 4px 8px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(180deg, #ffffff 0%, #a8d8ff 60%, #6fb4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 50px;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 10px rgba(150, 210, 255, 0.6)); }
+    to   { filter: drop-shadow(0 0 25px rgba(150, 210, 255, 1)); }
+  }
+
+  /* Кнопка Плей */
+  #playBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 60px;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #0a1f3d;
+    background: linear-gradient(135deg, #e8f4ff 0%, #ffffff 40%, #b8e0ff 100%);
+    border: 4px solid #ffffff;
+    border-radius: 100px;
+    cursor: pointer;
+    box-shadow:
+      0 0 30px rgba(180, 220, 255, 0.8),
+      0 0 60px rgba(120, 180, 255, 0.6),
+      0 10px 30px rgba(0, 0, 0, 0.5),
+      inset 0 -4px 8px rgba(120, 180, 255, 0.3);
+    transition: all 0.3s ease;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  #playBtn:hover {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 40px rgba(200, 230, 255, 1),
+      0 0 80px rgba(150, 200, 255, 0.8),
+      0 15px 40px rgba(0, 0, 0, 0.6),
+      inset 0 -4px 8px rgba(120, 180, 255, 0.3);
+  }
+
+  #playBtn:active {
+    transform: scale(0.98);
+  }
+
+  #playBtn .triangle {
+    width: 0;
+    height: 0;
+    border-left: 20px solid #0a1f3d;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(180, 220, 255, 0.8), 0 0 60px rgba(120, 180, 255, 0.6), 0 10px 30px rgba(0, 0, 0, 0.5); }
+    50%      { box-shadow: 0 0 50px rgba(220, 240, 255, 1),  0 0 90px rgba(150, 200, 255, 0.9), 0 10px 30px rgba(0, 0, 0, 0.5); }
+  }
+
+  /* Экран с видео */
+  #videoScreen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    animation: fadeIn 0.5s ease;
+  }
+
+  #videoScreen.active { display: flex; }
+
+  #videoScreen video {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+
+  /* Кнопка закрытия */
+  #closeBtn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
+
+  #closeBtn.active { display: flex; }
+  #closeBtn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.1); }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <h1>Привет, Тимошка и Егорка</h1>
+  <button id="playBtn">
+    <span class="triangle"></span>
+    <span>Плей</span>
+  </button>
+</div>
+
+<div id="videoScreen">
+  <video id="video" controls playsinline preload="auto">
+    <source src="1.mp4" type="video/mp4">
+  </video>
+</div>
+
+<button id="closeBtn" aria-label="Закрыть">✕</button>
+
+<script>
+  // Создаём снежинки
+  (function makeSnow() {
+    const flakes = ['❄', '❅', '❆', '•', '*'];
+    const count = 40;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'snow';
+      s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (Math.random() * 1.5 + 0.8) + 'em';
+      s.style.opacity = (Math.random() * 0.6 + 0.4);
+      s.style.animationDuration = (Math.random() * 10 + 8) + 's';
+      s.style.animationDelay = (Math.random() * 10) + 's';
+      document.body.appendChild(s);
+    }
+  })();
+
+  const playBtn = document.getElementById('playBtn');
+  const videoScreen = document.getElementById('videoScreen');
+  const video = document.getElementById('video');
+  const closeBtn = document.getElementById('closeBtn');
+  const intro = document.getElementById('intro');
+
+  playBtn.addEventListener('click', () => {
+    intro.style.display = 'none';
+    videoScreen.classList.add('active');
+    closeBtn.classList.add('active');
+    // Пытаемся воспроизвести
+    const p = video.play();
+    if (p && p.catch) {
+      p.catch(() => { /* пользователь сам нажмёт play */ });
+    }
+  });
+
+  closeBtn.addEventListener('click', () => {
+    video.pause();
+    video.currentTime = 0;
+    videoScreen.classList.remove('active');
+    closeBtn.classList.remove('active');
+    intro.style.display = 'block';
+  });
+
+  // Когда видео закончилось — вернуться к приветствию
+  video.addEventListener('ended', () => {
+    videoScreen.classList.remove('active');
+    closeBtn.classList.remove('active');
+    intro.style.display = 'block';
+  });
+
+  // ESC — закрыть видео
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && videoScreen.classList.contains('active')) {
+      closeBtn.click();
+    }
+  });
+</script>
+
+</body>
+</html>
