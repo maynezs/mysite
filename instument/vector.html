@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0a0f1e">
-<title>ВЕКТОР 2D · — SVG-движок 2D-игр</title>
+<title>ВЕКТОР 2D · PRO — SVG-движок 2D-игр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -916,8 +916,8 @@ function libItemEl(item){
   var el=document.createElement('div');
   var isCustom=!BUILTIN.some(function(b){return b.id===item.id});
   el.className='lib-item'+(isCustom?' custom':'');
-  el.draggable=true;el.title=item.name;
-  el.innerHTML=thumbSvg(item,44)+'<span class="lib-name">'+esc(item.name)+'</span>'+(isCustom?'<button class="lib-del">✕</button>':'');
+  el.draggable=true;el.title=libDispName(item);
+  el.innerHTML=thumbSvg(item,44)+'<span class="lib-name">'+esc(libDispName(item))+'</span>'+(isCustom?'<button class="lib-del">✕</button>':'');
   el.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/v2d-svg',item.id);e.dataTransfer.effectAllowed='copy'});
   el.onclick=function(e){
     if(e.target.closest('.lib-del')){pushHistory();project.library=project.library.filter(function(x){return x.id!==item.id});renderLibrary();markDirty();return}
@@ -963,7 +963,7 @@ renderLibrary=function(){
     }
   }
   LIB_CATS.forEach(function(c){
-    var list=items.filter(function(i){return (i.cat||'custom')===c.id&&(!q||i.name.toLowerCase().indexOf(q)>=0)});
+    var list=items.filter(function(i){return (i.cat||'custom')===c.id&&(!q||libSearchHit(i,q))});
     section(c.id,c.icon,ml(c.name),c.color,list);
   });
   var cl=custom.filter(function(i){return !q||i.name.toLowerCase().indexOf(q)>=0});
@@ -1010,6 +1010,120 @@ var AUTO_PAL={
  ground:{base:'#243458',base2:'#141c38',cap:'#a3e635',cap2:'#65a30d',side:'#31446e'},
  brick:{base:'#a8123c',base2:'#701027',cap:'#fb7185',cap2:'#be123c',side:'#881337'},
  crate:{base:'#96662c',base2:'#5c3a15',cap:'#d9a45b',cap2:'#8a5a24',side:'#6b4519'}
+};
+
+
+/* ================= LIB ↔ BRUSH CONSOLIDATION ================= */
+var RU_NAMES={hero:'Герой',hero_run:'Герой (бег)',hero_jump:'Герой (прыжок)',ship:'Корабль',blob:'Слизень',blob2:'Слизень (сжат)',ghost:'Призрак',asteroid:'Астероид',coin:'Монета',gem:'Кристалл',star:'Звезда',heart:'Сердце',platform:'Платформа',ground:'Земля',brick:'Кирпич',crate:'Ящик',paddle:'Каретка',spike:'Шипы',cloud:'Облако',flag:'Финиш',bullet:'Пуля',ball:'Мяч',gear:'Контроллер',knight:'Рыцарь',mage:'Маг',ninja:'Ниндзя',astro:'Астронавт',pirate:'Пират',cat:'Кот',fox:'Лис',bunny:'Заяц',panda:'Панда',frog:'Лягушка',penguin:'Пингвин',alien:'Пришелец',bot:'Робот',viking:'Викинг',witch:'Ведьма',cowboy:'Ковбой',bat:'Летучая мышь',spider:'Паук',skull:'Череп',demon:'Демон',snake:'Змея',bee:'Пчела',zombie:'Зомби',skeleton:'Скелет',goblin:'Гоблин',orc:'Орк',eyeball:'Глаз',tentacle:'Щупальце',crab:'Краб',shroom:'Гриб-злодей',cactus:'Кактус',rat:'Крыса',key:'Ключ',potionR:'Зелье (красн.)',potionB:'Зелье (син.)',chest:'Сундук',crown:'Корона',ring:'Кольцо',shield:'Щит',sword:'Меч',bomb:'Бомба',apple:'Яблоко',cherry:'Вишни',fish:'Рыбка',cookie:'Печенье',magnet:'Магнит',hourglass:'Песочные часы',book:'Книга заклинаний',ice:'Лёд',sand:'Песок',stone:'Камень',metal:'Металл',planks:'Доски (сплошные)',lava:'Лава',grassTile:'Трава',snow:'Снег',candy:'Карамель',neon:'Неон',water:'Вода',bridge:'Мост',ladder:'Лестница',spring:'Батут',plank:'Доски (одностор.)',cloudPlat:'Облако-платформа',neonPlat:'Неон-платформа',stonePlat:'Камень-платформа',icePlat:'Лёд-платформа',oneway:'Односторонняя'};
+function libDispName(it){return (LANG==='ru'&&RU_NAMES[it.id])?RU_NAMES[it.id]:it.name}
+function libSearchHit(it,q){if(!q)return true;var a=(it.name||'').toLowerCase(),b=(RU_NAMES[it.id]||'').toLowerCase();return a.indexOf(q)>=0||b.indexOf(q)>=0}
+
+/* canonical flags: one source of truth for both registries */
+var TILE_FLAGS={ground:{solid:1},brick:{solid:1},crate:{solid:1},platform:{solid:1},paddle:{solid:1},
+ plank:{oneway:1},cloudPlat:{oneway:1},bridge:{oneway:1},oneway:{oneway:1},
+ neonPlat:{solid:1},stonePlat:{solid:1},icePlat:{solid:1},neon:{solid:1},ice:{solid:1},sand:{solid:1},stone:{solid:1},metal:{solid:1},planks:{solid:1},grassTile:{solid:1},snow:{solid:1},candy:{solid:1},
+ spring:{solid:1,bounce:950},spike:{hazard:1},lava:{hazard:1},water:{visual:1},ladder:{visual:1}};
+var HAZARD_TAGS=['шипы','spikes','лава','lava'];
+
+(function syncLibAndTiles(){
+  function flags(id){return TILE_FLAGS[id]||{}}
+  function applyFlags(item,f){
+    item.solid=!!f.solid;item.oneWay=!!f.oneway;item.hazard=!!f.hazard;
+    item.bounce=f.bounce||0;item.visual=!!f.visual;
+    item.tags=f.hazard?HAZARD_TAGS.slice():[];
+    item.tile=true;item.par=true;
+    if(!item.dropW){item.dropW=f.hazard?96:128;item.dropH=32}
+  }
+  /* 1) every brush tile -> library mirror (tile art is canonical) */
+  Object.keys(TILE_DEFS).forEach(function(k){
+    var td=TILE_DEFS[k],f=flags(k),it=null;
+    for(var i=0;i<BUILTIN.length;i++)if(BUILTIN[i].id===k)it=BUILTIN[i];
+    if(!it){it={id:k,name:k,cat:'terrain'};BUILTIN.push(it)}
+    it.svg=td.svg;it.name=Array.isArray(td.name)?td.name[1]:td.name;
+    it.cat=(k==='water')?'bg':'terrain';
+    applyFlags(it,f);
+    td.solid=!!f.solid;td.oneway=!!f.oneway;td.hazard=!!f.hazard;td.bounce=f.bounce||0;td.visual=!!f.visual;
+  });
+  /* 2) every library terrain sprite -> brush mirror */
+  BUILTIN.forEach(function(it){
+    if(it.cat!=='terrain'&&!(it.tile&&it.cat!=='bg'))return;
+    if(TILE_DEFS[it.id])return;
+    var f=flags(it.id);
+    TILE_DEFS[it.id]={name:[RU_NAMES[it.id]||it.name,it.name],svg:it.svg,
+      solid:!!f.solid,oneway:!!f.oneway,hazard:!!f.hazard,bounce:f.bounce||0,visual:!!f.visual};
+    applyFlags(it,f);
+  });
+  /* 3) water/lava never solid; spring bounce everywhere */
+  BUILTIN.forEach(function(it){
+    if(it.id==='water'||it.id==='lava'){it.solid=false}
+    if(it.id==='spring'){it.bounce=950}
+  });
+})();
+
+/* preserveAspectRatio survives prep (fixes letterboxed tile-objects) */
+(function(){
+  var orig=prepSvg;
+  prepSvg=function(item){
+    var p=orig(item);
+    if(p.par===undefined)p.par=/preserveAspectRatio\s*=\s*["']none["']/.test(String(item.svg).slice(0,400));
+    return p;
+  };
+})();
+libSymbols=function(){
+  var h='';
+  libAll().forEach(function(it){
+    var p=prepSvg(it);
+    h+='<symbol id="ls_'+it.id+'" viewBox="0 0 '+p.nw+' '+p.nh+'"'+(p.par?' preserveAspectRatio="none"':'')+'>'+p.inner+'</symbol>';
+  });
+  return h;
+};
+
+/* addObjectAt carries tags / bounce / oneWay from the registry */
+addObjectAt=function(svgId,wx,wy){
+  var item=libById(svgId);if(!item)return;
+  pushHistory();
+  var n=natOf(item),w,h;
+  if(item.tile){w=item.dropW||128;h=item.dropH||32}
+  else{var k=80/Math.max(n.nw,n.nh);w=Math.round(n.nw*k);h=Math.round(n.nh*k)}
+  var count=curLvl().objects.filter(function(o){return o.svgId===svgId}).length;
+  var o=normObj({id:uid(),name:libDispName(item)+(count?' '+(count+1):''),svgId:svgId,
+    x:snapV(wx-w/2),y:snapV(wy-h/2),w:w,h:h,
+    solid:!!item.solid,oneWay:!!item.oneWay,bounce:item.bounce||0,
+    tags:(item.tags||[]).slice(),
+    lockAspect:!item.tile&&project.settings.keepAspect},libAll());
+  curLvl().objects.push(o);
+  selectObj(o.id);renderStage();renderLevels();markDirty();
+};
+
+/* brush bar: ordered, semantic dots, bilingual names */
+renderTileBar=function(){
+  if(!project)return;
+  var bar=$('#tileBar');var l=curLvl();
+  var h='<span class="tile-lbl">'+(ui.tool==='erase'?'⌫':'🖌')+'</span>';
+  h+='<button class="lay-chip'+(ui.tileLayer==='bg'?' on':'')+'" data-lay="bg">'+L('lay_bg')+'</button>';
+  h+='<button class="lay-chip'+(ui.tileLayer==='cells'?' on':'')+'" data-lay="cells">'+L('lay_col')+'</button>';
+  h+='<button class="lay-chip'+(ui.tileLayer==='dec'?' on':'')+'" data-lay="dec">'+L('lay_dec')+'</button>';
+  h+='<span style="width:6px"></span>';
+  function kind(td){if(td.hazard)return 3;if(td.bounce)return 2;if(td.oneway)return 1;if(td.solid)return 0;return 4}
+  var dot=['#a3e635','#8b5cf6','#fbbf24','#fb4d6d','#3b82f6'];
+  var kindTxt=[ml(['твёрдый','solid']),ml(['односторонний','one-way']),ml(['батут','bounce']),ml(['опасность','hazard']),ml(['декор','visual'])];
+  var keys=Object.keys(TILE_DEFS).sort(function(a,b){return kind(TILE_DEFS[a])-kind(TILE_DEFS[b])});
+  keys.forEach(function(k){
+    var d=TILE_DEFS[k],p=prepSvg({id:'tile_'+k,svg:d.svg}),kd=kind(d);
+    h+='<button class="tile-chip'+(ui.tilePaint===k&&ui.tool==='paint'?' on':'')+'" data-tile="'+k+'" title="'+esc(ml(d.name))+' · '+kindTxt[kd]+'">'
+      +'<svg viewBox="0 0 '+p.nw+' '+p.nh+'" preserveAspectRatio="none">'+p.inner+'</svg>'
+      +'<span class="tc-name">'+esc(ml(d.name))+'</span>'
+      +'<span style="position:absolute;top:3px;left:3px;width:6px;height:6px;border-radius:50%;background:'+dot[kd]+';box-shadow:0 0 5px '+dot[kd]+'"></span></button>';
+  });
+  h+='<span class="tile-lbl" style="margin-left:8px">'+L('brush')+'</span><input type="number" id="brushSize" min="1" max="4" value="'+ui.brush+'">';
+  h+='<span class="tile-lbl">'+L('tile_size')+'</span><select id="tileSizeSel">'+[16,32,64].map(function(s){return '<option value="'+s+'"'+(l.tile.size===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select>';
+  h+='<button class="mini-btn danger" id="btnClearTiles" title="'+L('clear_tiles')+'">🗑</button>';
+  bar.innerHTML=h;
+  $all('#tileBar [data-tile]').forEach(function(b){b.onclick=function(){ui.tilePaint=b.dataset.tile;setTool('paint')}});
+  $all('#tileBar [data-lay]').forEach(function(b){b.onclick=function(){ui.tileLayer=b.dataset.lay;saveUI();renderTileBar()}});
+  $('#brushSize').onchange=function(e){ui.brush=clamp(parseInt(e.target.value)||1,1,4);saveUI()};
+  $('#tileSizeSel').onchange=function(e){pushHistory();l.tile.size=+e.target.value;renderStage();markDirty()};
+  $('#btnClearTiles').onclick=function(){pushHistory();if(ui.tileLayer==='bg')l.tile.bg={};else if(ui.tileLayer==='dec')l.tile.dec={};else l.tile.cells={};renderStage();markDirty();toast(L('t_tiles_clear'),'info','🧹',{label:L('undo'),fn:undo})};
 };
 
 /* ================= SVG PREP ================= */
@@ -3101,11 +3215,12 @@ function VectorRuntime(PROJECT, mount, opts){
   function emById(id){for(var i=0;i<P.emitters.length;i++)if(P.emitters[i].id===id)return P.emitters[i];return P.emitters[0]}
   function prep(item){
     if(prepCache[item.id])return prepCache[item.id];
-    var nw=64,nh=64,inner='';
+    var nw=64,nh=64,inner='',par=false;
     try{
       var d=new DOMParser().parseFromString(item.svg,'image/svg+xml');
       var r=d.documentElement;
       if(r.nodeName.toLowerCase()==='parsererror')throw new Error('bad');
+      par=r.getAttribute('preserveAspectRatio')==='none';
       var vb=r.getAttribute('viewBox');
       if(vb){var p=vb.trim().split(/[\s,]+/).map(Number);if(p.length===4&&p[2]>0&&p[3]>0){nw=p[2];nh=p[3]}}
       else{var w=parseFloat(r.getAttribute('width')),h=parseFloat(r.getAttribute('height'));if(w>0&&h>0){nw=w;nh=h}}
@@ -3132,7 +3247,7 @@ function VectorRuntime(PROJECT, mount, opts){
       }
       inner=r.innerHTML;
     }catch(e){inner=''}
-    prepCache[item.id]={inner:inner,nw:nw,nh:nh};
+    prepCache[item.id]={inner:inner,nw:nw,nh:nh,par:par};
     return prepCache[item.id];
   }
   function rtIsOpaque(t){var d=P.tiles[t];return !!d&&!!d.solid&&!d.slope}
@@ -3854,11 +3969,17 @@ function VectorRuntime(PROJECT, mount, opts){
             o.y=s2.y-o.h;o.vy=0;o.grounded=true;o._coyote=0.1;
             continue;
           }
-          if(o.vy>0){
+            if(o.vy>0){
             o.y=s2.y-o.h;
-            if(o.controller&&o.controller.mode==='platformer'){
-              if(o.vy>430)emit('em_dust',o.x+o.w/2,o.y+o.h);
-              o.grounded=true;o._coyote=0.1;
+            if(s2.bounce){
+              o.vy=-Math.max(s2.bounce,Math.abs(o.vy)*0.9);
+              o.grounded=false;o._coyote=0;
+              snd('прыжок');emit('em_dust',o.x+o.w/2,o.y+o.h);
+            }else{
+              if(o.controller&&o.controller.mode==='platformer'){
+                if(o.vy>430)emit('em_dust',o.x+o.w/2,o.y+o.h);
+                o.grounded=true;o._coyote=0.1;
+              }
             }
             o._rideNew=s2.id;
             if(o.bounce){
@@ -4193,7 +4314,7 @@ function VectorRuntime(PROJECT, mount, opts){
   (function buildLibSymbols(){
     for(var i=0;i<P.library.length;i++){
       var it=P.library[i];var pr=prep(it);
-      var sym=sv('symbol',{id:'rs_'+it.id,viewBox:'0 0 '+pr.nw+' '+pr.nh},defs);
+      var sym=sv('symbol',{id:'rs_'+it.id,viewBox:'0 0 '+pr.nw+' '+pr.nh,preserveAspectRatio:pr.par?'none':'xMidYMid meet'},defs);
       sym.innerHTML=pr.inner;
     }
   })();
@@ -4379,7 +4500,7 @@ function buildAIPrompt(){
 ' "emitters":[{"id":"em_coin","name":"Coins","shape":"burst|fountain|ring|trail","count":12,"speed":220,"spread":360,"gravity":600,"life":0.6,"size":3.4,"c1":"#ffd166","c2":"#fbbf24","glow":true}],',
 ' "sounds":[{"id":"snd1","name":"Theme","kind":"synth","wave":"sine|triangle|square|sawtooth","tempo":120,"steps":[16 integers: -1=rest, 0=C5 1=B4 2=A4 3=G4 4=F4 5=E4 6=D4 7=C4]}],',
 ' "levels":[{"id":"l1","name":"...","w":1600,"h":900,"bg":"#0d142e","viewH":560,"music":"snd1 or empty string",',
-'   "tile":{"size":32,"cells":{"CX,CY":"ground|platform|brick|crate|slopeR|slopeL|oneway|spike|plank|cloudPlat|bridge|neonPlat|stonePlat|icePlat|spring|lava"},"bg":{},"dec":{}},',
+'   "tile":{"size":32,"cells":{"CX,CY":"ground|platform|brick|crate|paddle|slopeR|slopeL|oneway|spike|plank|cloudPlat|bridge|neonPlat|stonePlat|icePlat|neon|ice|sand|stone|metal|planks|grassTile|snow|candy|water|ladder|spring|lava"},"bg":{},"dec":{}},',
 '   "objects":[OBJECT,...]}]}',
 'TILE LAYERS: "cells" = collision (physics, A*, hazards). "bg" = background decor (no collision, drawn behind). "dec" = foreground decor (no collision, drawn above objects). Same tile type names in any layer; autotiling of ground/brick/crate edges and corners is automatic.',
 'OBJECT: {"id":"unique","name":"...","svgId":"hero|hero_run|hero_jump|blob|blob2|ghost|coin|gem|star|heart|spike|platform|ground|brick|paddle|ball|ship|asteroid|bullet|flag|cloud|crate|gear",',
